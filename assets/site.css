@@ -462,3 +462,35 @@ html.js .is-animate.is-inview:hover {
 }
 
 .nowrap { white-space: nowrap; }
+
+/* Homepage intro player only. Existing hero typography, buttons and layout unchanged. */
+.hero-video {
+  width: min(100%, 640px);
+  margin: 36px auto 0;
+}
+.hero-video-player,
+.hero-video-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid rgba(184, 155, 114, 0.28);
+  border-radius: 2px;
+}
+.hero-video-poster {
+  display: none;
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .hero-video {
+    width: 100%;
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-player { display: none; }
+  .hero-video-poster { display: block; }
+}
