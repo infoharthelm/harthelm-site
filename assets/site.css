@@ -489,8 +489,3 @@ html.js .is-animate.is-inview:hover {
     margin-top: 28px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-video-player { display: none; }
-  .hero-video-poster { display: block; }
-}
