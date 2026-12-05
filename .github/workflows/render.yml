@@ -5,6 +5,9 @@ on:
   push:
     paths:
       - "site-src/**"
+  # 兜底：每天 01:00 HKT 跑一次，防止「推送由应用/连接器发出 → 不触发工作流」造成页面与源码漂移
+  schedule:
+    - cron: "0 17 * * *"
 
 permissions:
   contents: write
