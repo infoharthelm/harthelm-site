@@ -1,0 +1,42 @@
+name: 重建网站页面
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "site-src/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-site
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 生成页面
+        run: node site-src/render.mjs
+
+      - name: 有变化才提交
+        run: |
+          git config user.name "harthelm-bot"
+          git config user.email "bot@harthelm.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "生成结果与仓库一致，无需提交"
+            exit 0
+          fi
+          git status --short
+          git add -A
+          git commit -m "重新生成页面（site-src 变更）"
+          git push
