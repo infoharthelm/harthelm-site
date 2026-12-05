@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /c/
+Disallow: /admin/
+Disallow: /ops/
+Disallow: /dashboard/
+Disallow: /partners/recon/
+
+Sitemap: https://www.harthelm.com/sitemap.xml

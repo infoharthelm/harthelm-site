@@ -9,15 +9,19 @@ import {
   POLICIES,
   RENEWAL_DIAGNOSIS_LABEL,
   SCHEMES,
+  SITE_ORIGIN,
   STR,
 } from "./content.mjs";
 import {
   EMAIL,
   LANGS,
+  absoluteUrlFor,
+  alternates,
   emitChromeJs,
   esc,
   footer,
   navHtml,
+  seoHeadBlock,
   shell,
   t,
   tx,
@@ -899,7 +903,33 @@ function patchSelfcheckChrome(outRoot) {
   const file = join(outRoot, rel);
   if (!existsSync(file)) throw new Error("missing " + rel);
   let html = readFileSync(file, "utf8");
-  const header = navHtml("hans", "selfcheck/index.html", { fixedPath: "/selfcheck/" });
+  const selfcheckOpts = { fixedPath: "/selfcheck/" };
+  const titleMatch = html.match(/<title>([^<]*)<\/title>/);
+  const descMatch = html.match(/<meta name="description" content="([^"]*)">/);
+  if (!titleMatch || !descMatch) throw new Error("selfcheck title or description missing");
+  const title = titleMatch[1]
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"');
+  const description = descMatch[1]
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"');
+  const seo = seoHeadBlock("hans", "selfcheck/index.html", title, description, selfcheckOpts);
+  if (!/<title>[^<]*<\/title>/.test(html)) throw new Error("selfcheck title block not found");
+  html = html.replace(/<link rel="canonical" href="[^"]+">\n?/g, "");
+  html = html.replace(/<meta property="og:[^"]+" content="[^"]*">\n?/g, "");
+  html = html.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?/g, "");
+  html = html.replace(/<title>[^<]*<\/title>\s*/, (chunk) => chunk + seo);
+  const beforeIcons = html.match(/<link rel="icon" href="\/assets\/favicon\.ico"/);
+  if (!beforeIcons) throw new Error("selfcheck favicon not found");
+  html = html.replace(
+    /<link rel="icon" href="\/assets\/favicon\.ico"/,
+    alternates("selfcheck/index.html", selfcheckOpts) + "\n" + '<link rel="icon" href="/assets/favicon.ico"',
+  );
+  const header = navHtml("hans", "selfcheck/index.html", selfcheckOpts);
   if (!/<header class="site-nav">[\s\S]*?<\/header>/.test(html)) throw new Error("selfcheck header not found");
   html = html.replace(/<header class="site-nav">[\s\S]*?<\/header>/, header);
   const tail = footer("hans");
@@ -917,6 +947,61 @@ function patchSelfcheckChrome(outRoot) {
   used.add(rel);
 }
 patchSelfcheckChrome(OUT);
+
+/** Public HTML routes emitted by the generator (excludes noindex selfcheck). */
+const SITEMAP_ROUTES = pages.map(([route]) => route);
+
+function sitemapAlternateLinks(route) {
+  return LANGS.map((item) => {
+    const href = absoluteUrlFor(item.id, route);
+    return `<xhtml:link rel="alternate" hreflang="${item.html}" href="${esc(href)}"/>`;
+  }).join("\n    ");
+}
+
+function emitSitemapAndRobots(outRoot) {
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const urlBlocks = [];
+  for (const route of SITEMAP_ROUTES) {
+    for (const lang of LANGS) {
+      const loc = absoluteUrlFor(lang.id, route);
+      urlBlocks.push(`  <url>
+    <loc>${esc(loc)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    ${sitemapAlternateLinks(route)}
+  </url>`);
+    }
+  }
+  const selfcheckLoc = absoluteUrlFor("hans", "selfcheck/index.html", { fixedPath: "/selfcheck/" });
+  const selfcheckAlts = LANGS.map((item) => {
+    const href = absoluteUrlFor(item.id, "selfcheck/index.html", { fixedPath: "/selfcheck/" });
+    return `<xhtml:link rel="alternate" hreflang="${item.html}" href="${esc(href)}"/>`;
+  }).join("\n    ");
+  urlBlocks.push(`  <url>
+    <loc>${esc(selfcheckLoc)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    ${selfcheckAlts}
+  </url>`);
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urlBlocks.join("\n")}
+</urlset>
+`;
+  writeFileSync(join(outRoot, "sitemap.xml"), sitemap);
+  const robots = `User-agent: *
+Allow: /
+Disallow: /c/
+Disallow: /admin/
+Disallow: /ops/
+Disallow: /dashboard/
+Disallow: /partners/recon/
+
+Sitemap: ${SITE_ORIGIN}/sitemap.xml
+`;
+  writeFileSync(join(outRoot, "robots.txt"), robots);
+}
+
+emitSitemapAndRobots(OUT);
 
 if (POLICIES.length !== 12) throw new Error("policy count");
 if (SCHEMES.some((item) => /#tr$|#mt$|#eb1$/.test(item.href))) {

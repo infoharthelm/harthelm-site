@@ -1,3 +1,5 @@
+export const SITE_ORIGIN = "https://www.harthelm.com";
+
 /** Single place for the service name. It may still change. */
 export const RENEWAL_DIAGNOSIS_LABEL = {
   hant: "續簽風險診斷",

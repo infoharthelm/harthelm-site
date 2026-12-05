@@ -4,6 +4,7 @@ import {
   ADDRESS,
   PHONE_DISPLAY,
   PHONE_WA,
+  SITE_ORIGIN,
   STR,
 } from "./content.mjs";
 
@@ -62,6 +63,35 @@ export function urlFor(langId, route) {
   return lang.prefix + "/" + route;
 }
 
+export function absoluteUrlFor(langId, route, opts) {
+  if (opts && opts.fixedPath) return SITE_ORIGIN + opts.fixedPath;
+  const path = urlFor(langId, route);
+  if (path === "/") return SITE_ORIGIN + "/";
+  return SITE_ORIGIN + path;
+}
+
+const OG_LOCALE = { hant: "zh_TW", hans: "zh_CN", en: "en_US" };
+
+export function seoHeadBlock(lang, route, title, description, opts) {
+  const canonical = absoluteUrlFor(lang, route, opts);
+  const locale = OG_LOCALE[lang] || OG_LOCALE.hant;
+  return `<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HARTHELM">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${SITE_ORIGIN}/assets/og-share-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HARTHELM｜家舵 — 為家掌舵 · 為業遠行">
+<meta property="og:locale" content="${locale}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE_ORIGIN}/assets/og-share-1200x630.png">
+`;
+}
+
 function langSwitchHref(item, route, opts) {
   if (opts && opts.fixedPath) return opts.fixedPath;
   return urlFor(item.id, route);
@@ -90,10 +120,13 @@ export function navHtml(lang, route, opts) {
 }
 
 export function alternates(route, opts) {
-  return LANGS.map((item) => {
-    const href = opts && opts.fixedPath ? opts.fixedPath : urlFor(item.id, route);
+  const links = LANGS.map((item) => {
+    const href = absoluteUrlFor(item.id, route, opts);
     return `<link rel="alternate" hreflang="${item.html}" href="${esc(href)}">`;
-  }).join("\n");
+  });
+  const xDefault = absoluteUrlFor("hant", route, opts);
+  links.push(`<link rel="alternate" hreflang="x-default" href="${esc(xDefault)}">`);
+  return links.join("\n");
 }
 
 function legalDisclaimer(lang) {
@@ -165,7 +198,7 @@ export function shell(lang, route, title, description, body, opts) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+${seoHeadBlock(lang, route, title, description, opts)}<meta name="description" content="${esc(description)}">
 ${robots}<link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 ${alternates(route, opts)}
