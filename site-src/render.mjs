@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -26,9 +26,14 @@ import {
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
-if (!ROOT.endsWith("harthelm-site-preview")) {
-  throw new Error("Refusing to write outside the preview folder: " + ROOT);
+const env = typeof process !== "undefined" && process.env ? process.env : {};
+const OUT = env.HARTHELM_OUT ? resolve(env.HARTHELM_OUT) : ROOT;
+function assertWritable(dir) {
+  const norm = dir.replaceAll("\\", "/");
+  const allowed = norm.endsWith("/harthelm-site") || norm.includes("/harthelm-out") || norm.startsWith("/tmp/");
+  if (!allowed) throw new Error("Refusing to write outside harthelm-site: " + dir);
 }
+assertWritable(OUT);
 
 function waDiagnosis(lang) {
   const text = t(lang, "dx.paid.cta") + " " + RENEWAL_DIAGNOSIS_LABEL[lang] + " HKD 1,000";
@@ -43,9 +48,29 @@ function nowrapLead(lang) {
   return s;
 }
 
+function stepGrid(items) {
+  return `<div class="steps">${items.map(([n, title, body]) => {
+    return `<div class="step"><div class="n">${esc(n)}</div><h3>${esc(title)}</h3><p>${esc(body)}</p></div>`;
+  }).join("")}</div>`;
+}
+
+function flowLine(labels) {
+  return `<div class="flow">${labels.map((label, index) => {
+    const chip = `<span class="chip">${esc(label)}</span>`;
+    return index === 0 ? chip : `<span class="arrow" aria-hidden="true">→</span>${chip}`;
+  }).join("")}</div>`;
+}
+
+function introVideo(lang) {
+  return `<div class="media-frame">
+        <video class="hero-video-player" controls playsinline webkit-playsinline preload="metadata" poster="/assets/video/harthelm-intro-poster.jpg" width="1920" height="1080" aria-label="${esc(t(lang, "video.aria"))}">
+          <source src="/assets/video/harthelm-intro-v1.0.mp4" type="video/mp4">
+        </video>
+      </div>`;
+}
+
 function home(lang) {
   const label = RENEWAL_DIAGNOSIS_LABEL[lang];
-  const book = lang === "en" ? "Book" : lang === "hans" ? "预约" : "預約";
   const stages = [
     [label, t(lang, "life.s1b")],
     [t(lang, "life.s2"), t(lang, "life.s2b")],
@@ -55,8 +80,12 @@ function home(lang) {
   const cards = stages.map(([title, body], index) => {
     return `<article class="card is-animate"><div class="idx">0${index + 1}</div><h3>${esc(title)}</h3><p>${esc(body)}</p></article>`;
   }).join("");
-  const tech = [1, 2, 3].map((n) => {
-    return `<article class="card is-animate"><h3>${esc(t(lang, "tech." + n + "t"))}</h3><p>${esc(t(lang, "tech." + n + "b"))}</p></article>`;
+  const toolCards = [
+    ["tools.check.badge", "dx.free.title", "home.tools.1b", "/selfcheck/", "dx.free.cta"],
+    ["tools.board.badge", "tools.board.title", "home.tools.2b", urlFor(lang, "tools/index.html") + "#client-board", "nav.tools"],
+    ["tools.video.badge", "home.tools.3t", "home.tools.3b", urlFor(lang, "tools/index.html") + "#intro-video", "nav.tools"],
+  ].map(([badge, title, body, href, cta]) => {
+    return `<article class="card is-animate"><div class="mark">${esc(t(lang, badge))}</div><h3>${esc(t(lang, title))}</h3><p>${esc(t(lang, body))}</p><p><a class="btn btn-line" href="${esc(href)}">${esc(t(lang, cta))}</a></p></article>`;
   }).join("");
   const scene = (id) => `<article class="card is-animate">
     <div class="idx">${esc(t(lang, "scene." + id + ".tag"))}</div>
@@ -67,24 +96,34 @@ function home(lang) {
   </article>`;
   const dxItems = [1, 2, 3, 4].map((n) => `<li>${esc(t(lang, "dx.i" + n))}</li>`).join("");
   const freeItems = [1, 2, 3, 4].map((n) => `<li>${esc(t(lang, "dx.f" + n))}</li>`).join("");
-  const body = `<section class="hero">
+  const body = `<section class="hero hero-split">
     <div class="wrap">
-      <p class="eyebrow">${esc(t(lang, "hero.eyebrow"))}</p>
-      <h1>${esc(t(lang, "hero.l1"))}<br><span>${esc(t(lang, "hero.l2"))}</span></h1>
-      <hr class="rule">
-      <p class="lead">${nowrapLead(lang)}</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#tech">${esc(t(lang, "hero.ctaTech"))}</a>
-        <a class="btn btn-ghost" href="#diagnosis">${esc(book)} ${esc(label)}</a>
+      <div class="hero-copy">
+        <p class="eyebrow">${esc(t(lang, "hero.eyebrow"))}</p>
+        <h1>${esc(t(lang, "hero.l1"))}<br><span>${esc(t(lang, "hero.l2"))}</span></h1>
+        <hr class="rule">
+        <p class="lead">${nowrapLead(lang)}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="${esc(urlFor(lang, "tools/index.html"))}">${esc(t(lang, "hero.ctaTools"))}</a>
+          <a class="btn btn-ghost" href="${esc(urlFor(lang, "process/index.html"))}">${esc(t(lang, "hero.ctaProcess"))}</a>
+          <a class="btn btn-ghost" href="#diagnosis">${esc(t(lang, "hero.ctaBook"))}</a>
+        </div>
+        <div class="hero-facts" aria-label="facts">
+          <div class="fact"><strong>${esc(t(lang, "trust.years"))}</strong><span>${esc(t(lang, "trust.yearsLabel"))}</span></div>
+          <div class="fact"><strong>${esc(t(lang, "trust.seats"))}</strong><span>${esc(t(lang, "trust.seatsLabel"))}</span></div>
+          <div class="fact"><strong>${esc(t(lang, "trust.casesNum"))}</strong><span>${esc(t(lang, "trust.casesShort"))}</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-video">
+          <img class="hero-video-poster" src="/assets/video/harthelm-intro-poster.jpg" alt="${esc(t(lang, "video.alt"))}" width="1920" height="1080">
+          <video class="hero-video-player" controls playsinline webkit-playsinline preload="metadata" poster="/assets/video/harthelm-intro-poster.jpg" width="1920" height="1080" aria-label="${esc(t(lang, "video.aria"))}">
+            <source src="/assets/video/harthelm-intro-v1.0.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="video-caption">${esc(t(lang, "video.caption"))}</p>
       </div>
     </div>
-  </section>
-  <section class="trust" aria-label="facts">
-    <div class="wrap trust-grid">
-      <div class="trust-item"><strong>${esc(t(lang, "trust.years"))}</strong><span>${esc(t(lang, "trust.yearsLabel"))}</span></div>
-      <div class="trust-item"><strong>${esc(t(lang, "trust.seats"))}</strong><span>${esc(t(lang, "trust.seatsLabel"))}</span></div>
-    </div>
-    <p class="trust-cases">${esc(t(lang, "trust.cases"))}</p>
   </section>
   <section class="section section-ivory" id="lifecycle">
     <div class="wrap">
@@ -100,14 +139,25 @@ function home(lang) {
   <section class="section section-paper" id="tech">
     <div class="wrap">
       <div class="center">
-        <p class="kicker">${esc(t(lang, "tech.kicker"))}</p>
-        <h2>${esc(t(lang, "tech.title"))}</h2>
-        <p class="intro">${esc(t(lang, "tech.intro"))}</p>
+        <p class="kicker">${esc(t(lang, "home.tools.kicker"))}</p>
+        <h2>${esc(t(lang, "home.tools.title"))}</h2>
+        <p class="intro">${esc(t(lang, "home.tools.intro"))}</p>
       </div>
-      <div class="cards-3">${tech}</div>
+      <div class="cards-3">${toolCards}</div>
+      <p class="center" style="margin-top:22px"><a class="btn btn-line" href="${esc(urlFor(lang, "tools/index.html"))}">${esc(t(lang, "home.tools.more"))}</a></p>
     </div>
   </section>
-  <section class="section section-ivory" id="scenes">
+  <section class="section section-ivory" id="delivery-steps">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker">${esc(t(lang, "home.flow.kicker"))}</p>
+        <h2>${esc(t(lang, "home.flow.title"))}</h2>
+      </div>
+      ${stepGrid([1, 2, 3, 4].map((n) => ["0" + n, t(lang, "home.flow." + n + "t"), t(lang, "home.flow." + n + "b")]))}
+      <p class="center" style="margin-top:22px"><a class="btn btn-line" href="${esc(urlFor(lang, "process/index.html"))}">${esc(t(lang, "home.flow.more"))}</a></p>
+    </div>
+  </section>
+  <section class="section section-paper" id="scenes">
     <div class="wrap">
       <div class="center">
         <h2>${esc(t(lang, "scene.title"))}</h2>
@@ -120,7 +170,7 @@ function home(lang) {
       </p>
     </div>
   </section>
-  <section class="section section-paper" id="diagnosis">
+  <section class="section section-ivory" id="diagnosis">
     <div class="wrap">
       <div class="center">
         <p class="kicker">${esc(t(lang, "dx.kicker"))}</p>
@@ -218,8 +268,133 @@ function services(lang) {
     <ul class="link-list">${schemes}</ul>
     <p><a class="btn btn-line" href="${esc(urlFor(lang, "index.html"))}#diagnosis">${esc(label)} · HKD 1,000</a>
     <a class="btn btn-line" href="/selfcheck/">${esc(t(lang, "dx.free.cta"))}</a></p>
+    <p>${esc(t(lang, "svc.also"))} <a href="${esc(urlFor(lang, "tools/index.html"))}">${esc(t(lang, "nav.tools"))}</a> · <a href="${esc(urlFor(lang, "process/index.html"))}">${esc(t(lang, "nav.process"))}</a></p>
   </div></article>`;
   return shell(lang, "services/index.html", "HARTHELM · " + t(lang, "svc.title"), t(lang, "svc.lead"), body);
+}
+
+function wideHead(lang, kicker, title, lead) {
+  return `<header class="page-head"><div class="wrap"><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1><p class="intro">${lead}</p></div></header>`;
+}
+
+function tools(lang) {
+  const steps = stepGrid([
+    ["1", t(lang, "tools.check.s1t"), t(lang, "tools.check.s1b")],
+    ["2", t(lang, "tools.check.s2t"), t(lang, "tools.check.s2b")],
+    ["3", t(lang, "tools.check.s3t"), t(lang, "tools.check.s3b")],
+    ["4", t(lang, "tools.check.s4t"), t(lang, "tools.check.s4b")],
+  ]);
+  const body = `${wideHead(lang, t(lang, "tools.kicker"), t(lang, "tools.title"), esc(t(lang, "tools.lead")))}
+  <section class="section section-ivory" id="intro-video">
+    <div class="wrap">
+      <div class="mark">${esc(t(lang, "tools.video.badge"))}</div>
+      <h2>${esc(t(lang, "tools.video.title"))}</h2>
+      <p class="intro">${esc(t(lang, "tools.video.body"))}</p>
+      ${introVideo(lang)}
+    </div>
+  </section>
+  <section class="section section-paper" id="selfcheck">
+    <div class="wrap">
+      <div class="mark">${esc(t(lang, "tools.check.badge"))}</div>
+      <h2>${esc(t(lang, "tools.check.title"))}</h2>
+      <p class="intro">${esc(t(lang, "tools.check.body"))}</p>
+      ${steps}
+      <p style="margin-top:18px"><a class="btn btn-gold" href="/selfcheck/">${esc(t(lang, "dx.free.cta"))}</a></p>
+      <p class="note-box">${esc(t(lang, "tools.check.note"))}</p>
+    </div>
+  </section>
+  <section class="section section-ivory" id="client-board">
+    <div class="wrap">
+      <div class="mark">${esc(t(lang, "tools.board.badge"))}</div>
+      <h2>${esc(t(lang, "tools.board.title"))}</h2>
+      <p class="intro">${esc(t(lang, "tools.board.body"))}</p>
+      <div class="cards-2">
+        <article class="card">
+          <h3>${esc(t(lang, "tools.board.1t"))}</h3>
+          <img class="mock-img" src="/assets/mock-boards/lead-diagnosis-board.jpg" alt="${esc(t(lang, "tools.board.1alt"))}" width="1600" height="900">
+        </article>
+        <article class="card">
+          <h3>${esc(t(lang, "tools.board.2t"))}</h3>
+          <img class="mock-img" src="/assets/mock-boards/engaged-client-board.jpg" alt="${esc(t(lang, "tools.board.2alt"))}" width="1600" height="900">
+        </article>
+      </div>
+      <p class="note-box">${esc(t(lang, "tools.board.warn"))}</p>
+    </div>
+  </section>`;
+  return shell(lang, "tools/index.html", "HARTHELM · " + t(lang, "tools.title"), t(lang, "tools.lead"), body);
+}
+
+function process(lang) {
+  const label = RENEWAL_DIAGNOSIS_LABEL[lang];
+  const line = stepGrid([
+    ["01", label, t(lang, "proc.s1b")],
+    ["02", t(lang, "life.s2"), t(lang, "proc.s2b")],
+    ["03", t(lang, "life.s3"), t(lang, "proc.s3b")],
+    ["04", t(lang, "life.s4"), t(lang, "proc.s4b")],
+  ]);
+  const states = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
+    const circled = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"][n - 1];
+    return circled + " " + t(lang, "proc.state" + n);
+  });
+  const rows = [
+    ["DEMO-01", "③ " + t(lang, "proc.state3"), t(lang, "proc.row1.next"), "status-collect"],
+    ["A-C-01", "③ " + t(lang, "proc.state3"), t(lang, "proc.row2.next"), "status-collect"],
+    ["A-C-02", "④ " + t(lang, "proc.state4"), t(lang, "proc.row3.next"), "status-check"],
+  ].map(([code, status, next, tone]) => {
+    return `<tr><td>${esc(code)}</td><td class="${tone}">${esc(status)}</td><td>${esc(next)}</td><td>${esc(t(lang, "proc.sampleNote"))}</td></tr>`;
+  }).join("");
+  const linkedin = [
+    ["proc.li.1s", "proc.li.1t", "proc.li.1n", "status-draft"],
+    ["proc.li.2s", "proc.li.2t", "proc.li.2n", "status-wait"],
+    ["proc.li.3s", "proc.li.3t", "proc.li.3n", "status-done"],
+  ].map(([step, status, note, tone]) => {
+    return `<tr><td>${esc(t(lang, step))}</td><td class="${tone}">${esc(t(lang, status))}</td><td>${esc(t(lang, note))}</td></tr>`;
+  }).join("");
+  const xhs = flowLine([1, 2, 3, 4, 5, 6].map((n) => t(lang, "proc.xhs." + n)));
+  const body = `${wideHead(lang, t(lang, "proc.kicker"), t(lang, "proc.title"), esc(t(lang, "proc.lead")))}
+  <section class="section section-ivory" id="service-line">
+    <div class="wrap">
+      <h2>${esc(t(lang, "proc.lineTitle"))}</h2>
+      ${line}
+      <p class="intro" style="margin-top:22px">${esc(t(lang, "life.caveat"))}</p>
+    </div>
+  </section>
+  <section class="section section-paper" id="client-journey">
+    <div class="wrap">
+      <h2>${esc(t(lang, "proc.journeyTitle"))}</h2>
+      <p class="intro">${esc(t(lang, "proc.journeyLead"))}</p>
+      ${flowLine(states)}
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>${esc(t(lang, "proc.col.code"))}</th><th>${esc(t(lang, "proc.col.status"))}</th><th>${esc(t(lang, "proc.col.next"))}</th><th>${esc(t(lang, "proc.col.note"))}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section section-ivory" id="content-ops">
+    <div class="wrap">
+      <h2>${esc(t(lang, "proc.contentTitle"))}</h2>
+      <article class="card" style="margin-top:18px">
+        <div class="mark">${esc(t(lang, "proc.xhs.badge"))}</div>
+        <h3>${esc(t(lang, "proc.xhs.title"))}</h3>
+        ${xhs}
+        <p class="muted">${esc(t(lang, "proc.xhs.note"))}</p>
+      </article>
+      <article class="card" style="margin-top:16px">
+        <div class="mark mark-placeholder">${esc(t(lang, "proc.li.badge"))}</div>
+        <h3>${esc(t(lang, "proc.li.title"))}</h3>
+        <p>${esc(t(lang, "proc.li.body"))}</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>${esc(t(lang, "proc.li.step"))}</th><th>${esc(t(lang, "proc.li.status"))}</th><th>${esc(t(lang, "proc.li.note"))}</th></tr></thead>
+            <tbody>${linkedin}</tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>`;
+  return shell(lang, "process/index.html", "HARTHELM · " + t(lang, "proc.title"), t(lang, "proc.lead"), body);
 }
 
 function insights(lang) {
@@ -656,12 +831,40 @@ function validateTree(html, file) {
   }
   if (!html.includes(PHONE_DISPLAY)) throw new Error(file + " missing phone");
   if (!html.includes("宜居")) throw new Error(file + " missing entity");
+  const videos = html.match(/<video\b[^>]*>/gi) || [];
+  for (const tag of videos) {
+    if (!/\bcontrols\b/.test(tag)) throw new Error(file + " video missing controls");
+    if (/\bautoplay\b/i.test(tag)) throw new Error(file + " video autoplay");
+  }
+  const excluded = [
+    /preview-admin/i,
+    /preview-banner/i,
+    /PREVIEW ·/,
+    /helm-ttps/i,
+    /helm-ep/i,
+    /rednote\.com/i,
+    /xiaohongshu\.com/i,
+    /未上线/,
+    /未上線/,
+    /Not live/,
+    /港签合规助手/,
+    /港簽合規助手/,
+    /天鼎/,
+    /NENERGY/i,
+    /华弘成/,
+    /華弘成/,
+  ];
+  for (const pattern of excluded) {
+    if (pattern.test(html)) throw new Error(file + " contains excluded material " + pattern);
+  }
 }
 
 const pages = [
   ["index.html", home],
   ["about/index.html", about],
   ["services/index.html", services],
+  ["tools/index.html", tools],
+  ["process/index.html", process],
   ["insights/index.html", insights],
   ["cases.html", cases],
   ["asmtp/index.html", (lang) => schemePage(lang, "asmtp/index.html", "asmtp.meta", "asmtp", ASMTP_PARAS)],
@@ -672,7 +875,8 @@ const pages = [
   ["case.html", scenesPage],
 ];
 
-emitChromeJs(ROOT);
+mkdirSync(join(OUT, "assets"), { recursive: true });
+emitChromeJs(OUT);
 
 const used = new Set();
 
@@ -680,7 +884,7 @@ for (const lang of LANGS) {
   for (const [route, build] of pages) {
     const html = build(lang.id);
     const rel = (lang.prefix ? lang.prefix.slice(1) + "/" : "") + (route === "index.html" ? "index.html" : route);
-    const out = join(ROOT, rel);
+    const out = join(OUT, rel);
     mkdirSync(dirname(out), { recursive: true });
     validateTree(html, rel);
     writeFileSync(out, html);
@@ -688,12 +892,31 @@ for (const lang of LANGS) {
   }
 }
 
-const selfcheckHtml = selfcheckPage();
-const selfcheckRel = "selfcheck/index.html";
-validateTree(selfcheckHtml, selfcheckRel);
-mkdirSync(join(ROOT, "selfcheck"), { recursive: true });
-writeFileSync(join(ROOT, selfcheckRel), selfcheckHtml);
-used.add(selfcheckRel);
+// The live self-check page is ahead of selfcheckBody() (direction step, offline pack v1.3).
+// Writing that template would roll the public tool backwards, so only the shared header and footer are refreshed.
+function patchSelfcheckChrome(outRoot) {
+  const rel = "selfcheck/index.html";
+  const file = join(outRoot, rel);
+  if (!existsSync(file)) throw new Error("missing " + rel);
+  let html = readFileSync(file, "utf8");
+  const header = navHtml("hans", "selfcheck/index.html", { fixedPath: "/selfcheck/" });
+  if (!/<header class="site-nav">[\s\S]*?<\/header>/.test(html)) throw new Error("selfcheck header not found");
+  html = html.replace(/<header class="site-nav">[\s\S]*?<\/header>/, header);
+  const tail = footer("hans");
+  if (!/<footer class="site-footer">[\s\S]*?<script src="\/assets\/chrome\.js">/.test(html)) {
+    throw new Error("selfcheck footer not found");
+  }
+  html = html.replace(/<footer class="site-footer">[\s\S]*?<script src="\/assets\/chrome\.js">/, tail + "\n<script src=\"/assets/chrome.js\">");
+  if (!html.includes("id=\"step-direction\"") || !html.includes("HARTHELM-selfcheck-offline-v1.3.zip")) {
+    throw new Error("selfcheck body was damaged");
+  }
+  if (/preview-admin|rednote\.com|helm-ttps|helm-ep|PREVIEW ·|\bautoplay\b/i.test(html)) {
+    throw new Error("selfcheck chrome patch introduced excluded material");
+  }
+  writeFileSync(file, html);
+  used.add(rel);
+}
+patchSelfcheckChrome(OUT);
 
 if (POLICIES.length !== 12) throw new Error("policy count");
 if (SCHEMES.some((item) => /#tr$|#mt$|#eb1$/.test(item.href))) {
