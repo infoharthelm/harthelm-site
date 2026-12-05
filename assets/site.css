@@ -1,7 +1,23 @@
+@font-face {
+  font-family: "Noto Sans TC";
+  src: url("/assets/fonts/NotoSansTC-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif TC";
+  src: url("/assets/fonts/NotoSerifTC-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --navy: #141c2b;
   --navy-light: #1e293b;
   --gold: #b89b72;
+  --gold-ink: #7d6139; /* 浅底文字用：对 #fffcf8 5.64、对 #f4efe6 5.04 */
   --gold-2: #d4b88d;
   --ivory: #f4efe6;
   --paper: #fffcf8;
@@ -231,7 +247,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .center .intro { margin-left: auto; margin-right: auto; }
 .kicker {
   margin: 0 0 8px;
-  color: var(--gold);
+  color: var(--gold-ink);
   letter-spacing: 0.16em;
   font-size: 12px;
   text-transform: uppercase;
@@ -250,7 +266,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-paper .card { background: var(--ivory); }
 .card .idx {
   font-family: var(--serif);
-  color: var(--gold);
+  color: var(--gold-ink);
   font-size: 22px;
   letter-spacing: 0.08em;
 }
@@ -587,7 +603,7 @@ section[id],
   padding: 16px;
 }
 .section-paper .step { background: var(--ivory); }
-.step .n { color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; }
+.step .n { color: var(--gold-ink); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; }
 .step h3 { margin: 6px 0 8px; font-size: 16px; color: var(--ink); }
 .step p { margin: 0; color: var(--ink); font-size: 14px; }
 .media-frame {
