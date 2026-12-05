@@ -24,6 +24,8 @@ export const STR = {
   "nav.home": row("首頁", "首页", "Home"),
   "nav.about": row("關於我們", "关于我们", "About"),
   "nav.services": row("服務", "服务", "Services"),
+  "nav.tools": row("工具", "工具", "Tools"),
+  "nav.process": row("流程", "流程", "Process"),
   "nav.insights": row("資訊", "资讯", "Briefings"),
   "nav.cases": row("案例", "案例", "Cases"),
   "nav.asmtp": row("專才", "专才", "ASMTP"),
@@ -47,7 +49,7 @@ export const STR = {
     "Hong Kong & Singapore · Corporate & Talent Services",
     "Hong Kong & Singapore · Corporate & Talent Services"
   ),
-  "hero.l1": row("為家掌舵", "为家掌舵", "Set the family’s course"),
+  "hero.l1": row("為家掌舵", "为家掌舵", "Set the family's course"),
   "hero.l2": row("為業遠行", "为业远行", "Take the work further"),
   "hero.lead": row(
     "立足香港與新加坡，專注身份續簽、企業落地與實體運營。為高才通、優才、IANG 和新加坡 EP 人士，把公司註冊、實體辦公室與續簽材料整理放在同一條服務線上。",
@@ -56,6 +58,9 @@ export const STR = {
   ),
   "hero.ctaTech": row("了解資料整理與提醒", "了解资料整理与提醒", "See how records and reminders work"),
   "hero.ctaDx": row("預約續簽診斷", "预约续签诊断", "Book the risk review"),
+  "hero.ctaTools": row("了解交付工具", "了解交付工具", "See delivery tools"),
+  "hero.ctaProcess": row("查看對客流程", "查看对客流程", "See client process"),
+  "hero.ctaBook": row("預約續簽風險診斷", "预约续签风险诊断", "Book a risk review"),
   "trust.years": row("13 年", "13 年", "13 years"),
   "trust.yearsLabel": row("香港行業深耕", "香港行业深耕", "Working in the Hong Kong industry"),
   "trust.seats": row("200+", "200+", "200+"),
@@ -64,6 +69,12 @@ export const STR = {
     "累計接觸與服務個案 1000 餘個（不以獲批計）",
     "累计接触与服务个案 1000 余个（不以获批计）",
     "More than 1,000 cases we have come into contact with or served (not counted by approvals)"
+  ),
+  "trust.casesNum": row("1000+", "1000+", "1000+"),
+  "trust.casesShort": row(
+    "累計接觸與服務個案（不以獲批計）",
+    "累计接触与服务个案（不以获批计）",
+    "Cases contacted or served (not counted by approvals)"
   ),
   "life.kicker": row("SERVICES", "SERVICES", "SERVICES"),
   "life.title": row("身份安排之後的四項服務", "身份安排之后的四项服务", "Four services after a permission is in view"),
@@ -435,6 +446,170 @@ export const STR = {
     "完成香港实地办公空间落地，建立规范的财务与税务记录，为其后按当时法例申请延长逗留或永久居民准备材料。是否批准，由当局决定。",
     "A real office in Hong Kong, and an orderly financial and tax record, so papers can later be prepared for an extension of stay or right of abode under the law then in force. Whether that is approved is for the authority."
   ),
+  "video.aria": row("公司介紹影片", "公司介绍视频", "Company introduction video"),
+  "video.alt": row("HARTHELM 公司介紹（影片海報）", "HARTHELM 公司介绍（视频海报）", "HARTHELM company introduction (video poster)"),
+  "video.caption": row(
+    "公司介紹影片。播放器不會自動開始。",
+    "公司介绍视频。播放器不会自动开始。",
+    "Company introduction. The player does not start on its own."
+  ),
+  "tools.kicker": row("TECHNOLOGY & TOOLS", "TECHNOLOGY & TOOLS", "TECHNOLOGY & TOOLS"),
+  "tools.title": row("交付工具展示", "交付工具展示", "Delivery tools"),
+  "tools.lead": row(
+    "協助已合作客戶整理經營資料、節點提醒與材料進度。HARTHELM 作為顧問提供諮詢和指導，不代替當局作審批判斷。本頁展示已經形成的交付工具。",
+    "协助已合作客户整理经营资料、节点提醒与材料进度。HARTHELM 作为顾问提供咨询和指导，不代替当局作审批判断。本页展示已经形成的交付工具。",
+    "We help engaged clients organise operating records, date reminders, and paper progress. HARTHELM advises and guides. We do not take the authority’s place. This page shows delivery tools that are already formed."
+  ),
+  "tools.video.badge": row("品牌介紹", "品牌介绍", "Brand film"),
+  "tools.video.title": row("公司介紹影片", "公司介绍视频", "Company introduction video"),
+  "tools.video.body": row(
+    "品牌介紹成片，不是政策講解。播放器不會自動開始。",
+    "品牌介绍成片，不是政策讲解。播放器不会自动开始。",
+    "A brand introduction, not a policy briefing. The player does not start on its own."
+  ),
+  "tools.check.badge": row("公開自助工具", "公开自助工具", "Public tool"),
+  "tools.check.title": row("在線續簽準備度自測", "在线续签准备度自测", "Online readiness self-check"),
+  "tools.check.body": row(
+    "免費自助工具。不評分、不報價、不承諾獲批。不是香港入境事務處、人才辦、新加坡人力部（MOM）或其他機關的官方系統。清單以當日官網為準。",
+    "免费自助工具。不评分、不报价、不承诺获批。不是香港入境事务处、人才办、新加坡人力部（MOM）或其他机关的官方系统。清单以当日官网为准。",
+    "A free self-serve tool. No score, no quote, and no promise of approval. It is not an official system of Hong Kong Immigration, Hong Kong Talent Engage, Singapore MOM, or any other authority. Lists follow the official pages of the day."
+  ),
+  "tools.check.s1t": row("選方向", "选方向", "Choose a direction"),
+  "tools.check.s1b": row("首次申請身份，或已有身份的延續。", "首次申请身份，或已有身份的延续。", "A first application, or an extension of an existing permission."),
+  "tools.check.s2t": row("選計劃", "选计划", "Choose a programme"),
+  "tools.check.s2b": row("高才通、優才，或新加坡 EP。", "高才通、优才，或新加坡 EP。", "Top Talent Pass, Quality Migrant Admission, or the Singapore Employment Pass."),
+  "tools.check.s3t": row("勾選資料", "勾选资料", "Tick the papers"),
+  "tools.check.s3b": row("個人資料，以及（如適用）公司或僱主資料。", "个人资料，以及（如适用）公司或雇主资料。", "Personal papers and, where it applies, company or employer papers."),
+  "tools.check.s4t": row("得出缺口清單", "得出缺口清单", "See the gap list"),
+  "tools.check.s4b": row("建議優先補齊的項目，以及可按情況補充的項目。", "建议优先补齐的项目，以及可按情况补充的项目。", "What to complete first, and what can be added depending on the case."),
+  "tools.check.note": row(
+    "IANG 與專才不在這個自測入口內。自測頁正文為簡體中文。頁內可下載離線包，用瀏覽器打開即可。",
+    "IANG 与专才不在这个自测入口内。自测页正文为简体中文。页内可下载离线包，用浏览器打开即可。",
+    "IANG and ASMTP are not in this self-check. The self-check page is written in Simplified Chinese. An offline pack on that page can be opened in a browser."
+  ),
+  "tools.board.badge": row("模擬示意 · 非真實客戶", "模拟示意 · 非真实客户", "Illustration · not a real client"),
+  "tools.board.title": row("客戶經營與節點看板", "客户经营与节点看板", "Client operating and date board"),
+  "tools.board.body": row(
+    "看板用來整理資料進度與到期提醒。這是客戶自己的資料整理，HARTHELM 提供諮詢和指導。不代替審計、會計或稅務意見。審批由有關當局決定。",
+    "看板用来整理资料进度与到期提醒。这是客户自己的资料整理，HARTHELM 提供咨询和指导。不代替审计、会计或税务意见。审批由有关当局决定。",
+    "The board organises paper progress and due-date reminders. It is the client’s own record-keeping. HARTHELM advises and guides. It is not an audit, and it is not accounting or tax advice. The authority decides."
+  ),
+  "tools.board.1t": row("初步診斷看板（模擬）", "初步诊断看板（模拟）", "Early-diagnosis board (illustration)"),
+  "tools.board.1alt": row("初步診斷看板的模擬畫面，不是真實客戶資料", "初步诊断看板的模拟画面，不是真实客户资料", "Illustration of an early-diagnosis board, not a real client’s records"),
+  "tools.board.2t": row("合作客戶看板（模擬）", "合作客户看板（模拟）", "Engaged-client board (illustration)"),
+  "tools.board.2alt": row("合作客戶看板的模擬畫面，不是真實客戶資料", "合作客户看板的模拟画面，不是真实客户资料", "Illustration of an engaged-client board, not a real client’s records"),
+  "tools.board.warn": row(
+    "以上是模擬畫面，用來說明看板長什麼樣子。不是真實客戶的資料、連結或密碼。",
+    "以上是模拟画面，用来说明看板长什么样子。不是真实客户的资料、连结或密码。",
+    "The pictures above are illustrations of what a board looks like. They are not a real client’s records, links, or passwords."
+  ),
+  "home.tools.kicker": row("TOOLS", "TOOLS", "TOOLS"),
+  "home.tools.title": row("已經形成的交付工具", "已经形成的交付工具", "Delivery tools already formed"),
+  "home.tools.intro": row(
+    "準備度自測、經營看板的示意，以及公司介紹影片。HARTHELM 提供諮詢和指導，不代替當局作審批判斷。",
+    "准备度自测、经营看板的示意，以及公司介绍视频。HARTHELM 提供咨询和指导，不代替当局作审批判断。",
+    "The readiness self-check, an illustration of the operating board, and the company introduction. HARTHELM advises and guides. We do not take the authority’s place."
+  ),
+  "home.tools.1b": row(
+    "涵蓋高才通、優才及新加坡 EP。只描述準備度與優先缺口，不評分、不報價。",
+    "涵盖高才通、优才及新加坡 EP。只描述准备度与优先缺口，不评分、不报价。",
+    "Covers the Top Talent Pass, Quality Migrant Admission, and the Singapore Employment Pass. It describes readiness and priority gaps. No score and no quote."
+  ),
+  "home.tools.2b": row(
+    "用來整理資料進度與到期提醒。此頁只放模擬畫面，不是真實客戶資料。",
+    "用来整理资料进度与到期提醒。此页只放模拟画面，不是真实客户资料。",
+    "Used to organise paper progress and due dates. This site shows illustrations only, not a real client’s records."
+  ),
+  "home.tools.3t": row("公司介紹影片", "公司介绍视频", "Company introduction"),
+  "home.tools.3b": row(
+    "品牌介紹，不是政策講解。與首頁同一支影片，播放器不會自動開始。",
+    "品牌介绍，不是政策讲解。与首页同一支视频，播放器不会自动开始。",
+    "A brand introduction, not a policy briefing. The same film as on the home page. The player does not start on its own."
+  ),
+  "home.tools.more": row("打開工具頁", "打开工具页", "Open the tools page"),
+  "home.flow.kicker": row("PROCESS", "PROCESS", "PROCESS"),
+  "home.flow.title": row("管家式交付四步", "管家式交付四步", "Four delivery steps"),
+  "home.flow.1t": row("顧問診斷", "顾问诊断", "Advisor review"),
+  "home.flow.1b": row("續簽風險診斷，並對照可走的路徑。", "续签风险诊断，并对照可走的路径。", "An extension-of-stay risk review, and a check of the paths open."),
+  "home.flow.2t": row("落地開業", "落地开业", "Land the office"),
+  "home.flow.2b": row("公司註冊、實體辦公室、租約厘印。", "公司注册、实体办公室、租约厘印。", "Incorporation, a real office, and a stamped lease."),
+  "home.flow.3t": row("經營記錄", "经营记录", "Operating record"),
+  "home.flow.3b": row("強積金、薪資、合同與核數文件。", "强积金、薪资、合同与核数文件。", "MPF, payroll, contracts, and audit papers."),
+  "home.flow.4t": row("節點提醒", "节点提醒", "Date reminders"),
+  "home.flow.4b": row("續簽前 120、90、60、40 天覆核。", "续签前 120、90、60、40 天复核。", "A check at 120, 90, 60, and 40 days before an extension."),
+  "home.flow.more": row("打開完整流程", "打开完整流程", "Open the full process"),
+  "proc.kicker": row("PROCESS", "PROCESS", "PROCESS"),
+  "proc.title": row("對客宣傳與服務流程", "对客宣传与服务流程", "Client outreach and service process"),
+  "proc.lead": row(
+    "用公開語言說明服務步驟、材料進度，以及內容獲客的示意。客戶只以代號出現。這裡不是內部作業全文。",
+    "用公开语言说明服务步骤、材料进度，以及内容获客的示意。客户只以代号出现。这里不是内部作业全文。",
+    "Service steps, paper progress, and content acquisition, in plain public language. People appear only as codes. This is not an internal working text."
+  ),
+  "proc.lineTitle": row("服務線四步", "服务线四步", "Four steps on the service line"),
+  "proc.s1b": row("梳理背景優勢與路徑，排查風險盲區。", "梳理背景优势与路径，排查风险盲区。", "Sort strengths and paths, and look for blind spots."),
+  "proc.s2b": row("公司註冊、可核驗的辦公室、租約厘印。", "公司注册、可核验的办公室、租约厘印。", "Incorporation, an office that can be checked, and a stamped lease."),
+  "proc.s3b": row("強積金、薪資、合同與審計底稿。", "强积金、薪资、合同与审计底稿。", "MPF, payroll, contracts, and audit working papers."),
+  "proc.s4b": row(
+    "120、90、60、40 天提醒與覆核。是否延長逗留或轉為永久居民，由當局及當時法例決定。",
+    "120、90、60、40 天提醒与复核。是否延长逗留或转为永久居民，由当局及当时法例决定。",
+    "Reminders and a review at 120, 90, 60, and 40 days. Whether stay is extended, or later becomes right of abode, is for the authority and the law then in force."
+  ),
+  "proc.journeyTitle": row("客戶八狀態（代號示意）", "客户八状态（代号示意）", "Eight client statuses (coded)"),
+  "proc.journeyLead": row(
+    "一份材料從建立到有結果，會經過下面八個狀態。代號只是示意，不是真實客戶。",
+    "一份材料从建立到有结果，会经过下面八个状态。代号只是示意，不是真实客户。",
+    "From the file being opened to an outcome, papers pass through the eight statuses below. The codes are illustrations, not real clients."
+  ),
+  "proc.state1": row("未建檔", "未建档", "Not opened"),
+  "proc.state2": row("已建檔", "已建档", "Opened"),
+  "proc.state3": row("資料收集中", "资料收集中", "Collecting papers"),
+  "proc.state4": row("待核對", "待核对", "Awaiting a check"),
+  "proc.state5": row("可遞交", "可递交", "Ready to file"),
+  "proc.state6": row("已遞交", "已递交", "Filed"),
+  "proc.state7": row("補件中", "补件中", "Further papers"),
+  "proc.state8": row("已出結果", "已出结果", "Outcome received"),
+  "proc.col.code": row("代號", "代号", "Code"),
+  "proc.col.status": row("狀態", "状态", "Status"),
+  "proc.col.next": row("下一節點（示意）", "下一节点（示意）", "Next step (illustration)"),
+  "proc.col.note": row("備註", "备注", "Note"),
+  "proc.sampleNote": row("示意代號", "示意代号", "Illustration only"),
+  "proc.row1.next": row("遞交前再核對", "递交前再核对", "Another check before filing"),
+  "proc.row2.next": row("看材料是否齊備", "看材料是否齐备", "Whether the papers are complete"),
+  "proc.row3.next": row("逐項核對", "逐项核对", "A line-by-line check"),
+  "proc.contentTitle": row("內容獲客示意", "内容获客示意", "How content reaches people"),
+  "proc.xhs.badge": row("小紅書／RedNote", "小红书／RedNote", "Xiaohongshu / RedNote"),
+  "proc.xhs.title": row("獲客步驟示意", "获客步骤示意", "Acquisition steps, as a schematic"),
+  "proc.xhs.note": row(
+    "把公開政策整理成筆記的步驟示意。不是內部作業全文。",
+    "把公开政策整理成笔记的步骤示意。不是内部作业全文。",
+    "A schematic of how a public-policy note is prepared. Not an internal working text."
+  ),
+  "proc.xhs.1": row("選定題目", "选定题目", "Choose a topic"),
+  "proc.xhs.2": row("核對官方來源", "核对官方来源", "Check the official source"),
+  "proc.xhs.3": row("撰寫正文並配圖", "撰写正文并配图", "Draft the note and images"),
+  "proc.xhs.4": row("內部覆核", "内部复核", "Internal review"),
+  "proc.xhs.5": row("批准後才發布", "批准后才发布", "Publish only after approval"),
+  "proc.xhs.6": row("留下發布記錄", "留下发布记录", "Keep a record of what was published"),
+  "proc.li.badge": row("佔位 · 尚未形成例行", "占位 · 尚未形成例行", "Placeholder · routine not yet in place"),
+  "proc.li.title": row("領英更新（佔位）", "领英更新（占位）", "LinkedIn updates (placeholder)"),
+  "proc.li.body": row(
+    "HARTHELM 尚未有固定的領英例行。下面三行只是日後若要建立例行時的步驟示意，不是已經在運作的發布安排。",
+    "HARTHELM 尚未有固定的领英例行。下面三行只是日后若要建立例行时的步骤示意，不是已经在运作的发布安排。",
+    "A standing HARTHELM LinkedIn routine is not yet in place. The three rows below are a placeholder for a routine that might be set up later. They do not describe publishing that is already operating."
+  ),
+  "proc.li.step": row("步驟", "步骤", "Step"),
+  "proc.li.status": row("狀態", "状态", "Status"),
+  "proc.li.note": row("說明", "说明", "Note"),
+  "proc.li.1s": row("選題與草稿", "选题与草稿", "Topic and draft"),
+  "proc.li.1t": row("草稿", "草稿", "Draft"),
+  "proc.li.1n": row("佔位。還沒有固定的領英選題例行。", "占位。还没有固定的领英选题例行。", "Placeholder. There is no standing LinkedIn topic routine."),
+  "proc.li.2s": row("內部核對", "内部核对", "Internal check"),
+  "proc.li.2t": row("待批", "待批", "Pending approval"),
+  "proc.li.2n": row("佔位。未經批准不會當作已發布。", "占位。未经批准不会当作已发布。", "Placeholder. Nothing is treated as published before it is approved."),
+  "proc.li.3s": row("發布並留下連結", "发布并留下连结", "Publish and keep the link"),
+  "proc.li.3t": row("已發", "已发", "Published"),
+  "proc.li.3n": row("佔位。這裡沒有正在發布的領英內容。", "占位。这里没有正在发布的领英内容。", "Placeholder. No LinkedIn posts are being published here."),
+  "svc.also": row("交付工具與對客流程另見專頁。", "交付工具与对客流程另见专页。", "Delivery tools and the client process each have their own page."),
 };
 
 export const POLICIES = [

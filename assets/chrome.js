@@ -64,6 +64,32 @@
       }
     },
     {
+      "route": "tools/index.html",
+      "href": {
+        "hant": "/tools/",
+        "hans": "/zh-hans/tools/",
+        "en": "/en/tools/"
+      },
+      "label": {
+        "hant": "工具",
+        "hans": "工具",
+        "en": "Tools"
+      }
+    },
+    {
+      "route": "process/index.html",
+      "href": {
+        "hant": "/process/",
+        "hans": "/zh-hans/process/",
+        "en": "/en/process/"
+      },
+      "label": {
+        "hant": "流程",
+        "hans": "流程",
+        "en": "Process"
+      }
+    },
+    {
       "route": "insights/index.html",
       "href": {
         "hant": "/insights/",
