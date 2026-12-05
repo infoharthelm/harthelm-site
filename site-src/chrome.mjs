@@ -4,6 +4,7 @@ import {
   ADDRESS,
   PHONE_DISPLAY,
   PHONE_WA,
+  RENEWAL_DIAGNOSIS_LABEL,
   SITE_ORIGIN,
   STR,
 } from "./content.mjs";
@@ -71,6 +72,79 @@ export function absoluteUrlFor(langId, route, opts) {
 }
 
 const OG_LOCALE = { hant: "zh_TW", hans: "zh_CN", en: "en_US" };
+
+/* 结构化数据：站点级 Organization + WebSite；服务页另加 Service/OfferCatalog。
+   文字一律取自 content.mjs 既有条目，不新增任何事实。 */
+function serviceNames(lang) {
+  return [
+    RENEWAL_DIAGNOSIS_LABEL[lang],
+    t(lang, "life.s2"),
+    t(lang, "life.s3"),
+    t(lang, "life.s4"),
+  ];
+}
+
+function orgNode(lang) {
+  return {
+    "@type": "ProfessionalService",
+    "@id": SITE_ORIGIN + "/#organization",
+    name: "HARTHELM｜家舵",
+    alternateName: "HARTHELM",
+    url: SITE_ORIGIN + "/",
+    logo: SITE_ORIGIN + "/assets/logo-horizontal-reversed.png",
+    image: SITE_ORIGIN + "/assets/og-share-1200x630.png",
+    telephone: PHONE_DISPLAY,
+    email: EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: ADDRESS[lang] || ADDRESS.hant,
+      addressCountry: "HK",
+    },
+    areaServed: [
+      { "@type": "Country", name: "Hong Kong" },
+      { "@type": "Country", name: "Singapore" },
+    ],
+    knowsLanguage: ["zh-Hant", "zh-Hans", "en"],
+    description: t(lang, "meta.home.desc"),
+  };
+}
+
+export function jsonLdBlock(lang, route, canonical) {
+  const meta = LANGS.find((item) => item.id === lang);
+  const graph = [
+    orgNode(lang),
+    {
+      "@type": "WebSite",
+      "@id": SITE_ORIGIN + "/#website",
+      url: SITE_ORIGIN + "/",
+      name: "HARTHELM｜家舵",
+      inLanguage: meta.html,
+      publisher: { "@id": SITE_ORIGIN + "/#organization" },
+    },
+  ];
+  if (route === "services/index.html") {
+    graph.push({
+      "@type": "Service",
+      "@id": canonical + "#service",
+      serviceType: t(lang, "nav.services"),
+      provider: { "@id": SITE_ORIGIN + "/#organization" },
+      areaServed: [
+        { "@type": "Country", name: "Hong Kong" },
+        { "@type": "Country", name: "Singapore" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: t(lang, "nav.services"),
+        itemListElement: serviceNames(lang).map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    });
+  }
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("</", "<\\/");
+  return `<script type="application/ld+json">${json}</script>`;
+}
 
 export function seoHeadBlock(lang, route, title, description, opts) {
   const canonical = absoluteUrlFor(lang, route, opts);
@@ -199,6 +273,7 @@ export function shell(lang, route, title, description, body, opts) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${seoHeadBlock(lang, route, title, description, opts)}<meta name="description" content="${esc(description)}">
+${jsonLdBlock(lang, route, absoluteUrlFor(lang, route, opts))}
 ${robots}<link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 ${alternates(route, opts)}
