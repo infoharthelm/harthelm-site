@@ -579,6 +579,10 @@ export const STR = {
   "proc.planTitle": row("一份交付裡有甚麼、不是甚麼", "一份交付里有什么、不是什么", "What a delivery covers, and what it does not"),
   "proc.planYes": row("是", "是", "It is"),
   "proc.planNo": row("不是", "不是", "It is not"),
+  "proc.accTitle": row("我們怎麼確保資料準確", "我们怎么确保资料准确", "How we keep the information accurate"),
+  "proc.accLead": row("政策與流程會變。我們的做法是讓你可以自己核對。", "政策与流程会变。我们的做法是让你可以自己核对。", "Policy and process change. Our approach is to leave you able to check it yourself."),
+  "proc.updTitle": row("你會收到甚麼、多久一次", "你会收到什么、多久一次", "What you receive, and how often"),
+  "proc.updLead": row("不是要你來問，是我們按節點主動給。", "不是要你来问，是我们按节点主动给。", "You do not have to chase us; these arrive on a schedule."),
   "proc.sampleNote": row("示意代號", "示意代号", "Illustration only"),
   "proc.row1.next": row("遞交前再核對", "递交前再核对", "Another check before filing"),
   "proc.row2.next": row("看材料是否齊備", "看材料是否齐备", "Whether the papers are complete"),
@@ -866,9 +870,9 @@ export const CASES = [
       "The published note did not describe what was done."
     ),
     outcome: row(
-      "該則寫獲得批准。按其寫明的遞交與結果日期，間隔約 7 日。該則未提供可信時間線。約 7 日不是時限。Employment Pass 不是永久居民或公民身份。",
-      "该则写获得批准。按其写明的递交与结果日期，间隔约 7 日。该则未提供可信时间线。约 7 日不是时限。Employment Pass 不是永久居民或公民身份。",
-      "The note recorded an approval. On the filing and result dates it gave, the gap was about seven days. The same note also used two conflicting sets of years, so this page does not adopt a specific timeline. About seven days is not a timetable. An Employment Pass is not permanent residence or citizenship."
+      "該則寫獲得批准。按其寫明的遞交與結果日期，間隔約 7 日。該則未寫明時間線。約 7 日不是時限。Employment Pass 不是永久居民或公民身份。",
+      "该则写获得批准。按其写明的递交与结果日期，间隔约 7 日。该则未写明时间线。约 7 日不是时限。Employment Pass 不是永久居民或公民身份。",
+      "The note recorded an approval. On the filing and result dates it gave, the gap was about seven days. The note does not state a timeline. About seven days is not a timetable. An Employment Pass is not permanent residence or citizenship."
     ),
   },
   {

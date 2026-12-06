@@ -395,6 +395,48 @@ function process(lang) {
   ]
     .map(([yes, no]) => `<tr><td>${esc(tx(lang, yes))}</td><td>${esc(tx(lang, no))}</td></tr>`)
     .join("");
+  const accuracyCards = [
+    [
+      { hant: "鏈到官方原件", hans: "链到官方原件", en: "Links to the original" },
+      { hant: "每個政策頁都附官方連結，你可以自己逐條對照，不必只信我們的摘要。", hans: "每个政策页都附官方链接，你可以自己逐条对照，不必只信我们的摘要。", en: "Every policy page links to the official source, so you can check each point yourself instead of trusting our summary." },
+    ],
+    [
+      { hant: "標明資料整理日期", hans: "标明资料整理日期", en: "A dated compilation" },
+      { hant: "每頁寫明資料整理日期；政策有變動時，以官方頁面當日內容為準。", hans: "每页写明资料整理日期；政策有变动时，以官方页面当日内容为准。", en: "Each page states the date the material was compiled; where a policy has changed, the official page of the day prevails." },
+    ],
+    [
+      { hant: "兩人交叉核對", hans: "两人交叉核对", en: "Two pairs of eyes" },
+      { hant: "交付給你的材料，由兩個人分別核對後才交出去。", hans: "交付给你的材料，由两个人分别核对后才交出去。", en: "Anything handed to you has been checked by two people before it leaves." },
+    ],
+    [
+      { hant: "不寫保證", hans: "不写保证", en: "No promises" },
+      { hant: "不寫「保證獲批」，也不把單一個案寫成可以複製的結果。審批由當局決定。", hans: "不写「保证获批」，也不把单一个案写成可以复制的结果。审批由当局决定。", en: "We do not promise an approval, and we do not turn one case into a repeatable result. The authority decides." },
+    ],
+  ]
+    .map(([t, b]) => `<article class="card is-animate"><h3>${esc(tx(lang, t))}</h3><p>${esc(tx(lang, b))}</p></article>`)
+    .join("");
+
+  const updateCards = [
+    [
+      { hant: "材料進度", hans: "材料进度", en: "Paper progress" },
+      { hant: "材料有變動就更新，不用你來問。", hans: "材料有变动就更新，不用你来问。", en: "Updated when the papers change; you do not have to ask." },
+    ],
+    [
+      { hant: "節點提醒", hans: "节点提醒", en: "Date reminders" },
+      { hant: "續簽前 90、60 天各提醒一次，並附上要準備的東西。", hans: "续签前 90、60 天各提醒一次，并附上要准备的东西。", en: "One reminder at 90 days and one at 60 days before an extension, each with the list of what to prepare." },
+    ],
+    [
+      { hant: "政策變動", hans: "政策变动", en: "Policy changes" },
+      { hant: "與你相關的政策有變更時，我們主動告知，不等你發現。", hans: "与你相关的政策有变更时，我们主动告知，不等你发现。", en: "When a policy that affects you changes, we tell you first rather than waiting for you to find it." },
+    ],
+    [
+      { hant: "溝通渠道", hans: "沟通渠道", en: "How to reach us" },
+      { hant: "WhatsApp 或 office@harthelm.com；一般查詢在一個工作日內回覆。", hans: "WhatsApp 或 office@harthelm.com；一般查询在一个工作日内回复。", en: "WhatsApp or office@harthelm.com; general enquiries are answered within one working day." },
+    ],
+  ]
+    .map(([t, b]) => `<article class="card is-animate"><h3>${esc(tx(lang, t))}</h3><p>${esc(tx(lang, b))}</p></article>`)
+    .join("");
+
   const body = `${wideHead(lang, t(lang, "proc.kicker"), t(lang, "proc.title"), esc(t(lang, "proc.lead")))}
   <section class="section section-ivory" id="service-line">
     <div class="wrap">
@@ -424,6 +466,20 @@ function process(lang) {
           <tbody>${planCompare}</tbody>
         </table>
       </div>
+    </div>
+  </section>
+  <section class="section section-ivory" id="accuracy">
+    <div class="wrap">
+      <h2>${esc(t(lang, "proc.accTitle"))}</h2>
+      <p class="intro">${esc(t(lang, "proc.accLead"))}</p>
+      <div class="cards-4">${accuracyCards}</div>
+    </div>
+  </section>
+  <section class="section section-paper" id="updates">
+    <div class="wrap">
+      <h2>${esc(t(lang, "proc.updTitle"))}</h2>
+      <p class="intro">${esc(t(lang, "proc.updLead"))}</p>
+      <div class="cards-4">${updateCards}</div>
     </div>
   </section>`;
   return shell(lang, "process/index.html", "HARTHELM · " + t(lang, "proc.title"), t(lang, "proc.lead"), body);
