@@ -349,14 +349,6 @@ function process(lang) {
   ].map(([code, status, next, tone]) => {
     return `<tr><td>${esc(code)}</td><td class="${tone}">${esc(status)}</td><td>${esc(next)}</td><td>${esc(t(lang, "proc.sampleNote"))}</td></tr>`;
   }).join("");
-  const linkedin = [
-    ["proc.li.1s", "proc.li.1t", "proc.li.1n", "status-draft"],
-    ["proc.li.2s", "proc.li.2t", "proc.li.2n", "status-wait"],
-    ["proc.li.3s", "proc.li.3t", "proc.li.3n", "status-done"],
-  ].map(([step, status, note, tone]) => {
-    return `<tr><td>${esc(t(lang, step))}</td><td class="${tone}">${esc(t(lang, status))}</td><td>${esc(t(lang, note))}</td></tr>`;
-  }).join("");
-  const xhs = flowLine([1, 2, 3, 4, 5, 6].map((n) => t(lang, "proc.xhs." + n)));
   const body = `${wideHead(lang, t(lang, "proc.kicker"), t(lang, "proc.title"), esc(t(lang, "proc.lead")))}
   <section class="section section-ivory" id="service-line">
     <div class="wrap">
@@ -376,28 +368,6 @@ function process(lang) {
           <tbody>${rows}</tbody>
         </table>
       </div>
-    </div>
-  </section>
-  <section class="section section-ivory" id="content-ops">
-    <div class="wrap">
-      <h2>${esc(t(lang, "proc.contentTitle"))}</h2>
-      <article class="card" style="margin-top:18px">
-        <div class="mark">${esc(t(lang, "proc.xhs.badge"))}</div>
-        <h3>${esc(t(lang, "proc.xhs.title"))}</h3>
-        ${xhs}
-        <p class="muted">${esc(t(lang, "proc.xhs.note"))}</p>
-      </article>
-      <article class="card" style="margin-top:16px">
-        <div class="mark mark-placeholder">${esc(t(lang, "proc.li.badge"))}</div>
-        <h3>${esc(t(lang, "proc.li.title"))}</h3>
-        <p>${esc(t(lang, "proc.li.body"))}</p>
-        <div class="table-wrap">
-          <table class="data">
-            <thead><tr><th>${esc(t(lang, "proc.li.step"))}</th><th>${esc(t(lang, "proc.li.status"))}</th><th>${esc(t(lang, "proc.li.note"))}</th></tr></thead>
-            <tbody>${linkedin}</tbody>
-          </table>
-        </div>
-      </article>
     </div>
   </section>`;
   return shell(lang, "process/index.html", "HARTHELM · " + t(lang, "proc.title"), t(lang, "proc.lead"), body);

@@ -545,9 +545,9 @@ export const STR = {
   "proc.kicker": row("PROCESS", "PROCESS", "PROCESS"),
   "proc.title": row("對客宣傳與服務流程", "对客宣传与服务流程", "Client outreach and service process"),
   "proc.lead": row(
-    "用公開語言說明服務步驟、材料進度，以及內容獲客的示意。客戶只以代號出現。這裡不是內部作業全文。",
-    "用公开语言说明服务步骤、材料进度，以及内容获客的示意。客户只以代号出现。这里不是内部作业全文。",
-    "Service steps, paper progress, and content acquisition, in plain public language. People appear only as codes. This is not an internal working text."
+    "用公開語言說明服務步驟與材料進度。客戶只以代號出現。這裡不是內部作業全文。",
+    "用公开语言说明服务步骤与材料进度。客户只以代号出现。这里不是内部作业全文。",
+    "Service steps and paper progress, in plain public language. People appear only as codes. This is not an internal working text."
   ),
   "proc.lineTitle": row("服務線四步", "服务线四步", "Four steps on the service line"),
   "proc.s1b": row("梳理背景優勢與路徑，排查風險盲區。", "梳理背景优势与路径，排查风险盲区。", "Sort strengths and paths, and look for blind spots."),
