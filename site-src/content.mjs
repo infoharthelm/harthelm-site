@@ -9,10 +9,11 @@ export const RENEWAL_DIAGNOSIS_LABEL = {
 
 export const PHONE_DISPLAY = "+852 5261 2799";
 export const PHONE_WA = "85252612799";
+// 總表 4-03（已批）：對外地址只用商業登記證上的英文地址，不另寫中文地址。
 export const ADDRESS = {
-  hant: "香港九龍旺角彌敦道 721-725 號比利時銀行大廈 14 樓 1405B 室",
-  hans: "香港九龙旺角弥敦道 721-725 号比利时银行大厦 14 楼 1405B 室",
-  en: "香港九龍旺角彌敦道 721-725 號比利時銀行大廈 14 樓 1405B 室",
+  hant: "FLAT/RM 1405B 14/F THE BELGIAN BANK BUILDING, NOS.721-725 NATHAN ROAD, MONGKOK, KL",
+  hans: "FLAT/RM 1405B 14/F THE BELGIAN BANK BUILDING, NOS.721-725 NATHAN ROAD, MONGKOK, KL",
+  en: "FLAT/RM 1405B 14/F THE BELGIAN BANK BUILDING, NOS.721-725 NATHAN ROAD, MONGKOK, KL",
 };
 
 function row(hant, hans, en) {
@@ -104,9 +105,9 @@ export const STR = {
   ),
   "life.s4": row("續簽節點與永居規劃", "续签节点与永居规划", "Extension dates, and right of abode"),
   "life.s4b": row(
-    "在續簽前 120、90、60、40 天進行提醒與材料逐項覆核。是否可延長逗留或其後轉為永久居民，由當局及當時法例決定。",
-    "在续签前 120、90、60、40 天进行提醒与材料逐项复核。是否可延长逗留或其后转为永久居民，由当局及当时法例决定。",
-    "Reminders and a line-by-line check of papers at 120, 90, 60, and 40 days before an extension. Whether stay can be extended, or later become right of abode, is for the authority and the law then in force."
+    "在續簽前 90、60 天進行提醒與材料逐項覆核。是否可延長逗留或其後轉為永久居民，由當局及當時法例決定。",
+    "在续签前 90、60 天进行提醒与材料逐项复核。是否可延长逗留或其后转为永久居民，由当局及当时法例决定。",
+    "Reminders and a line-by-line check of papers at 90 and 60 days before an extension. Whether stay can be extended, or later become right of abode, is for the authority and the law then in force."
   ),
   "life.caveat": row(
     "以上是服務範圍，審批由有關當局決定，不構成結果承諾。",
@@ -237,7 +238,7 @@ export const STR = {
   "foot.entityLabel": row("服務合約主體", "服务合约主体", "Contracting entity"),
   "foot.entityName": row(
     "宜居（國際）控股股份有限公司",
-    "宜居（國際）控股股份有限公司",
+    "宜居（国际）控股股份有限公司",
     "宜居（國際）控股股份有限公司"
   ),
   "foot.entityEn": row(
@@ -270,7 +271,7 @@ export const STR = {
   "about.do1": row("續簽材料的風險梳理，以及受僱與自僱路徑的對照。", "续签材料的风险梳理，以及受雇与自雇路径的对照。", "A risk read of extension papers, and a comparison of employed and self-employed paths."),
   "about.do2": row("香港公司註冊、可核驗的實體辦公室、租約厘印。", "香港公司注册、可核验的实体办公室、租约厘印。", "Hong Kong incorporation, an office that can be checked, and stamping of the lease."),
   "about.do3": row("強積金、薪資、合同與核數文件一類的經營記錄。", "强积金、薪资、合同与核数文件一类的经营记录。", "An operating record: MPF, payroll, contracts, and audit papers."),
-  "about.do4": row("續簽前 120、90、60、40 天的提醒。已合作客戶可在其自己的域名上整理經營資料與到期提醒。", "续签前 120、90、60、40 天的提醒。已合作客户可在其自己的域名上整理经营资料与到期提醒。", "Reminders at 120, 90, 60, and 40 days before an extension. Engaged clients may organise operating records and due-date reminders on their own domain."),
+  "about.do4": row("續簽前 90、60 天的提醒。已合作客戶可在其自己的域名上整理經營資料與到期提醒。", "续签前 90、60 天的提醒。已合作客户可在其自己的域名上整理经营资料与到期提醒。", "Reminders at 90 and 60 days before an extension. Engaged clients may organise operating records and due-date reminders on their own domain."),
   "about.dontTitle": row("對客承諾", "对客承诺", "What we stand by"),
   "about.dont1": row("不承諾獲批、不寫申請結果的比例、不把單一個案寫成可複製結果。", "不承诺获批、不写申请结果的比例、不把单一个案写成可复制结果。", "We do not promise approval, we do not publish how often applications succeed, and we do not treat one case as a result you can copy."),
   "about.dont2": row("不把工作准證或學生入境寫成已經取得永久居民或公民身份。", "不把工作准证或学生入境写成已经取得永久居民或公民身份。", "A work pass or a student entry is not written up as permanent residence or citizenship."),
@@ -538,7 +539,7 @@ export const STR = {
   "home.flow.3t": row("經營記錄", "经营记录", "Operating record"),
   "home.flow.3b": row("強積金、薪資、合同與核數文件。", "强积金、薪资、合同与核数文件。", "MPF, payroll, contracts, and audit papers."),
   "home.flow.4t": row("節點提醒", "节点提醒", "Date reminders"),
-  "home.flow.4b": row("續簽前 120、90、60、40 天覆核。", "续签前 120、90、60、40 天复核。", "A check at 120, 90, 60, and 40 days before an extension."),
+  "home.flow.4b": row("續簽前 90、60 天覆核。", "续签前 90、60 天复核。", "A check at 90 and 60 days before an extension."),
   "home.flow.more": row("打開完整流程", "打开完整流程", "Open the full process"),
   "proc.kicker": row("PROCESS", "PROCESS", "PROCESS"),
   "proc.title": row("對客宣傳與服務流程", "对客宣传与服务流程", "Client outreach and service process"),
@@ -552,9 +553,9 @@ export const STR = {
   "proc.s2b": row("公司註冊、可核驗的辦公室、租約厘印。", "公司注册、可核验的办公室、租约厘印。", "Incorporation, an office that can be checked, and a stamped lease."),
   "proc.s3b": row("強積金、薪資、合同與審計底稿。", "强积金、薪资、合同与审计底稿。", "MPF, payroll, contracts, and audit working papers."),
   "proc.s4b": row(
-    "120、90、60、40 天提醒與覆核。是否延長逗留或轉為永久居民，由當局及當時法例決定。",
-    "120、90、60、40 天提醒与复核。是否延长逗留或转为永久居民，由当局及当时法例决定。",
-    "Reminders and a review at 120, 90, 60, and 40 days. Whether stay is extended, or later becomes right of abode, is for the authority and the law then in force."
+    "90、60 天提醒與覆核。是否延長逗留或轉為永久居民，由當局及當時法例決定。",
+    "90、60 天提醒与复核。是否延长逗留或转为永久居民，由当局及当时法例决定。",
+    "Reminders and a review at 90 and 60 days. Whether stay is extended, or later becomes right of abode, is for the authority and the law then in force."
   ),
   "proc.journeyTitle": row("客戶八狀態（代號示意）", "客户八状态（代号示意）", "Eight client statuses (coded)"),
   "proc.journeyLead": row(

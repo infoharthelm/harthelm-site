@@ -88,9 +88,9 @@ function orgNode(lang) {
   return {
     "@type": "ProfessionalService",
     "@id": SITE_ORIGIN + "/#organization",
-    name: "HARTHELM｜家舵",
+    name: lang === "en" ? "HARTHELM" : "HARTHELM｜家舵",
     alternateName: "HARTHELM",
-    url: SITE_ORIGIN + "/",
+    url: absoluteUrlFor(lang, "index.html"),
     logo: SITE_ORIGIN + "/assets/logo-horizontal-reversed.png",
     image: SITE_ORIGIN + "/assets/og-share-1200x630.png",
     telephone: PHONE_DISPLAY,
@@ -116,8 +116,8 @@ export function jsonLdBlock(lang, route, canonical) {
     {
       "@type": "WebSite",
       "@id": SITE_ORIGIN + "/#website",
-      url: SITE_ORIGIN + "/",
-      name: "HARTHELM｜家舵",
+      url: absoluteUrlFor(lang, "index.html"),
+      name: lang === "en" ? "HARTHELM" : "HARTHELM｜家舵",
       inLanguage: meta.html,
       publisher: { "@id": SITE_ORIGIN + "/#organization" },
     },
@@ -217,9 +217,7 @@ export function footer(lang, opts) {
     ? `<p>${esc(t(lang, "foot.entityEn"))}</p>`
     : `<p>${esc(t(lang, "foot.entityLabel"))}：${esc(t(lang, "foot.entityName"))}</p>
           <p>${esc(t(lang, "foot.entityEn"))}</p>`;
-  const address = legalPage && lang === "en"
-    ? esc("FLAT/RM 1405B 14/F THE BELGIAN BANK BUILDING, NOS.721-725 NATHAN ROAD, MONGKOK, KL") + "<br>" + esc(ADDRESS.en)
-    : esc(ADDRESS[lang]);
+  const address = esc(ADDRESS[lang]);
   const disclaimer = legalPage ? esc(legalDisclaimer(lang)) : esc(t(lang, "foot.disclaimer"));
   const pages = NAV.map(([route, key]) => {
     return `<li><a href="${esc(urlFor(lang, route))}">${esc(t(lang, key))}</a></li>`;

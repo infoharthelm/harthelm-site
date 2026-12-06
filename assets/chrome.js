@@ -182,7 +182,7 @@
       "disclaimer": "以上為服務範圍介紹，不構成獲批承諾；個案以香港入境事務處、新加坡人力部（MOM）及相關部門要求為準。審批由有關當局酌情決定，個別結果不同。累計接觸與服務個案 1000 餘個（不以獲批計）。個人資料依香港《個人資料（私隱）條例》（第 486 章）處理。",
       "legalDisclaimer": "以上為服務範圍介紹，不構成獲批承諾；個案以香港入境事務處、新加坡人力部（MOM）及相關部門要求為準。審批由有關當局酌情決定，個別結果不同。累計接觸與服務個案 1000 餘個（不以獲批計）。個人資料依香港《個人資料（私隱）條例》（第 486 章）處理。如涉及新加坡的個人資料，亦按新加坡《個人資料保護法》（Personal Data Protection Act 2012）處理。",
       "wa": "WhatsApp",
-      "address": "香港九龍旺角彌敦道 721-725 號比利時銀行大廈 14 樓 1405B 室",
+      "address": "FLAT/RM 1405B 14/F THE BELGIAN BANK BUILDING, NOS.721-725 NATHAN ROAD, MONGKOK, KL",
       "menu": "開啟選單",
       "primary": "主要導覽",
       "langGroup": "語言"
@@ -190,7 +190,7 @@
     "hans": {
       "tagline": "WHERE FAMILY FINDS ITS DIRECTION",
       "entityLabel": "服务合约主体",
-      "entityName": "宜居（國際）控股股份有限公司",
+      "entityName": "宜居（国际）控股股份有限公司",
       "entityEn": "英文法定名称：HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED",
       "contact": "联络我们",
       "quick": "页面",
@@ -198,7 +198,7 @@
       "disclaimer": "以上为服务范围介绍，不构成获批承诺；个案以香港入境事务处、新加坡人力部（MOM）及相关部门要求为准。审批由有关当局酌情决定，个别结果不同。累计接触与服务个案 1000 余个（不以获批计）。个人资料依香港《个人资料（私隐）条例》（第 486 章）处理。",
       "legalDisclaimer": "以上为服务范围介绍，不构成获批承诺；个案以香港入境事务处、新加坡人力部（MOM）及相关部门要求为准。审批由有关当局酌情决定，个别结果不同。累计接触与服务个案 1000 余个（不以获批计）。个人资料依香港《个人资料（私隐）条例》（第 486 章）处理。如涉及新加坡的个人资料，亦按新加坡《个人资料保护法》（Personal Data Protection Act 2012）处理。",
       "wa": "WhatsApp",
-      "address": "香港九龙旺角弥敦道 721-725 号比利时银行大厦 14 楼 1405B 室",
+      "address": "FLAT/RM 1405B 14/F THE BELGIAN BANK BUILDING, NOS.721-725 NATHAN ROAD, MONGKOK, KL",
       "menu": "打开菜单",
       "primary": "主导航",
       "langGroup": "语言"
@@ -214,7 +214,7 @@
       "disclaimer": "The pages describe a scope of work. They are not a promise of approval. Each case follows the requirements of Hong Kong Immigration, Singapore MOM, and any other authority involved. Those authorities decide, and individual outcomes differ. More than 1,000 cases we have come into contact with or served (not counted by approvals). Personal data we receive is handled under the Personal Data (Privacy) Ordinance (Cap. 486).",
       "legalDisclaimer": "The pages describe a scope of work. They are not a promise of approval. Each case follows the requirements of Hong Kong Immigration, Singapore MOM, and any other authority involved. Those authorities decide, and individual outcomes differ. More than 1,000 cases we have come into contact with or served (not counted by approvals). Personal data we receive is handled under the Personal Data (Privacy) Ordinance (Cap. 486). Where personal data relates to Singapore, it is also handled under Singapore’s Personal Data Protection Act 2012.",
       "wa": "WhatsApp",
-      "address": "香港九龍旺角彌敦道 721-725 號比利時銀行大廈 14 樓 1405B 室",
+      "address": "FLAT/RM 1405B 14/F THE BELGIAN BANK BUILDING, NOS.721-725 NATHAN ROAD, MONGKOK, KL",
       "menu": "Open menu",
       "primary": "Primary",
       "langGroup": "Language"

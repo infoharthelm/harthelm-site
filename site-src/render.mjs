@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import {
   ADDRESS,
@@ -505,7 +506,7 @@ const LEGAL = [
     p: [
       {
         hant: "資料使用者是宜居（國際）控股股份有限公司 / HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED（下稱「我們」）。HARTHELM 是我們的服務品牌，不是另一個資料使用者。個人資料主任（亦為新加坡《個人資料保護法》下的資料保護主任）的業務聯絡是 office@harthelm.com。對外電郵只使用這個地址。",
-        hans: "资料使用者是宜居（國際）控股股份有限公司 / HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED（下称「我们」）。HARTHELM 是我们的服务品牌，不是另一个资料使用者。个人资料主任（亦为新加坡《个人资料保护法》下的资料保护主任）的业务联络是 office@harthelm.com。对外电邮只使用这个地址。",
+        hans: "资料使用者是宜居（国际）控股股份有限公司 / HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED（下称「我们」）。HARTHELM 是我们的服务品牌，不是另一个资料使用者。个人资料主任（亦为新加坡《个人资料保护法》下的资料保护主任）的业务联络是 office@harthelm.com。对外电邮只使用这个地址。",
         en: "The data user is 宜居（國際）控股股份有限公司 / HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED (“we”). HARTHELM is our service brand, not a separate data user. The business contact for the personal data officer, who is also the data protection officer under Singapore’s Personal Data Protection Act, is office@harthelm.com. That is the only email we use publicly.",
       },
     ],
@@ -639,7 +640,12 @@ function legal(lang) {
   });
   const body = `${pageHead(lang, t(lang, "legal.title"), esc(effective))}
   <article class="prose"><div class="wrap-s">${blocks}</div></article>`;
-  return shell(lang, "legal/index.html", "HARTHELM · " + t(lang, "legal.title"), effective, body, { legal: true });
+  const desc = tx(lang, {
+    hant: "本聲明以繁體中文、簡體中文和英文一併發布。三種文本具同等效力。若含義有衝突，以繁體中文為準。生效日期：2026-11-10。",
+    hans: "本声明以繁体中文、简体中文和英文一并发布。三种文本具同等效力。若含义有冲突，以繁体中文为准。生效日期：2026-11-10。",
+    en: "This notice is published in Traditional Chinese, Simplified Chinese, and English together. The three texts have equal force. If they conflict, the Traditional Chinese text prevails. Effective date: 2026-11-10.",
+  });
+  return shell(lang, "legal/index.html", "HARTHELM · " + t(lang, "legal.title"), desc, body, { legal: true });
 }
 
 function boardStatement(lang) {
@@ -922,7 +928,14 @@ function patchSelfcheckChrome(outRoot) {
   html = html.replace(/<link rel="canonical" href="[^"]+">\n?/g, "");
   html = html.replace(/<meta property="og:[^"]+" content="[^"]*">\n?/g, "");
   html = html.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?/g, "");
+  html = html.replace(/<meta name="twitter:[^"]+" content="[^"]*">\n?/g, "");
   html = html.replace(/<title>[^<]*<\/title>\s*/, (chunk) => chunk + seo);
+  const headEnd = html.indexOf("</head>");
+  if (headEnd > 0) {
+    // 一次折叠 head 内的连续空行；正则要能吃 \r\n（Windows 检出是 CRLF，否则匹配不到会越跑越长）
+    const nl = html.includes("\r\n") ? "\r\n" : "\n";
+    html = html.slice(0, headEnd).replace(/\r?\n(?:[ \t]*\r?\n)+/g, nl) + html.slice(headEnd);
+  }
   const beforeIcons = html.match(/<link rel="icon" href="\/assets\/favicon\.ico"/);
   if (!beforeIcons) throw new Error("selfcheck favicon not found");
   html = html.replace(
@@ -958,29 +971,42 @@ function sitemapAlternateLinks(route) {
   }).join("\n    ");
 }
 
+const TODAY = new Date().toISOString().slice(0, 10);
+
+/** 由站点 URL 反推仓库内文件路径（"/en/services/" -> "en/services/index.html"）。 */
+function fileForUrl(urlPath) {
+  if (urlPath === "/") return "index.html";
+  if (urlPath.endsWith("/")) return urlPath.slice(1) + "index.html";
+  return urlPath.slice(1);
+}
+
+/** lastmod 取该页最后一次提交日；工作区有未提交改动时用当天。绝不一律写「渲染当天」。 */
+function lastmodFor(urlPath) {
+  const rel = fileForUrl(urlPath);
+  try {
+    const dirty = execFileSync("git", ["status", "--porcelain", "--", rel], { encoding: "utf8" }).trim();
+    if (dirty) return TODAY;
+    const out = execFileSync("git", ["log", "-1", "--date=short", "--format=%ad", "--", rel], {
+      encoding: "utf8",
+    }).trim();
+    return out || TODAY;
+  } catch {
+    return TODAY;
+  }
+}
+
 function emitSitemapAndRobots(outRoot) {
-  const lastmod = new Date().toISOString().slice(0, 10);
   const urlBlocks = [];
   for (const route of SITEMAP_ROUTES) {
     for (const lang of LANGS) {
       const loc = absoluteUrlFor(lang.id, route);
       urlBlocks.push(`  <url>
     <loc>${esc(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${lastmodFor(urlFor(lang.id, route))}</lastmod>
     ${sitemapAlternateLinks(route)}
   </url>`);
     }
   }
-  const selfcheckLoc = absoluteUrlFor("hans", "selfcheck/index.html", { fixedPath: "/selfcheck/" });
-  const selfcheckAlts = LANGS.map((item) => {
-    const href = absoluteUrlFor(item.id, "selfcheck/index.html", { fixedPath: "/selfcheck/" });
-    return `<xhtml:link rel="alternate" hreflang="${item.html}" href="${esc(href)}"/>`;
-  }).join("\n    ");
-  urlBlocks.push(`  <url>
-    <loc>${esc(selfcheckLoc)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    ${selfcheckAlts}
-  </url>`);
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
