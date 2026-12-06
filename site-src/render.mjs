@@ -317,11 +317,11 @@ function tools(lang) {
       <div class="cards-2">
         <article class="card">
           <h3>${esc(t(lang, "tools.board.1t"))}</h3>
-          <img class="mock-img" src="/assets/mock-boards/lead-diagnosis-board.jpg" alt="${esc(t(lang, "tools.board.1alt"))}" width="1600" height="900">
+          <img class="mock-img" src="/assets/mock-boards/lead-diagnosis-board.jpg" alt="${esc(t(lang, "tools.board.1alt"))}" width="1280" height="720">
         </article>
         <article class="card">
           <h3>${esc(t(lang, "tools.board.2t"))}</h3>
-          <img class="mock-img" src="/assets/mock-boards/engaged-client-board.jpg" alt="${esc(t(lang, "tools.board.2alt"))}" width="1600" height="900">
+          <img class="mock-img" src="/assets/mock-boards/engaged-client-board.jpg" alt="${esc(t(lang, "tools.board.2alt"))}" width="1280" height="720">
         </article>
       </div>
       <p class="note-box">${esc(t(lang, "tools.board.warn"))}</p>
@@ -338,17 +338,63 @@ function process(lang) {
     ["03", t(lang, "life.s3"), t(lang, "proc.s3b")],
     ["04", t(lang, "life.s4"), t(lang, "proc.s4b")],
   ]);
-  const states = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
-    const circled = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"][n - 1];
-    return circled + " " + t(lang, "proc.state" + n);
-  });
-  const rows = [
-    [tx(lang, { hant: "案例一", hans: "案例一", en: "Case A" }), "③ " + t(lang, "proc.state3"), t(lang, "proc.row1.next"), "status-collect"],
-    [tx(lang, { hant: "案例二", hans: "案例二", en: "Case B" }), "③ " + t(lang, "proc.state3"), t(lang, "proc.row2.next"), "status-collect"],
-    [tx(lang, { hant: "案例三", hans: "案例三", en: "Case C" }), "④ " + t(lang, "proc.state4"), t(lang, "proc.row3.next"), "status-check"],
-  ].map(([code, status, next, tone]) => {
-    return `<tr><td>${esc(code)}</td><td class="${tone}">${esc(status)}</td><td>${esc(next)}</td><td>${esc(t(lang, "proc.sampleNote"))}</td></tr>`;
-  }).join("");
+  // 六个交付步骤：全部取自 A-C-01 已交付内容的结构（诊断→清点→核对→递交→跟进→结果与后续），
+  // 用对客语言重写，不含内部状态机、代号与审批链。
+  const deliverySteps = [
+    [
+      { hant: "初次了解", hans: "初次了解", en: "First conversation" },
+      { hant: "一份風險與路徑對照：哪條路走得通、哪條走不通", hans: "一份风险与路径对照：哪条路走得通、哪条走不通", en: "A risk and route comparison: which paths are open and which are not" },
+      { hant: "先講邊界，再談委託", hans: "先讲边界，再谈委托", en: "Boundaries first, engagement second" },
+    ],
+    [
+      { hant: "資料清點", hans: "资料清点", en: "Paper inventory" },
+      { hant: "一份資料清單＋缺口清單，逐項標明必須與可補", hans: "一份资料清单＋缺口清单，逐项标明必须与可补", en: "A paper list and a gap list, each item marked required or optional" },
+      { hant: "按你的實際情況列，不套模板", hans: "按你的实际情况列，不套模板", en: "Built from your facts, not a template" },
+    ],
+    [
+      { hant: "準備與核對", hans: "准备与核对", en: "Prepare and check" },
+      { hant: "逐項核對後的資料包，以及需要你本人辦理的事項清單", hans: "逐项核对后的资料包，以及需要你本人办理的事项清单", en: "A checked paper set, plus the list of items only you can do" },
+      { hant: "公司註冊、租約厘印、強積金、審計底稿由我們協助整理", hans: "公司注册、租约厘印、强积金、审计底稿由我们协助整理", en: "Incorporation, lease stamping, MPF and audit papers are what we organise" },
+    ],
+    [
+      { hant: "遞交", hans: "递交", en: "Filing" },
+      { hant: "遞交回執與檔案編號，以及後續時程", hans: "递交回执与档案编号，以及后续时程", en: "The receipt and file reference, plus what happens next and when" },
+      { hant: "須本人遞交或到場的部分，由你完成", hans: "须本人递交或到场的部分，由你完成", en: "Where the person must file or attend, that stays with you" },
+    ],
+    [
+      { hant: "跟進與補件", hans: "跟进与补件", en: "Follow-up" },
+      { hant: "每次往來的記錄，以及下一個要做的事", hans: "每次往来的记录，以及下一个要做的事", en: "A record of each exchange and the next action" },
+      { hant: "當局通知一到，當天更新", hans: "当局通知一到，当天更新", en: "Updated the day an authority notice arrives" },
+    ],
+    [
+      { hant: "結果與後續", hans: "结果与后续", en: "Outcome and after" },
+      { hant: "結果說明；獲批後接上經營記錄與 90／60 天節點提醒", hans: "结果说明；获批后接上经营记录与 90／60 天节点提醒", en: "An explanation of the outcome; after approval, the operating record and the 90 and 60 day reminders" },
+      { hant: "結果由當局決定，我們不承諾", hans: "结果由当局决定，我们不承诺", en: "The authority decides; we do not promise an outcome" },
+    ],
+  ]
+    .map(([title, gain, note], i) => {
+      const no = String(i + 1).padStart(2, "0");
+      return `<tr><td>${no}　${esc(tx(lang, title))}</td><td>${esc(tx(lang, gain))}</td><td>${esc(tx(lang, note))}</td></tr>`;
+    })
+    .join("");
+
+  // 「是／不是」对照：直接取自已交付给 A-C-01 的计划书第一节，脱敏后用作对客说明。
+  const planCompare = [
+    [
+      { hant: "按你的實際情況寫的作業計劃", hans: "按你的实际情况写的作业计划", en: "A working plan written from your actual situation" },
+      { hant: "法律、稅務、會計意見", hans: "法律、税务、会计意见", en: "Legal, tax or accounting advice" },
+    ],
+    [
+      { hant: "可以按實際情況修改的草案", hans: "可以按实际情况修改的草案", en: "A draft you can change as facts change" },
+      { hant: "任何審批結果的承諾", hans: "任何审批结果的承诺", en: "Any promise about an approval" },
+    ],
+    [
+      { hant: "與法定事項、文件歸檔配套的路徑", hans: "与法定事项、文件归档配套的路径", en: "A route that fits the statutory items and the filing" },
+      { hant: "代替你決策或簽字", hans: "代替你决策或签字", en: "Making your decisions or signing for you" },
+    ],
+  ]
+    .map(([yes, no]) => `<tr><td>${esc(tx(lang, yes))}</td><td>${esc(tx(lang, no))}</td></tr>`)
+    .join("");
   const body = `${wideHead(lang, t(lang, "proc.kicker"), t(lang, "proc.title"), esc(t(lang, "proc.lead")))}
   <section class="section section-ivory" id="service-line">
     <div class="wrap">
@@ -357,15 +403,25 @@ function process(lang) {
       <p class="intro" style="margin-top:22px">${esc(t(lang, "life.caveat"))}</p>
     </div>
   </section>
-  <section class="section section-paper" id="client-journey">
+  <section class="section section-paper" id="delivery-steps">
     <div class="wrap">
       <h2>${esc(t(lang, "proc.journeyTitle"))}</h2>
       <p class="intro">${esc(t(lang, "proc.journeyLead"))}</p>
-      ${flowLine(states)}
       <div class="table-wrap">
         <table class="data">
-          <thead><tr><th>${esc(t(lang, "proc.col.code"))}</th><th>${esc(t(lang, "proc.col.status"))}</th><th>${esc(t(lang, "proc.col.next"))}</th><th>${esc(t(lang, "proc.col.note"))}</th></tr></thead>
-          <tbody>${rows}</tbody>
+          <thead><tr><th>${esc(t(lang, "proc.col.code"))}</th><th>${esc(t(lang, "proc.col.status"))}</th><th>${esc(t(lang, "proc.col.next"))}</th></tr></thead>
+          <tbody>${deliverySteps}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section section-ivory" id="what-it-is">
+    <div class="wrap">
+      <h2>${esc(t(lang, "proc.planTitle"))}</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>${esc(t(lang, "proc.planYes"))}</th><th>${esc(t(lang, "proc.planNo"))}</th></tr></thead>
+          <tbody>${planCompare}</tbody>
         </table>
       </div>
     </div>
@@ -442,8 +498,8 @@ const ASMTP_PARAS = [
     en: "The Admission Scheme for Mainland Talents and Professionals is for mainland residents who already have employment in Hong Kong. Unlike the Top Talent Pass and Quality Migrant Admission, a real post generally comes first.",
   },
   {
-    hant: "HARTHELM 可以按已公開的服務範圍，協助整理與公司、職位和經營留痕有關的資料。職位是否真實、薪酬是否大致符合市場、申請是否批准，都由入境處判斷。本頁不報一個專才套餐價格，也不把自僱架構寫成當然符合專才的聘用要求。",
-    hans: "HARTHELM 可以按已公开的服务范围，协助整理与公司、职位和经营留痕有关的资料。职位是否真实、薪酬是否大致符合市场、申请是否批准，都由入境处判断。本页不报一个专才套餐价格，也不把自雇架构写成当然符合专才的聘用要求。",
+    hant: "HARTHELM 可以按已公開的服務範圍，協助整理與公司、職位和經營記錄有關的資料。職位是否真實、薪酬是否大致符合市場、申請是否批准，都由入境處判斷。本頁不報一個專才套餐價格，也不把自僱架構寫成當然符合專才的聘用要求。",
+    hans: "HARTHELM 可以按已公开的服务范围，协助整理与公司、职位和经营记录有关的资料。职位是否真实、薪酬是否大致符合市场、申请是否批准，都由入境处判断。本页不报一个专才套餐价格，也不把自雇架构写成当然符合专才的聘用要求。",
     en: "Within the scope already published, HARTHELM can help organise papers about a company, a post, and the operating record. Whether the post is genuine, whether pay is broadly in line with the market, and whether an application is approved, are for Immigration. This page does not quote an ASMTP package, and it does not treat a self-employed structure as automatically meeting the employment test.",
   },
   {

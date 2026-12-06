@@ -302,7 +302,7 @@ export const STR = {
     "以下 12 则只收录 2026-11-10 核对时标为现行的公开要点，每则附该次整理所记的官方链接。已变更或未核实的说法不收进本页。本页不是法律意见，当日以官方页面为准。",
     "These 12 notes are only the points marked current at the 10 November 2026 check, each with the official link recorded then. Points marked changed or unverified are not on this page. This is not legal advice. The official page on the day you read it controls."
   ),
-  "ins.checked": row("整理日期：2026-11-10。狀態：現行。", "整理日期：2026-11-10。状态：现行。", "Compiled 10 November 2026. Status: current."),
+  "ins.checked": row("資料整理日期：2026-11-10。以官方頁面當日內容為準。", "资料整理日期：2026-11-10。以官方页面当日内容为准。", "Compiled 10 November 2026. The official page of the day prevails."),
   "cases.title": row("案例", "案例", "Cases"),
   "cases.lead": row(
     "以下四則來自已公開資料的脫敏整理，已去掉姓名、姓氏字首、公司名和其他可識別細節。文中所寫的結果只說明該則當時的情況，不是同類申請可以得到相同結果的保證。審批由有關當局決定，個別情況不同。",
@@ -491,28 +491,28 @@ export const STR = {
     "IANG 与专才不在这个自测入口内。自测页正文为简体中文。页内可下载离线包，用浏览器打开即可。",
     "IANG and ASMTP are not in this self-check. The self-check page is written in Simplified Chinese. An offline pack on that page can be opened in a browser."
   ),
-  "tools.board.badge": row("模擬示意 · 非真實客戶", "模拟示意 · 非真实客户", "Illustration · not a real client"),
+  "tools.board.badge": row("介面樣本", "界面样本", "Interface sample"),
   "tools.board.title": row("客戶經營與節點看板", "客户经营与节点看板", "Client operating and date board"),
   "tools.board.body": row(
     "看板用來整理資料進度與到期提醒。這是客戶自己的資料整理，HARTHELM 提供諮詢和指導。不代替審計、會計或稅務意見。審批由有關當局決定。",
     "看板用来整理资料进度与到期提醒。这是客户自己的资料整理，HARTHELM 提供咨询和指导。不代替审计、会计或税务意见。审批由有关当局决定。",
     "The board organises paper progress and due-date reminders. It is the client’s own record-keeping. HARTHELM advises and guides. It is not an audit, and it is not accounting or tax advice. The authority decides."
   ),
-  "tools.board.1t": row("初步診斷看板（模擬）", "初步诊断看板（模拟）", "Early-diagnosis board (illustration)"),
+  "tools.board.1t": row("初步診斷看板（介面樣本）", "初步诊断看板（界面样本）", "Early-diagnosis board (interface sample)"),
   "tools.board.1alt": row("初步診斷看板的模擬畫面，不是真實客戶資料", "初步诊断看板的模拟画面，不是真实客户资料", "Illustration of an early-diagnosis board, not a real client’s records"),
-  "tools.board.2t": row("合作客戶看板（模擬）", "合作客户看板（模拟）", "Engaged-client board (illustration)"),
+  "tools.board.2t": row("合作客戶看板（介面樣本）", "合作客户看板（界面样本）", "Engaged-client board (interface sample)"),
   "tools.board.2alt": row("合作客戶看板的模擬畫面，不是真實客戶資料", "合作客户看板的模拟画面，不是真实客户资料", "Illustration of an engaged-client board, not a real client’s records"),
   "tools.board.warn": row(
-    "以上是模擬畫面，用來說明看板長什麼樣子。不是真實客戶的資料、連結或密碼。",
-    "以上是模拟画面，用来说明看板长什么样子。不是真实客户的资料、连结或密码。",
-    "The pictures above are illustrations of what a board looks like. They are not a real client’s records, links, or passwords."
+    "以上為介面樣本，用來說明看板長什麼樣子。不是真實客戶的資料、連結或密碼。",
+    "以上为界面样本，用来说明看板长什么样子。不是真实客户的资料、连结或密码。",
+    "The pictures above are interface samples showing what a board looks like. They are not a real client’s records, links, or passwords."
   ),
   "home.tools.kicker": row("TOOLS", "TOOLS", "TOOLS"),
   "home.tools.title": row("已經形成的交付工具", "已经形成的交付工具", "Delivery tools already formed"),
   "home.tools.intro": row(
-    "準備度自測、經營看板的示意，以及公司介紹影片。HARTHELM 提供諮詢和指導，不代替當局作審批判斷。",
-    "准备度自测、经营看板的示意，以及公司介绍视频。HARTHELM 提供咨询和指导，不代替当局作审批判断。",
-    "The readiness self-check, an illustration of the operating board, and the company introduction. HARTHELM advises and guides. We do not take the authority’s place."
+    "準備度自測、經營看板樣本，以及公司介紹影片。HARTHELM 提供諮詢和指導，不代替當局作審批判斷。",
+    "准备度自测、经营看板样本，以及公司介绍视频。HARTHELM 提供咨询和指导，不代替当局作审批判断。",
+    "The readiness self-check, an interface sample of the operating board, and the company introduction. HARTHELM advises and guides. We do not take the authority’s place."
   ),
   "home.tools.1b": row(
     "涵蓋高才通、優才及新加坡 EP。只描述準備度與優先缺口，不評分、不報價。",
@@ -520,9 +520,9 @@ export const STR = {
     "Covers the Top Talent Pass, Quality Migrant Admission, and the Singapore Employment Pass. It describes readiness and priority gaps. No score and no quote."
   ),
   "home.tools.2b": row(
-    "用來整理資料進度與到期提醒。此頁只放模擬畫面，不是真實客戶資料。",
-    "用来整理资料进度与到期提醒。此页只放模拟画面，不是真实客户资料。",
-    "Used to organise paper progress and due dates. This site shows illustrations only, not a real client’s records."
+    "用來整理資料進度與到期提醒。以下為介面樣本，說明看板長什麼樣子；不含任何真實客戶資料。",
+    "用来整理资料进度与到期提醒。以下为界面样本，说明看板长什么样子；不含任何真实客户资料。",
+    "Used to organise paper progress and due dates. What follows is an interface sample; it contains no real client records."
   ),
   "home.tools.3t": row("公司介紹影片", "公司介绍视频", "Company introduction"),
   "home.tools.3b": row(
@@ -543,11 +543,11 @@ export const STR = {
   "home.flow.4b": row("續簽前 90、60 天覆核。", "续签前 90、60 天复核。", "A check at 90 and 60 days before an extension."),
   "home.flow.more": row("打開完整流程", "打开完整流程", "Open the full process"),
   "proc.kicker": row("PROCESS", "PROCESS", "PROCESS"),
-  "proc.title": row("對客宣傳與服務流程", "对客宣传与服务流程", "Client outreach and service process"),
+  "proc.title": row("服務流程", "服务流程", "Service process"),
   "proc.lead": row(
-    "用公開語言說明服務步驟與材料進度。客戶只以代號出現。這裡不是內部作業全文。",
-    "用公开语言说明服务步骤与材料进度。客户只以代号出现。这里不是内部作业全文。",
-    "Service steps and paper progress, in plain public language. People appear only as codes. This is not an internal working text."
+    "從第一次談，到有結果之後的經營節奏。以下是我們實際的交付方式，用公開語言寫，不涉及任何個案細節。",
+    "从第一次谈，到有结果之后的经营节奏。以下是我们实际的交付方式，用公开语言写，不涉及任何个案细节。",
+    "From the first conversation to the operating rhythm that follows an outcome. This is how we actually deliver, in plain public language, with no case detail."
   ),
   "proc.lineTitle": row("服務線四步", "服务线四步", "Four steps on the service line"),
   "proc.s1b": row("梳理背景優勢與路徑，排查風險盲區。", "梳理背景优势与路径，排查风险盲区。", "Sort strengths and paths, and look for blind spots."),
@@ -558,11 +558,11 @@ export const STR = {
     "90、60 天提醒与复核。是否延长逗留或转为永久居民，由当局及当时法例决定。",
     "Reminders and a review at 90 and 60 days. Whether stay is extended, or later becomes right of abode, is for the authority and the law then in force."
   ),
-  "proc.journeyTitle": row("客戶八狀態（代號示意）", "客户八状态（代号示意）", "Eight client statuses (coded)"),
+  "proc.journeyTitle": row("交付會經過六個步驟", "交付会经过六个步骤", "Delivery in six steps"),
   "proc.journeyLead": row(
-    "一份材料從建立到有結果，會經過下面八個狀態。代號只是示意，不是真實客戶。",
-    "一份材料从建立到有结果，会经过下面八个状态。代号只是示意，不是真实客户。",
-    "From the file being opened to an outcome, papers pass through the eight statuses below. The codes are illustrations, not real clients."
+    "每一步都會交給你一份可以核對的東西，不是一句口頭承諾。",
+    "每一步都会交给你一份可以核对的东西，不是一句口头承诺。",
+    "Each step hands you something you can check, not a verbal promise."
   ),
   "proc.state1": row("未建檔", "未建档", "Not opened"),
   "proc.state2": row("已建檔", "已建档", "Opened"),
@@ -572,10 +572,13 @@ export const STR = {
   "proc.state6": row("已遞交", "已递交", "Filed"),
   "proc.state7": row("補件中", "补件中", "Further papers"),
   "proc.state8": row("已出結果", "已出结果", "Outcome received"),
-  "proc.col.code": row("代號", "代号", "Code"),
-  "proc.col.status": row("狀態", "状态", "Status"),
-  "proc.col.next": row("下一節點（示意）", "下一节点（示意）", "Next step (illustration)"),
+  "proc.col.code": row("步驟", "步骤", "Step"),
+  "proc.col.status": row("你會拿到", "你会拿到", "What you get"),
+  "proc.col.next": row("說明", "说明", "Note"),
   "proc.col.note": row("備註", "备注", "Note"),
+  "proc.planTitle": row("一份交付裡有甚麼、不是甚麼", "一份交付里有什么、不是什么", "What a delivery covers, and what it does not"),
+  "proc.planYes": row("是", "是", "It is"),
+  "proc.planNo": row("不是", "不是", "It is not"),
   "proc.sampleNote": row("示意代號", "示意代号", "Illustration only"),
   "proc.row1.next": row("遞交前再核對", "递交前再核对", "Another check before filing"),
   "proc.row2.next": row("看材料是否齊備", "看材料是否齐备", "Whether the papers are complete"),
