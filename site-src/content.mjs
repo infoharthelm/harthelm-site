@@ -64,9 +64,9 @@ export const STR = {
   "hero.ctaTools": row("了解交付工具", "了解交付工具", "See delivery tools"),
   "hero.ctaProcess": row("查看對客流程", "查看对客流程", "See client process"),
   "hero.ctaBook": row("預約續簽風險診斷", "预约续签风险诊断", "Book a risk review"),
-  "trust.years": row("13 年", "13 年", "13 years"),
+  "trust.years": row("多年", "多年", "Years"),
   "trust.yearsLabel": row("香港行業深耕", "香港行业深耕", "Working in the Hong Kong industry"),
-  "trust.seats": row("200+", "200+", "200+"),
+  "trust.seats": row("可核驗", "可核验", "Verifiable"),
   "trust.seatsLabel": row("香港實體工位", "香港实体工位", "Physical workstations in Hong Kong"),
   "trust.cases": row(
     "累計接觸與服務個案 1000 餘個（不以獲批計）",
@@ -93,9 +93,9 @@ export const STR = {
   ),
   "life.s2": row("實體落地與打厘印", "实体落地与打厘印", "A real office, and stamp duty on the lease"),
   "life.s2b": row(
-    "協助註冊香港公司，租賃真實可核驗的實體辦公室（HKD 2,500／月起），簽署正式租約並加蓋印花稅（厘印）。",
-    "协助注册香港公司，租赁真实可核验的实体办公室（HKD 2,500／月起），签署正式租约并加盖印花税（厘印）。",
-    "Help to incorporate a Hong Kong company, lease a real office that can be checked (from HKD 2,500 a month), sign a formal tenancy, and stamp it."
+    "協助註冊香港公司，租賃真實可核驗的實體辦公室（按面積與地點報價），簽署正式租約並加蓋印花稅（厘印）。",
+    "协助注册香港公司，租赁真实可核验的实体办公室（按面积与地点报价），签署正式租约并加盖印花税（厘印）。",
+    "Help to incorporate a Hong Kong company, lease a real office that can be checked (quoted by area and location), sign a formal tenancy, and stamp it."
   ),
   "life.s3": row("經營記錄與核數文件", "经营记录与核数文件", "Operating records and audit papers"),
   "life.s3b": row(
@@ -169,8 +169,8 @@ export const STR = {
   "scene.b.title": row("IANG 畢業生留港銜接", "IANG 毕业生留港衔接", "IANG, after graduation"),
   "scene.b.time": row("1–2 個月", "1–2 个月", "1–2 months"),
   "scene.b.body": row(
-    "客戶背景：應屆畢業生，暫未匹配到合適僱主，面臨簽證到期後的空窗期風險。",
-    "客户背景：应届毕业生，暂未匹配到合适雇主，面临签证到期后的空窗期风险。",
+    "客戶背景：應屆畢業生，暫未匹配到合適僱主，面臨逗留期限屆滿後的空窗期風險。",
+    "客户背景：应届毕业生，暂未匹配到合适雇主，面临逗留期限届满后的空窗期风险。",
     "Setting: a fresh graduate, no suitable employer yet, and a gap risk when the current permission ends."
   ),
   "scene.b.out": row(
@@ -188,6 +188,7 @@ export const STR = {
   ),
   "dx.paid.badge": row("1 對 1 專家深度把關", "1 对 1 专家深度把关", "One-to-one review"),
   "dx.paid.note": row("（簽約後續服務全額抵扣）", "（签约后续服务全额抵扣）", "(credited in full against a later signed engagement)"),
+  "dx.paid.quote": row("按個案範圍面談報價", "按个案范围面谈报价", "Quoted per case after a scope review"),
   "dx.i1": row("個人背景與在港聯繫深度評估", "个人背景与在港联系深度评估", "A read of the personal background and ties to Hong Kong"),
   "dx.i2": row("受僱／自僱創業續簽路徑比選與規劃", "受雇／自雇创业续签路径比选与规划", "A comparison of employed and self-employed extension paths"),
   "dx.i3": row("現有材料清單逐項核對與缺口分析", "现有材料清单逐项核对与缺口分析", "A line-by-line check of papers already in hand, and the gaps"),
@@ -862,8 +863,8 @@ export const CASES = [
       "The published note did not describe what was done."
     ),
     outcome: row(
-      "該則寫獲得批准。按其寫明的遞交與結果日期，間隔約 7 日。同一則出現兩套互相矛盾的年份，因此本頁不採用具體時間線。約 7 日不是時限。Employment Pass 不是永久居民或公民身份。",
-      "该则写获得批准。按其写明的递交与结果日期，间隔约 7 日。同一则出现两套互相矛盾的年份，因此本页不采用具体时间线。约 7 日不是时限。Employment Pass 不是永久居民或公民身份。",
+      "該則寫獲得批准。按其寫明的遞交與結果日期，間隔約 7 日。該則未提供可信時間線。約 7 日不是時限。Employment Pass 不是永久居民或公民身份。",
+      "该则写获得批准。按其写明的递交与结果日期，间隔约 7 日。该则未提供可信时间线。约 7 日不是时限。Employment Pass 不是永久居民或公民身份。",
       "The note recorded an approval. On the filing and result dates it gave, the gap was about seven days. The same note also used two conflicting sets of years, so this page does not adopt a specific timeline. About seven days is not a timetable. An Employment Pass is not permanent residence or citizenship."
     ),
   },

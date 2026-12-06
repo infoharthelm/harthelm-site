@@ -258,6 +258,55 @@ export function footer(lang, opts) {
   </a>`;
 }
 
+/** 获客转化入口（A 类：零收集）。只把已有的电话与邮箱变成可点击入口，不收集任何个人资料。 */
+const PAGE_LABEL = {
+  "index.html": "P0",
+  "services/index.html": "P1",
+  "tools/index.html": "P2",
+  "process/index.html": "P3",
+  "insights/index.html": "P4",
+  "cases.html": "P5",
+  "case.html": "P5",
+  "about/index.html": "P6",
+  "b2b.html": "P7",
+  "iang/index.html": "P8",
+  "asmtp/index.html": "P8",
+  "selfcheck/index.html": "P9",
+};
+
+export function ctaBand(lang, route) {
+  const code = PAGE_LABEL[route] || "P0";
+  const ask = tx(lang, {
+    hant: "想知道你這種情況要怎麼走？",
+    hans: "想知道你这种情况要怎么走？",
+    en: "Not sure how a case like yours would be handled?",
+  });
+  const waLabel = tx(lang, {
+    hant: "WhatsApp 直接問",
+    hans: "WhatsApp 直接问",
+    en: "Ask on WhatsApp",
+  });
+  const mailLabel = tx(lang, {
+    hant: "電郵查詢",
+    hans: "电邮查询",
+    en: "Email us",
+  });
+  const pre = tx(lang, {
+    hant: `我在看官網（${code}），想了解：`,
+    hans: `我在看官网（${code}），想了解：`,
+    en: `I am reading your site (${code}) and would like to ask:`,
+  });
+  const wa = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(pre)}`;
+  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(code + " - " + (lang === "en" ? "Enquiry" : "官網查詢"))}`;
+  return `<div class="cta-band"><div class="wrap">
+    <p class="cta-ask">${esc(ask)}</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="${esc(wa)}" target="_blank" rel="noopener">${esc(waLabel)}</a>
+      <a class="btn btn-line" href="${esc(mail)}">${esc(mailLabel)} · ${esc(EMAIL)}</a>
+    </div>
+  </div></div>`;
+}
+
 export function shell(lang, route, title, description, body, opts) {
   const meta = LANGS.find((item) => item.id === lang);
   const extraHead = (opts && opts.extraHead) || "";
@@ -283,6 +332,7 @@ ${extraHead}</head>
 ${navHtml(lang, route, opts)}
 </div>
 ${body}
+${ctaBand(lang, route, opts)}
 ${footer(lang, opts)}
 <script src="/assets/chrome.js"></script>
 <script src="/assets/site.js"></script>

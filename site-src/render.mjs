@@ -18,6 +18,7 @@ import {
   LANGS,
   absoluteUrlFor,
   alternates,
+  ctaBand,
   emitChromeJs,
   esc,
   footer,
@@ -41,7 +42,7 @@ function assertWritable(dir) {
 assertWritable(OUT);
 
 function waDiagnosis(lang) {
-  const text = t(lang, "dx.paid.cta") + " " + RENEWAL_DIAGNOSIS_LABEL[lang] + " HKD 1,000";
+  const text = t(lang, "dx.paid.cta") + " " + RENEWAL_DIAGNOSIS_LABEL[lang];
   return `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`;
 }
 
@@ -186,7 +187,7 @@ function home(lang) {
         <article class="panel panel-navy is-animate">
           <div class="badge">${esc(t(lang, "dx.paid.badge"))}</div>
           <h3>${esc(label)}${esc(t(lang, "dx.paid.rest"))}</h3>
-          <p class="price">HKD 1,000 <small>${esc(t(lang, "dx.paid.note"))}</small></p>
+          <p class="price">${esc(t(lang, "dx.paid.quote"))} <small>${esc(t(lang, "dx.paid.note"))}</small></p>
           <ul>${dxItems}</ul>
           <a class="btn btn-gold btn-block" href="${esc(waDiagnosis(lang))}" target="_blank" rel="noopener">${esc(t(lang, "dx.paid.cta"))}</a>
         </article>
@@ -271,7 +272,7 @@ function services(lang) {
     <h2>${esc(t(lang, "svc.schemeTitle"))}</h2>
     <p>${esc(t(lang, "svc.schemeLead"))}</p>
     <ul class="link-list">${schemes}</ul>
-    <p><a class="btn btn-line" href="${esc(urlFor(lang, "index.html"))}#diagnosis">${esc(label)} · HKD 1,000</a>
+    <p><a class="btn btn-line" href="${esc(urlFor(lang, "index.html"))}#diagnosis">${esc(label)}</a>
     <a class="btn btn-line" href="/selfcheck/">${esc(t(lang, "dx.free.cta"))}</a></p>
     <p>${esc(t(lang, "svc.also"))} <a href="${esc(urlFor(lang, "tools/index.html"))}">${esc(t(lang, "nav.tools"))}</a> · <a href="${esc(urlFor(lang, "process/index.html"))}">${esc(t(lang, "nav.process"))}</a></p>
   </div></article>`;
@@ -342,9 +343,9 @@ function process(lang) {
     return circled + " " + t(lang, "proc.state" + n);
   });
   const rows = [
-    ["DEMO-01", "③ " + t(lang, "proc.state3"), t(lang, "proc.row1.next"), "status-collect"],
-    ["A-C-01", "③ " + t(lang, "proc.state3"), t(lang, "proc.row2.next"), "status-collect"],
-    ["A-C-02", "④ " + t(lang, "proc.state4"), t(lang, "proc.row3.next"), "status-check"],
+    [tx(lang, { hant: "案例一", hans: "案例一", en: "Case A" }), "③ " + t(lang, "proc.state3"), t(lang, "proc.row1.next"), "status-collect"],
+    [tx(lang, { hant: "案例二", hans: "案例二", en: "Case B" }), "③ " + t(lang, "proc.state3"), t(lang, "proc.row2.next"), "status-collect"],
+    [tx(lang, { hant: "案例三", hans: "案例三", en: "Case C" }), "④ " + t(lang, "proc.state4"), t(lang, "proc.row3.next"), "status-check"],
   ].map(([code, status, next, tone]) => {
     return `<tr><td>${esc(code)}</td><td class="${tone}">${esc(status)}</td><td>${esc(next)}</td><td>${esc(t(lang, "proc.sampleNote"))}</td></tr>`;
   }).join("");
@@ -458,7 +459,7 @@ function schemePage(lang, route, titleKey, policyId, paras) {
     <p class="muted">${esc(t(lang, "ins.checked"))}</p>
     <ul>${points}</ul>
     <ul class="link-list">${links}</ul>
-    <p><a class="btn btn-line" href="${esc(urlFor(lang, "index.html"))}#diagnosis">${esc(label)} · HKD 1,000</a>
+    <p><a class="btn btn-line" href="${esc(urlFor(lang, "index.html"))}#diagnosis">${esc(label)}</a>
     <a class="btn btn-line" href="mailto:office@harthelm.com">office@harthelm.com</a></p>
   </div></article>`;
   return shell(lang, route, "HARTHELM · " + t(lang, titleKey), tx(lang, paras[0]), body);
@@ -949,7 +950,12 @@ function patchSelfcheckChrome(outRoot) {
   if (!/<footer class="site-footer">[\s\S]*?<script src="\/assets\/chrome\.js">/.test(html)) {
     throw new Error("selfcheck footer not found");
   }
-  html = html.replace(/<footer class="site-footer">[\s\S]*?<script src="\/assets\/chrome\.js">/, tail + "\n<script src=\"/assets/chrome.js\">");
+  // 先清掉上一轮插入的转化条，再插一条，保证反复渲染不叠加（幂等）
+  html = html.replace(/<div class="cta-band">[\s\S]*?<\/div><\/div>\r?\n?/g, "");
+  html = html.replace(
+    /<footer class="site-footer">[\s\S]*?<script src="\/assets\/chrome\.js">/,
+    ctaBand("hans", "selfcheck/index.html") + "\n" + tail + "\n<script src=\"/assets/chrome.js\">",
+  );
   if (!html.includes("id=\"step-direction\"") || !html.includes("HARTHELM-selfcheck-offline-v1.3.zip")) {
     throw new Error("selfcheck body was damaged");
   }

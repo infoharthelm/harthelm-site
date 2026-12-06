@@ -679,3 +679,13 @@ table.data tr:last-child td { border-bottom: 0; }
 @media (max-width: 560px) {
   .steps { grid-template-columns: 1fr; }
 }
+
+/* 获客转化入口（A 类·零收集）：只放已有电话与邮箱，不做表单 */
+.cta-band { background: #14213a; color: #fff; padding: 34px 0; }
+.cta-band .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.cta-band .cta-ask { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: .01em; }
+.cta-band .cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta-band .btn { white-space: nowrap; }
+.cta-band .btn-line { border-color: rgba(255,255,255,.42); color: #fff; }
+.cta-band .btn-line:hover { border-color: #c8ab7e; color: #c8ab7e; }
+@media (max-width: 720px) { .cta-band { padding: 26px 0; } .cta-band .cta-ask { font-size: 17px; } }
