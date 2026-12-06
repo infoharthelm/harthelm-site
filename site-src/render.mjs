@@ -70,7 +70,7 @@ function flowLine(labels) {
 function introVideo(lang) {
   return `<div class="media-frame">
         <video class="hero-video-player" controls playsinline webkit-playsinline preload="none" poster="/assets/video/harthelm-intro-poster.webp" width="1920" height="1080" aria-label="${esc(t(lang, "video.aria"))}">
-          <source src="/assets/video/harthelm-intro-v1.0.mp4" type="video/mp4">
+          <source src="/assets/video/harthelm-intro-v1.1.mp4" type="video/mp4">
         </video>
       </div>`;
 }
@@ -124,7 +124,7 @@ function home(lang) {
         <div class="hero-video">
           <img class="hero-video-poster" src="/assets/video/harthelm-intro-poster.webp" alt="${esc(t(lang, "video.alt"))}" width="1920" height="1080">
           <video class="hero-video-player" controls playsinline webkit-playsinline preload="none" poster="/assets/video/harthelm-intro-poster.webp" width="1920" height="1080" aria-label="${esc(t(lang, "video.aria"))}">
-            <source src="/assets/video/harthelm-intro-v1.0.mp4" type="video/mp4">
+            <source src="/assets/video/harthelm-intro-v1.1.mp4" type="video/mp4">
           </video>
         </div>
         <p class="video-caption">${esc(t(lang, "video.caption"))}</p>
