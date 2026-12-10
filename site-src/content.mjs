@@ -218,11 +218,11 @@ export const STR = {
     "It runs in the browser and does not ask you to upload original identity documents. The page itself is in Simplified Chinese."
   ),
   "dx.free.cta": row("打開準備度自測", "打开准备度自测", "Open the self-check"),
-  "b2b.title": row("致教育留學機構與渠道夥伴", "致教育留学机构与渠道伙伴", "For education agencies and channel partners"),
+  "b2b.title": row("致渠道夥伴：我們只做身份續簽轉介", "致渠道伙伴：我们只做身份续签转介", "For channel partners: we only accept referrals for status renewal"),
   "b2b.body": row(
-    "學生畢業後的香港續簽與企業落地，可由同一團隊承接。我們尊重渠道歸屬，並提供可查的對賬頁面。",
-    "学生毕业后的香港续签与企业落地，可由同一团队承接。我们尊重渠道归属，并提供可查的对账页面。",
-    "After graduation, Hong Kong extensions and company landing can be handled by one team. Channel ownership stays with the partner, and a reconciliation page is available to check."
+    "香港續簽與企業落地，可由同一團隊承接。我們尊重渠道歸屬，並提供可查的對賬頁面。",
+    "香港续签与企业落地，可由同一团队承接。我们尊重渠道归属，并提供可查的对账页面。",
+    "Hong Kong extensions and company landing can be handled by one team. Channel ownership stays with the partner, and a reconciliation page is available to check."
   ),
   "b2b.cta": row("了解渠道合作方案", "了解渠道合作方案", "Channel partnership"),
   "foot.disclaimer": row(
@@ -345,9 +345,9 @@ export const STR = {
   ),
   "b2b.c2t": row("尊重渠道歸屬", "尊重渠道归属", "Channel ownership stays with the partner"),
   "b2b.c2b": row(
-    "轉介客戶以對賬記錄為準。我們原則上不越過合作機構，直接向學生客戶推廣業務。",
-    "转介客户以对账记录为准。我们原则上不越过合作机构，直接向学生客户推广业务。",
-    "Referred clients are recorded on the reconciliation page. As a rule, we do not go around the partner to market directly to the student."
+    "轉介客戶以對賬記錄為準。我們原則上不越過合作機構，直接向轉介客戶推廣業務。",
+    "转介客户以对账记录为准。我们原则上不越过合作机构，直接向转介客户推广业务。",
+    "Referred clients are recorded on the reconciliation page. As a rule, we do not go around the partner to market directly to the referred client."
   ),
   "b2b.c3t": row("對賬清晰可查", "对账清晰可查", "A reconciliation page you can check"),
   "b2b.c3b": row(
@@ -373,7 +373,7 @@ export const STR = {
     "渠道合作由专人跟进。遇到复杂的身份或经营个案，会提前与合作机构沟通评估情况。",
     "A dedicated contact follows the partnership. On a complex immigration or operating case, we speak with the partner first and review the facts together."
   ),
-  "b2b.invite": row("歡迎教育留學機構約談合作", "欢迎教育留学机构约谈合作", "Education agencies are welcome to talk about a partnership"),
+  "b2b.invite": row("歡迎渠道夥伴約談合作", "欢迎渠道伙伴约谈合作", "Channel partners are welcome to talk about a partnership"),
   "b2b.wa": row("聯繫合作洽詢（WhatsApp）", "联系合作洽询（WhatsApp）", "Enquire on WhatsApp"),
   "b2b.orEmail": row("或發送郵件至：", "或发送邮件至：", "Or email"),
   "scenesPage.lead": row(

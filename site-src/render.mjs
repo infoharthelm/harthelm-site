@@ -550,9 +550,9 @@ function schemePage(lang, route, titleKey, policyId, paras) {
 
 /** 2026-12-10 核心產品聚焦（Kevin 選 A）：/asmtp/ 三語改為跳轉到同語言服務頁，原頁面內容只保留在原版備份。 */
 const REDIRECT_TEXT = {
-  hant: { title: "HARTHELM · 服務", text: "本頁已停用，正在前往服務頁。", link: "前往服務頁" },
-  hans: { title: "HARTHELM · 服务", text: "本页已停用，正在前往服务页。", link: "前往服务页" },
-  en: { title: "HARTHELM · Services", text: "This page has been retired. Redirecting to Our Services.", link: "Go to Our Services" },
+  hant: { title: "HARTHELM · 服務", text: "本計劃不在我方服務範圍。如需了解現有服務，請見服務頁。", link: "前往服務頁" },
+  hans: { title: "HARTHELM · 服务", text: "本计划不在我方服务范围。如需了解现有服务，请见服务页。", link: "前往服务页" },
+  en: { title: "HARTHELM · Services", text: "This scheme is not within our service scope. For our current services, please see the Services page.", link: "Go to Our Services" },
 };
 
 function redirectToServices(lang) {
