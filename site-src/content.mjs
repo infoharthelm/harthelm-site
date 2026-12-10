@@ -31,7 +31,6 @@ export const STR = {
   "nav.process": row("流程", "流程", "Process"),
   "nav.insights": row("資訊", "资讯", "Briefings"),
   "nav.cases": row("案例", "案例", "Cases"),
-  "nav.asmtp": row("專才", "专才", "ASMTP"),
   "nav.iang": row("IANG", "IANG", "IANG"),
   "nav.legal": row("法律聲明", "法律声明", "Legal"),
   "nav.menu": row("開啟選單", "打开菜单", "Open menu"),
@@ -199,9 +198,9 @@ export const STR = {
   "dx.free.price": row("免費", "免费", "Free"),
   "dx.free.note": row("（數分鐘，不評分）", "（数分钟，不评分）", "(a few minutes, no score)"),
   "dx.f1": row(
-    "現有工具涵蓋高才通、優才及新加坡 EP。IANG 與專才不在這個自測入口內。",
-    "现有工具涵盖高才通、优才及新加坡 EP。IANG 与专才不在这个自测入口内。",
-    "The live tool covers the Top Talent Pass, Quality Migrant Admission, and Singapore Employment Pass. IANG and ASMTP are not in that self-check."
+    "現有工具涵蓋高才通、優才及新加坡 EP。IANG 不在這個自測入口內。",
+    "现有工具涵盖高才通、优才及新加坡 EP。IANG 不在这个自测入口内。",
+    "The live tool covers the Top Talent Pass, Quality Migrant Admission, and Singapore Employment Pass. IANG is not in that self-check."
   ),
   "dx.f2": row(
     "按勾選生成個人及（如適用）公司材料缺口清單。",
@@ -259,9 +258,9 @@ export const STR = {
     "HARTHELM is the service brand. The public email is office@harthelm.com."
   ),
   "about.p1": row(
-    "我們立足香港與新加坡，把身份安排之後的公司落地、實體辦公室、經營記錄和節點提醒放在同一條服務線上。對象包括高才通、優才、專才、IANG 和新加坡 EP。",
-    "我们立足香港与新加坡，把身份安排之后的公司落地、实体办公室、经营记录和节点提醒放在同一条服务线上。对象包括高才通、优才、专才、IANG 和新加坡 EP。",
-    "From Hong Kong and Singapore, one line of work covers company landing after a permission is in view, a real office, an operating record, and date reminders. That includes the Top Talent Pass, Quality Migrant Admission, the Admission Scheme for Mainland Talents and Professionals, IANG, and the Singapore Employment Pass."
+    "我們立足香港與新加坡，把身份安排之後的公司落地、實體辦公室、經營記錄和節點提醒放在同一條服務線上。對象包括高才通、優才、IANG 和新加坡 EP。",
+    "我们立足香港与新加坡，把身份安排之后的公司落地、实体办公室、经营记录和节点提醒放在同一条服务线上。对象包括高才通、优才、IANG 和新加坡 EP。",
+    "From Hong Kong and Singapore, one line of work covers company landing after a permission is in view, a real office, an operating record, and date reminders. That includes the Top Talent Pass, Quality Migrant Admission, IANG, and the Singapore Employment Pass."
   ),
   "about.p2": row(
     "我們不是香港入境事務處、人才辦或新加坡人力部。頁面上的政策要點鏈到官方頁面，整理日期見資訊頁，不能代替當日官網。",
@@ -292,15 +291,15 @@ export const STR = {
   ),
   "svc.schemeTitle": row("計劃說明", "计划说明", "Schemes, in brief"),
   "svc.schemeLead": row(
-    "下面只列出與本站主業相關的港新計劃要點；其他司法管轄區的公開整理見資訊頁。細則、官方連結和限制寫在資訊頁，亦可從下方進入對應說明。",
-    "下面只列出与本站主业相关的港新计划要点；其他司法管辖区的公开整理见资讯页。细则、官方链接和限制写在资讯页，也可从下方进入对应说明。",
-    "The list below covers only Hong Kong and Singapore schemes related to our core work. Public notes on other jurisdictions are on the briefings page. Detail, official links, and limits sit there, and the list below also leads to the matching notes."
+    "下面只列出與本站主業相關的港新計劃要點。細則、官方連結和限制寫在資訊頁，亦可從下方進入對應說明。",
+    "下面只列出与本站主业相关的港新计划要点。细则、官方链接和限制写在资讯页，也可从下方进入对应说明。",
+    "The list below covers only Hong Kong and Singapore schemes related to our core work. Detail, official links, and limits sit on the briefings page, and the list below also leads to the matching notes."
   ),
   "ins.title": row("資訊", "资讯", "Briefings"),
   "ins.lead": row(
-    "以下 12 則只收錄 2026-11-10 核對時標為現行的公開要點，每則附該次整理所記的官方連結。已變更或未核實的說法不收進本頁。本頁不是法律意見，當日以官方頁面為準。",
-    "以下 12 则只收录 2026-11-10 核对时标为现行的公开要点，每则附该次整理所记的官方链接。已变更或未核实的说法不收进本页。本页不是法律意见，当日以官方页面为准。",
-    "These 12 notes are only the points marked current at the 10 November 2026 check, each with the official link recorded then. Points marked changed or unverified are not on this page. This is not legal advice. The official page on the day you read it controls."
+    "以下 4 則只收錄 2026-11-10 核對時標為現行的公開要點，每則附該次整理所記的官方連結。已變更或未核實的說法不收進本頁。本頁不是法律意見，當日以官方頁面為準。",
+    "以下 4 则只收录 2026-11-10 核对时标为现行的公开要点，每则附该次整理所记的官方链接。已变更或未核实的说法不收进本页。本页不是法律意见，当日以官方页面为准。",
+    "These 4 notes are only the points marked current at the 10 November 2026 check, each with the official link recorded then. Points marked changed or unverified are not on this page. This is not legal advice. The official page on the day you read it controls."
   ),
   "ins.checked": row("資料整理日期：2026-11-10。以官方頁面當日內容為準。", "资料整理日期：2026-11-10。以官方页面当日内容为准。", "Compiled 10 November 2026. The official page of the day prevails."),
   "cases.title": row("案例", "案例", "Cases"),
@@ -318,7 +317,6 @@ export const STR = {
   "cases.diff": row("當時的情況", "当时的情况", "The situation at the time"),
   "cases.how": row("服務範圍內的處理", "服务范围内的处理", "What was done within our scope"),
   "cases.result": row("該則結果（不是承諾）", "该则结果（不是承诺）", "How that note ended (not a promise)"),
-  "asmtp.meta": row("輸入內地人才計劃（專才）", "输入内地人才计划（专才）", "Admission Scheme for Mainland Talents and Professionals"),
   "iang.meta": row("非本地畢業生留港／回港就業安排（IANG）", "非本地毕业生留港／回港就业安排（IANG）", "Immigration Arrangements for Non-local Graduates (IANG)"),
   "legal.title": row("法律聲明", "法律声明", "Legal"),
   "legal.draft": row(
@@ -328,14 +326,7 @@ export const STR = {
   ),
   "scheme.ttps": row("高端人才通行證計劃（高才通）", "高端人才通行证计划（高才通）", "Top Talent Pass Scheme"),
   "scheme.qmas": row("優秀人才入境計劃（優才）", "优秀人才入境计划（优才）", "Quality Migrant Admission Scheme"),
-  "scheme.cies": row("新資本投資者入境計劃", "新资本投资者入境计划", "New Capital Investment Entrant Scheme"),
-  "scheme.study": row("非本地學生來港就讀", "非本地学生来港就读", "Entry for study"),
-  "scheme.owp": row("內地居民赴港澳定居（單程證）四類條件", "内地居民赴港澳定居（单程证）四类条件", "Exit endorsement for settlement in Hong Kong or Macao"),
   "scheme.ep": row("新加坡 Employment Pass", "新加坡 Employment Pass", "Singapore Employment Pass"),
-  "scheme.csp": row("新加坡公司服務供應商與視頻驗證", "新加坡公司服务供应商与视频验证", "Singapore corporate service providers and video checks"),
-  "scheme.tr": row("土耳其投資入籍：房地產門檻", "土耳其投资入籍：房地产门槛", "Türkiye investment citizenship: property threshold"),
-  "scheme.mt": row("馬耳他永久居留計劃（MPRP）法律框架", "马耳他永久居留计划（MPRP）法律框架", "Malta Permanent Residence Programme, legal framework"),
-  "scheme.eb1": row("美國 EB-1A 基本框架", "美国 EB-1A 基本框架", "US EB-1A, basic framework"),
   "more": row("本頁要點", "本页要点", "On this page"),
   "full": row("專頁", "专页", "Full page"),
   "notLegal": row("不構成法律意見。", "不构成法律意见。", "Not legal advice."),
@@ -487,9 +478,9 @@ export const STR = {
   "tools.check.s4t": row("得出缺口清單", "得出缺口清单", "See the gap list"),
   "tools.check.s4b": row("建議優先補齊的項目，以及可按情況補充的項目。", "建议优先补齐的项目，以及可按情况补充的项目。", "What to complete first, and what can be added depending on the case."),
   "tools.check.note": row(
-    "IANG 與專才不在這個自測入口內。自測頁正文為簡體中文。頁內可下載離線包，用瀏覽器打開即可。",
-    "IANG 与专才不在这个自测入口内。自测页正文为简体中文。页内可下载离线包，用浏览器打开即可。",
-    "IANG and ASMTP are not in this self-check. The self-check page is written in Simplified Chinese. An offline pack on that page can be opened in a browser."
+    "IANG 不在這個自測入口內。自測頁正文為簡體中文。頁內可下載離線包，用瀏覽器打開即可。",
+    "IANG 不在这个自测入口内。自测页正文为简体中文。页内可下载离线包，用浏览器打开即可。",
+    "IANG is not in this self-check. The self-check page is written in Simplified Chinese. An offline pack on that page can be opened in a browser."
   ),
   "tools.board.badge": row("介面樣本", "界面样本", "Interface sample"),
   "tools.board.title": row("客戶經營與節點看板", "客户经营与节点看板", "Client operating and date board"),
@@ -659,21 +650,6 @@ export const POLICIES = [
     ],
   },
   {
-    id: "asmtp",
-    title: STR["asmtp.meta"],
-    points: [
-      row("面向已經獲得香港聘用的內地居民。", "面向已经获得香港聘用的内地居民。", "For mainland residents who already have an offer of employment in Hong Kong."),
-      row("申請人須具備香港所需、而本地不易覓得的技能或經驗。", "申请人须具备香港所需、而本地不易觅得的技能或经验。", "The applicant needs skills or experience that Hong Kong requires and that are not readily available locally."),
-      row("通常須有相關學士學位；特殊情況可以專業能力或經驗證明。", "通常须有相关学士学位；特殊情况可以专业能力或经验证明。", "A relevant bachelor’s degree is usually required. In special cases, professional ability or experience may be shown instead."),
-      row("職位須真實，工作與學歷或經驗相關，薪酬福利須與市場水平大致相同。", "职位须真实，工作与学历或经验相关，薪酬福利须与市场水平大致相同。", "The post must be genuine, the work related to the degree or experience, and the package broadly in line with the market."),
-      row("與高才通、優才不同，一般須事先獲得聘用。", "与高才通、优才不同，一般须事先获得聘用。", "Unlike the Top Talent Pass and Quality Migrant Admission, employment is generally required first."),
-    ],
-    links: [
-      { href: "https://www.immd.gov.hk/hks/services/visas/ASMTP.html", label: row("入境處：輸入內地人才計劃", "入境处：输入内地人才计划", "Immigration: Admission Scheme for Mainland Talents and Professionals") },
-      { href: "https://www.immd.gov.hk/pdforms/ID(C)991.pdf", label: row("入境指南 ID(C)991", "入境指南 ID(C)991", "Guide ID(C)991") },
-    ],
-  },
-  {
     id: "iang",
     title: STR["iang.meta"],
     points: [
@@ -684,53 +660,6 @@ export const POLICIES = [
     ],
     links: [
       { href: "https://www.immd.gov.hk/hks/services/visas/IANG.html", label: row("入境處：IANG", "入境处：IANG", "Immigration: IANG") },
-    ],
-  },
-  {
-    id: "cies",
-    title: STR["scheme.cies"],
-    points: [
-      row("申請人須先向投資推廣署證明：在遞交淨資產評估前六個月，持續擁有不少於港幣 3,000 萬元等值的淨資產。", "申请人须先向投资推广署证明：在递交净资产评估前六个月，持续拥有不少于港币 3,000 万元等值的净资产。", "The applicant must first show Invest Hong Kong that, for the six months before the net-asset assessment is filed, net assets of at least HK$30 million (or equivalent) were held throughout."),
-      row("再按計劃規則投資不少於港幣 3,000 萬元於准許投資資產。其中包含向香港投資管理有限公司管理的投資組合投放港幣 300 萬元等安排，以官網為準。", "再按计划规则投资不少于港币 3,000 万元于准许投资资产。其中包含向香港投资管理有限公司管理的投资组合投放港币 300 万元等安排，以官网为准。", "The applicant then invests at least HK$30 million in permissible assets under the scheme rules. That includes a HK$3 million placement into the portfolio managed by the Hong Kong Investment Corporation, and related rules, as the official site states them."),
-      row("合資格範圍、以訪客身份入境完成投資、原則性批准後再作正式批准，都是多步程序。", "合资格范围、以访客身份入境完成投资、原则性批准后再作正式批准，都是多步程序。", "Eligibility, entering as a visitor to complete the investment, approval in principle, and later formal approval are separate steps."),
-      row("延長逗留仍須符合計劃規則，包括維持投資等要求。不能理解成沒有任何後續要求。", "延长逗留仍须符合计划规则，包括维持投资等要求。不能理解成没有任何后续要求。", "An extension of stay still has to meet the scheme rules, including maintaining the investment. It is not a status with no later conditions."),
-      row("內地中國居民通常不在適用範圍。適用者一般為外國國民、已在外國取得永久居民身份的中國國民，或澳門居民、台灣居民等，以官網為準。", "内地中国居民通常不在适用范围。适用者一般为外国国民、已在外国取得永久居民身份的中国国民，或澳门居民、台湾居民等，以官网为准。", "Mainland Chinese residents are generally outside the scheme. It is generally for foreign nationals, Chinese nationals who have permanent residence abroad, and Macao or Taiwan residents, among others, as the official site states."),
-      row("2026-03-01 起私營控股公司安排有更新，見家庭辦公室香港的頁面。", "2026-03-01 起私营控股公司安排有更新，见家庭办公室香港的页面。", "From 1 March 2026 there is an update on private holding-company arrangements. See the FamilyOfficeHK page."),
-    ],
-    links: [
-      { href: "https://www.immd.gov.hk/eng/services/visas/newcies.html", label: row("入境處：新資本投資者入境計劃", "入境处：新资本投资者入境计划", "Immigration: New CIES") },
-      { href: "https://www.newcies.gov.hk/en/application-procedures/application-to-investhk/investment-requirement/", label: row("新 CIES：投資規定", "新 CIES：投资规定", "New CIES: investment requirement") },
-      { href: "https://www.familyofficehk.gov.hk/en/new-capital-investment-entrant-scheme/index.html", label: row("家庭辦公室香港：2026-03-01 起的安排", "家庭办公室香港：2026-03-01 起的安排", "FamilyOfficeHK: arrangements from 1 March 2026") },
-    ],
-  },
-  {
-    id: "study",
-    title: STR["scheme.study"],
-    points: [
-      row("赴港攻讀全日制課程，須按入境處的非本地學生入學安排申請。", "赴港攻读全日制课程，须按入境处的非本地学生入学安排申请。", "Full-time study in Hong Kong is applied for under Immigration’s entry arrangement for non-local students."),
-      row("獲院校錄取，不等於已經取得可工作或定居的身份。", "获院校录取，不等于已经取得可工作或定居的身份。", "An offer from a school is not itself permission to work or to settle."),
-      row("家屬如申請受養人，須符合當時的政策。", "家属如申请受养人，须符合当时的政策。", "A dependant application has to meet the policy in force at the time."),
-      row("個別院校的入學要求以該院校官網為準。本站不轉述未經該次整理逐項核對的招生細節。", "个别院校的入学要求以该院校官网为准。本站不转述未经该次整理逐项核对的招生细节。", "A school’s own admission rules are on that school’s site. This site does not repeat admission details that were not checked item by item."),
-    ],
-    links: [
-      { href: "https://www.immd.gov.hk/hks/useful_information/admission-schemes-talents-professionals-entrepreneurs.html", label: row("入境處：人才、專業人士及企業家入境計劃總覽", "入境处：人才、专业人士及企业家入境计划总览", "Immigration: overview of admission schemes") },
-      { href: "https://www.eduhk.hk/acadprog/zh-hans/postgrad/index.html", label: row("香港教育大學研究生課程（院校頁，只作入學要求的官方入口）", "香港教育大学研究生课程（院校页，只作入学要求的官方入口）", "EdUHK postgraduate programmes (the school’s own page for its requirements)") },
-    ],
-  },
-  {
-    id: "owp",
-    title: STR["scheme.owp"],
-    points: [
-      row("自 2026-07-01 起，公告所列審批條件為四類。", "自 2026-07-01 起，公告所列审批条件为四类。", "From 1 July 2026, the notice sets out four categories of conditions."),
-      row("一、夫妻團聚及偕行子女：與港澳配偶分居時間滿 3 年。", "一、夫妻团聚及偕行子女：与港澳配偶分居时间满 3 年。", "1. Reunion of husband and wife, and accompanying children: separation from the spouse settled in Hong Kong or Macao for three years."),
-      row("二、子女投靠父母：申請人未滿 18 週歲，父母均在港澳定居。", "二、子女投靠父母：申请人未满 18 周岁，父母均在港澳定居。", "2. A child joining parents: the applicant is under 18, and both parents are settled in Hong Kong or Macao."),
-      row("三、子女照顧父母：申請人 18–59 週歲，父母均在港澳定居、均已滿 60 週歲，且在港澳無子女。", "三、子女照顾父母：申请人 18–59 周岁，父母均在港澳定居、均已满 60 周岁，且在港澳无子女。", "3. A child caring for parents: the applicant is 18 to 59, both parents are settled in Hong Kong or Macao, both are 60 or over, and they have no children there."),
-      row("四、父母投靠子女：申請人 60 週歲以上且在內地無子女，港澳定居子女年滿 18 週歲。", "四、父母投靠子女：申请人 60 周岁以上且在内地无子女，港澳定居子女年满 18 周岁。", "4. A parent joining a child: the applicant is over 60 and has no children on the mainland, and the child settled in Hong Kong or Macao is 18 or over."),
-      row("公安機關仍根據定居名額和審批條件依法審批。公告沒有寫「符合條件必然批准」。", "公安机关仍根据定居名额和审批条件依法审批。公告没有写「符合条件必然批准」。", "The public security authorities still decide according to the quota and the conditions. The notice does not say that meeting the conditions means approval."),
-    ],
-    links: [
-      { href: "https://www.nia.gov.cn/n794014/n794021/c1788325/content.html", label: row("國家移民管理局公告", "国家移民管理局公告", "National Immigration Administration notice") },
-      { href: "https://www.hmo.gov.cn/2026/09/01/ARTIr7Tl2AvuIWBBAfIzNZzi260901.shtml", label: row("國務院港澳事務辦公室轉載頁", "国务院港澳事务办公室转载页", "Hong Kong and Macao Affairs Office reprint") },
     ],
   },
   {
@@ -748,57 +677,6 @@ export const POLICIES = [
       { href: "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility/", label: row("MOM：Employment Pass 資格", "MOM：Employment Pass 资格", "MOM: Employment Pass eligibility") },
       { href: "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility/compass-c1-salary-benchmarks", label: row("MOM：COMPASS 薪資基準", "MOM：COMPASS 薪资基准", "MOM: COMPASS salary benchmarks") },
     ],
-  },
-  {
-    id: "csp",
-    title: STR["scheme.csp"],
-    points: [
-      row("《公司服務供應商法 2024》於 2025-06-09 生效。在新加坡提供公司服務的機構須向 ACRA 註冊。", "《公司服务供应商法 2024》于 2025-06-09 生效。在新加坡提供公司服务的机构须向 ACRA 注册。", "The Corporate Service Providers Act 2024 took effect on 9 June 2025. A business providing corporate services in Singapore must register with ACRA."),
-      row("名義董事須由註冊公司服務供應商安排，並遵守反洗錢等義務。", "名义董事须由注册公司服务供应商安排，并遵守反洗钱等义务。", "A nominee director must be arranged by a registered corporate service provider, and anti-money-laundering duties apply."),
-      row("遠程註冊等情形下，公司服務供應商須與擬任董事（不包括名義董事）、持股不少於 50% 的成員，或其授權代表，進行即時視頻通話並保存記錄。", "远程注册等情形下，公司服务供应商须与拟任董事（不包括名义董事）、持股不少于 50% 的成员，或其授权代表，进行即时视频通话并保存记录。", "For remote registration and similar cases, the provider must hold a real-time video call, and keep the record, with a proposed director who is not a nominee, with a member holding at least 50%, or with an authorised representative."),
-      row("《公司與有限責任合夥人（雜項修訂）法》的生效日期，官方公布為 2025-06-16。兩套新規不是同一日生效。", "《公司与有限责任合伙人（杂项修订）法》的生效日期，官方公布为 2025-06-16。两套新规不是同一日生效。", "The corporate and LLP miscellaneous amendments were announced as effective on 16 June 2025. The two sets of rules did not start on the same day."),
-      row("罰款上限本頁不引用，因為該次整理沒有逐條對上法例條文。", "罚款上限本页不引用，因为该次整理没有逐条对上法例条文。", "This page does not quote maximum fines. That check did not match them line by line to the statute."),
-    ],
-    links: [
-      { href: "https://www.acra.gov.sg/news-events/news-announcements/865/", label: row("ACRA 公告 865", "ACRA 公告 865", "ACRA announcement 865") },
-      { href: "https://sso.agc.gov.sg/Act/CSPA2024", label: row("Corporate Service Providers Act 2024 文本", "Corporate Service Providers Act 2024 文本", "Corporate Service Providers Act 2024") },
-      { href: "https://www.acra.gov.sg/news-events/news-announcements/872/", label: row("ACRA 公告 872（雜項修訂生效）", "ACRA 公告 872（杂项修订生效）", "ACRA announcement 872 (miscellaneous amendments)") },
-    ],
-  },
-  {
-    id: "tr",
-    title: STR["scheme.tr"],
-    points: [
-      row("公開的土耳其官方投資入籍說明仍列有房地產投資 40 萬美元，以及一定年限內不得出售等條件。", "公开的土耳其官方投资入籍说明仍列有房地产投资 40 万美元，以及一定年限内不得出售等条件。", "The public Turkish official note on citizenship by investment still lists real-estate investment of USD 400,000, and a period during which the property may not be sold."),
-      row("本頁只寫這一門檻。與門檻無關的市場主張不轉載，也不把入籍寫成可以預期的結果。", "本页只写这一门槛。与门槛无关的市场主张不转载，也不把入籍写成可以预期的结果。", "This page states that threshold only. Marketing claims that sit beside it are not repeated, and citizenship is not written as an expected result."),
-    ],
-    links: [
-      { href: "https://www.yourkeyturkiye.gov.tr/en/acquisition-of-citizenship", label: row("土耳其官方：取得公民身份", "土耳其官方：取得公民身份", "Official Türkiye page: acquisition of citizenship") },
-    ],
-  },
-  {
-    id: "mt",
-    title: STR["scheme.mt"],
-    points: [
-      row("馬耳他 Legal Notice 146 of 2025 修訂了永久居留計劃（MPRP）。Residency Malta 的官方頁面提供該法律通知。", "马耳他 Legal Notice 146 of 2025 修订了永久居留计划（MPRP）。Residency Malta 的官方页面提供该法律通知。", "Malta Legal Notice 146 of 2025 amended the Permanent Residence Programme. The Residency Malta page carries that notice."),
-      row("費用與資格以該官方頁面及法律通知原文為準。本站不另列一套費用，也不把任何時點寫成應當入場的時機。", "费用与资格以该官方页面及法律通知原文为准。本站不另列一套费用，也不把任何时点写成应当入场的时机。", "Fees and eligibility follow that page and the text of the notice. This site does not publish a second fee table, or call any moment the time to enter."),
-    ],
-    links: [
-      { href: "https://residencymalta.gov.mt/legal-framework-mprp-2/", label: row("Residency Malta：MPRP 法律框架", "Residency Malta：MPRP 法律框架", "Residency Malta: MPRP legal framework") },
-      { href: "https://legislation.mt/eli/ln/2025/146/eng/pdf", label: row("Legal Notice 146 of 2025（英文 PDF）", "Legal Notice 146 of 2025（英文 PDF）", "Legal Notice 146 of 2025 (English PDF)") },
-    ],
-  },
-  {
-    id: "eb1",
-    title: STR["scheme.eb1"],
-    points: [
-      row("EB-1A 是美國職業移民中的傑出人才類別。基本框架仍是：在十項標準中至少滿足三項，並接受整體傑出性審查。", "EB-1A 是美国职业移民中的杰出人才类别。基本框架仍是：在十项标准中至少满足三项，并接受整体杰出性审查。", "EB-1A is the extraordinary-ability category in US employment-based immigration. The basic framework is still at least three of the ten criteria, plus a final review of the record as a whole."),
-      row("申請人須證明傑出性，並將在美國繼續從事該領域。", "申请人须证明杰出性，并将在美国继续从事该领域。", "The applicant must show extraordinary ability and that he or she will continue to work in that field in the United States."),
-      row("審理和加急的具體週期會調整。該次整理沒有對上 USCIS 當時的處理時間表，因此本頁不寫週期。", "审理和加急的具体周期会调整。该次整理没有对上 USCIS 当时的处理时间表，因此本页不写周期。", "Processing and premium-processing times change. That check did not match them to the USCIS timetable then current, so this page states none."),
-      row("多準備一份申請，並不構成額外的結果保障。", "多准备一份申请，并不构成额外的结果保障。", "Filing another application is not an extra assurance of a result."),
-      row("該次整理沒有記錄一條具體的 USCIS 網址，本則因此不附連結，避免寫入未經該次整理核對的地址。請在 uscis.gov 查閱當時的 EB-1 頁面。", "该次整理没有记录一条具体的 USCIS 网址，本则因此不附链接，避免写入未经该次整理核对的地址。请在 uscis.gov 查阅当时的 EB-1 页面。", "That note did not record a specific USCIS URL, so this item has no link, rather than a URL that was not part of the check. Read the EB-1 page then on uscis.gov."),
-    ],
-    links: [],
   },
 ];
 
@@ -904,13 +782,8 @@ export const CASES = [
 export const SCHEMES = [
   { href: "/insights/#ttps", title: STR["scheme.ttps"] },
   { href: "/insights/#qmas", title: STR["scheme.qmas"] },
-  { href: "/asmtp/", title: STR["asmtp.meta"] },
   { href: "/iang/", title: STR["iang.meta"] },
-  { href: "/insights/#cies", title: STR["scheme.cies"] },
-  { href: "/insights/#study", title: STR["scheme.study"] },
   { href: "/insights/#ep", title: STR["scheme.ep"] },
-  { href: "/insights/#owp", title: STR["scheme.owp"] },
-  { href: "/insights/#csp", title: STR["scheme.csp"] },
 ];
 
 const langs = ["hant", "hans", "en"];
@@ -924,5 +797,5 @@ for (const [key, value] of Object.entries(STR)) {
 for (const lang of langs) {
   if (!RENEWAL_DIAGNOSIS_LABEL[lang]) throw new Error("label missing " + lang);
 }
-if (POLICIES.length !== 12) throw new Error("Expected 12 current policies, got " + POLICIES.length);
+if (POLICIES.length !== 4) throw new Error("Expected 4 current policies, got " + POLICIES.length);
 if (CASES.length !== 4) throw new Error("Expected 4 cases");

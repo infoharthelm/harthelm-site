@@ -547,23 +547,40 @@ function schemePage(lang, route, titleKey, policyId, paras) {
   return shell(lang, route, "HARTHELM · " + t(lang, titleKey), tx(lang, paras[0]), body);
 }
 
-const ASMTP_PARAS = [
-  {
-    hant: "輸入內地人才計劃面向已經獲得香港聘用的內地居民。它與高才通、優才不同：一般要先有真實職位，而不是申請時尚未受聘。",
-    hans: "输入内地人才计划面向已经获得香港聘用的内地居民。它与高才通、优才不同：一般要先有真实职位，而不是申请时尚未受聘。",
-    en: "The Admission Scheme for Mainland Talents and Professionals is for mainland residents who already have employment in Hong Kong. Unlike the Top Talent Pass and Quality Migrant Admission, a real post generally comes first.",
-  },
-  {
-    hant: "HARTHELM 可以按已公開的服務範圍，協助整理與公司、職位和經營記錄有關的資料。職位是否真實、薪酬是否大致符合市場、申請是否批准，都由入境處判斷。本頁不報一個專才套餐價格，也不把自僱架構寫成當然符合專才的聘用要求。",
-    hans: "HARTHELM 可以按已公开的服务范围，协助整理与公司、职位和经营记录有关的资料。职位是否真实、薪酬是否大致符合市场、申请是否批准，都由入境处判断。本页不报一个专才套餐价格，也不把自雇架构写成当然符合专才的聘用要求。",
-    en: "Within the scope already published, HARTHELM can help organise papers about a company, a post, and the operating record. Whether the post is genuine, whether pay is broadly in line with the market, and whether an application is approved, are for Immigration. This page does not quote an ASMTP package, and it does not treat a self-employed structure as automatically meeting the employment test.",
-  },
-  {
-    hant: "現有的免費自測只涵蓋高才通、優才和新加坡 Employment Pass，不涵蓋專才。專才問題請用電郵，或預約下方的診斷。",
-    hans: "现有的免费自测只涵盖高才通、优才和新加坡 Employment Pass，不涵盖专才。专才问题请用电邮，或预约下方的诊断。",
-    en: "The free self-check covers the Top Talent Pass, Quality Migrant Admission, and the Singapore Employment Pass. It does not cover ASMTP. For ASMTP, write by email, or book the review below.",
-  },
-];
+
+/** 2026-12-10 核心產品聚焦（Kevin 選 A）：/asmtp/ 三語改為跳轉到同語言服務頁，原頁面內容只保留在原版備份。 */
+const REDIRECT_TEXT = {
+  hant: { title: "HARTHELM · 服務", text: "本頁已停用，正在前往服務頁。", link: "前往服務頁" },
+  hans: { title: "HARTHELM · 服务", text: "本页已停用，正在前往服务页。", link: "前往服务页" },
+  en: { title: "HARTHELM · Services", text: "This page has been retired. Redirecting to Our Services.", link: "Go to Our Services" },
+};
+
+function redirectToServices(lang) {
+  const meta = LANGS.find((item) => item.id === lang);
+  const target = urlFor(lang, "services/index.html");
+  const t = REDIRECT_TEXT[lang];
+  return `<!DOCTYPE html>
+<html lang="${meta.html}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t.title}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${SITE_ORIGIN}${target}">
+<meta http-equiv="refresh" content="0; url=${target}">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<script>location.replace("${target}");</script>
+</head>
+<body>
+<main class="wrap-s" style="padding:3rem 1.25rem">
+  <p>${t.text} <a href="${target}">${t.link}</a></p>
+</main>
+</body>
+</html>
+`;
+}
 
 const IANG_PARAS = [
   {
@@ -960,7 +977,7 @@ const pages = [
   ["process/index.html", process],
   ["insights/index.html", insights],
   ["cases.html", cases],
-  ["asmtp/index.html", (lang) => schemePage(lang, "asmtp/index.html", "asmtp.meta", "asmtp", ASMTP_PARAS)],
+  ["asmtp/index.html", (lang) => redirectToServices(lang)],
   ["iang/index.html", (lang) => schemePage(lang, "iang/index.html", "iang.meta", "iang", IANG_PARAS)],
   ["legal/index.html", legal],
   ["legal/board-statement/index.html", boardStatement],
@@ -979,7 +996,8 @@ for (const lang of LANGS) {
     const rel = (lang.prefix ? lang.prefix.slice(1) + "/" : "") + (route === "index.html" ? "index.html" : route);
     const out = join(OUT, rel);
     mkdirSync(dirname(out), { recursive: true });
-    validateTree(html, rel);
+    // 跳轉頁（/asmtp/ 下線）不含頁腳，跳過頁腳必備項檢查
+    if (route !== "asmtp/index.html") validateTree(html, rel);
     writeFileSync(out, html);
     used.add(rel);
   }
@@ -1050,7 +1068,7 @@ function patchSelfcheckChrome(outRoot) {
 patchSelfcheckChrome(OUT);
 
 /** Public HTML routes emitted by the generator (excludes noindex selfcheck). */
-const SITEMAP_ROUTES = pages.map(([route]) => route);
+const SITEMAP_ROUTES = pages.map(([route]) => route).filter((route) => route !== "asmtp/index.html");
 
 function sitemapAlternateLinks(route) {
   return LANGS.map((item) => {
@@ -1117,9 +1135,9 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 
 emitSitemapAndRobots(OUT);
 
-if (POLICIES.length !== 12) throw new Error("policy count");
+if (POLICIES.length !== 4) throw new Error("policy count");
 if (SCHEMES.some((item) => /#tr$|#mt$|#eb1$/.test(item.href))) {
-  throw new Error("services scheme list still includes Türkiye, Malta, or EB-1A");
+  throw new Error("services scheme list still includes a non-core scheme anchor (#tr/#mt/#eb1)");
 }
 const linkCount = POLICIES.reduce((sum, item) => sum + item.links.length, 0);
 console.log("Wrote " + used.size + " pages, policies " + POLICIES.length + ", official links " + linkCount + ", schemes on services " + SCHEMES.length);
