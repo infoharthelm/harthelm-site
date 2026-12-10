@@ -31,6 +31,11 @@ jobs:
       - name: 生成页面
         run: node site-src/render.mjs
 
+      - name: 发布树检查（提交前）
+        run: |
+          parent=$(git rev-parse --short HEAD)
+          python3 scripts/check_publish_tree.py --worktree --message "[auto-rebuild] parent=${parent}"
+
       - name: 有变化才提交
         run: |
           git config user.name "harthelm-bot"
@@ -40,6 +45,7 @@ jobs:
             exit 0
           fi
           git status --short
+          parent=$(git rev-parse --short HEAD)
           git add -A
-          git commit -m "重新生成页面（site-src 变更）"
+          git commit -m "[auto-rebuild] parent=${parent}"
           git push
