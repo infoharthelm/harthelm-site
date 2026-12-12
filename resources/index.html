@@ -87,7 +87,7 @@
  {
   "id": "T001",
   "name": "多幣種記賬",
-  "cat": "跨境貿易 · 收付与对账",
+  "cat": "跨境貿易 · 收付與對賬",
   "desc": "多幣種記賬與報表，數據留在本機。",
   "gate": "A",
   "lic": "MIT",
@@ -96,7 +96,7 @@
   "initial": "多",
   "version": "2.2.0",
   "data_loc": "本機 SQLite",
-  "install": "",
+  "install": "ezbookkeeping server run",
   "get": {
    "type": "remote"
   }
@@ -104,7 +104,7 @@
  {
   "id": "T093",
   "name": "靜態建站",
-  "cat": "內容創作 · 静态站生成",
+  "cat": "內容創作 · 靜態站生成",
   "desc": "靜態建站：改 Markdown 即出站，無數據庫。",
   "gate": "A",
   "lic": "Apache-2.0",
@@ -113,7 +113,7 @@
   "initial": "靜",
   "version": "0.140.2",
   "data_loc": "純文字＋產物目錄",
-  "install": "",
+  "install": "hugo server",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v"
@@ -122,7 +122,7 @@
  {
   "id": "T028",
   "name": "命令列記賬",
-  "cat": "財稅記賬 · 命令行记账",
+  "cat": "財稅記賬 · 命令列記賬",
   "desc": "命令列記賬，純文本賬本可進 Git，一份文件就是一本賬。",
   "gate": "A",
   "lic": "GPL-3.0",
@@ -131,7 +131,7 @@
   "initial": "命",
   "version": "2.0",
   "data_loc": "純文本文件",
-  "install": "",
+  "install": "hledger -f 2026.journal bs",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za"
@@ -139,17 +139,17 @@
  },
  {
   "id": "T086",
-  "name": "Restic",
-  "cat": "裝修與工程承包 · 工地资料备份",
+  "name": "本機備份",
+  "cat": "裝修與工程承包 · 工地資料備份",
   "desc": "本機加密備份，增量、可校驗、可還原。",
   "gate": "A",
   "lic": "BSD-2-Clause",
   "status": "live",
   "ind": "裝修與工程承包",
-  "initial": "R",
+  "initial": "本",
   "version": "0.17.3",
   "data_loc": "加密倉庫目錄",
-  "install": "",
+  "install": "restic -r repo init && restic -r repo backup data",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3"
@@ -157,14 +157,14 @@
  },
  {
   "id": "T059",
-  "name": "FileBrowser",
-  "cat": "地產租賃 · 文件入口",
+  "name": "檔案入口",
+  "cat": "地產租賃 · 檔案入口",
   "desc": "檔案入口：瀏覽器裡管本機目錄，手機也能進。",
   "gate": "A",
   "lic": "Apache-2.0",
   "status": "live",
   "ind": "地產租賃",
-  "initial": "F",
+  "initial": "檔",
   "version": "2.31.2",
   "data_loc": "本機目錄",
   "install": "",
@@ -176,7 +176,7 @@
  {
   "id": "T037",
   "name": "文字辨識引擎",
-  "cat": "法律合規 · OCR 引擎",
+  "cat": "法律合規 · 文字辨識引擎",
   "desc": "文字辨識引擎，離線跑，中英混排。",
   "gate": "A",
   "lic": "Apache-2.0",
@@ -185,7 +185,7 @@
   "initial": "文",
   "version": "5.3.4",
   "data_loc": "本機模型",
-  "install": "",
+  "install": "tesseract img.png out -l chi_sim+eng",
   "get": {
    "type": "remote"
   }
@@ -193,7 +193,7 @@
  {
   "id": "T036",
   "name": "掃描件加字層",
-  "cat": "法律合規 · 扫描件加文字层",
+  "cat": "法律合規 · 掃描件加文字層",
   "desc": "給掃描件加文字層，之後可全文檢索。",
   "gate": "A",
   "lic": "MPL-2.0",
@@ -210,7 +210,7 @@
  {
   "id": "T002",
   "name": "PDF 工具箱",
-  "cat": "跨境貿易 · 单据转换与合并",
+  "cat": "跨境貿易 · 單據轉換與合併",
   "desc": "PDF 工具箱：合併、拆分、壓縮、加水印、轉圖。",
   "gate": "A",
   "lic": "MIT",
@@ -219,7 +219,7 @@
   "initial": "P",
   "version": "0.38.0",
   "data_loc": "本機文件",
-  "install": "",
+  "install": "java -jar Stirling-PDF.jar",
   "get": {
    "type": "remote"
   }
@@ -227,7 +227,7 @@
  {
   "id": "T077",
   "name": "任務看板",
-  "cat": "餐飲零售 · 任务看板",
+  "cat": "餐飲零售 · 任務看板",
   "desc": "任務看板：訂單排期、驗貨、出貨一屏看完。",
   "gate": "A",
   "lic": "MIT",
@@ -236,7 +236,7 @@
   "initial": "任",
   "version": "1.2.58",
   "data_loc": "SQLite",
-  "install": "",
+  "install": "php -S 127.0.0.1:8080",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1Lf2Q6AAAhKbNzIDAMRDMg6mZDpCe96Lo"
@@ -245,7 +245,7 @@
  {
   "id": "T003",
   "name": "文件歸檔櫃",
-  "cat": "跨境貿易 · 单据归档与检索",
+  "cat": "跨境貿易 · 單據歸檔與檢索",
   "desc": "文件歸檔櫃：掃描件自動歸檔、OCR、打標籤。",
   "gate": "B",
   "lic": "GPL-3.0",
@@ -262,7 +262,7 @@
  {
   "id": "T025",
   "name": "公司記賬",
-  "cat": "財稅記賬 · 小企业账",
+  "cat": "財稅記賬 · 小企業賬",
   "desc": "中小公司記賬與開票，帶報表。",
   "gate": "B",
   "lic": "GPL-3.0",
@@ -313,7 +313,7 @@
  {
   "id": "T019",
   "name": "專案與里程碑",
-  "cat": "專業服務 · 公司秘書與註冊代理 · 项目与里程碑",
+  "cat": "專業服務 · 公司秘書與註冊代理 · 專案與里程碑",
   "desc": "項目與里程碑：把一個項目拆成階段並盯住卡點。",
   "gate": "B",
   "lic": "AGPL",
@@ -330,7 +330,7 @@
  {
   "id": "T013",
   "name": "報價與發票",
-  "cat": "專業服務 · 公司秘書與註冊代理 · 报价与发票",
+  "cat": "專業服務 · 公司秘書與註冊代理 · 報價與發票",
   "desc": "報價與發票：客戶、報價、發票與收款。",
   "gate": "B",
   "lic": "MIT",
@@ -347,7 +347,7 @@
  {
   "id": "T024",
   "name": "全賬與預算",
-  "cat": "財稅記賬 · 全账与预算",
+  "cat": "財稅記賬 · 全賬與預算",
   "desc": "全賬本、賬戶與預算，適合一人公司自己管賬。",
   "gate": "B",
   "lic": "AGPL",
@@ -363,14 +363,14 @@
  },
  {
   "id": "T004",
-  "name": "FreeScout",
-  "cat": "跨境貿易 · 询盘工单",
+  "name": "詢盤工單",
+  "cat": "跨境貿易 · 詢盤工單",
   "desc": "共享郵箱轉工單：客戶詢盤進來，自動歸檔、分派、跟進。",
   "gate": "B",
   "lic": "AGPL",
   "status": "live",
   "ind": "跨境貿易",
-  "initial": "F",
+  "initial": "詢",
   "version": "1.8.255",
   "data_loc": "MySQL",
   "install": "",
@@ -381,7 +381,7 @@
  {
   "id": "T094",
   "name": "文件站",
-  "cat": "內容創作 · 文档与作品集",
+  "cat": "內容創作 · 文檔與作品集",
   "desc": "客戶交付文件站：改 Markdown 即出站，產物是純靜態頁。",
   "gate": "A",
   "lic": "BSD-2-Clause",
@@ -390,7 +390,7 @@
   "initial": "文",
   "version": "1.6.1",
   "data_loc": "純文字",
-  "install": "",
+  "install": "mkdocs build",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1C358qm3t_2H8ahwkzsvmO9nNdJR9AIj4"
@@ -399,7 +399,7 @@
  {
   "id": "T100",
   "name": "極簡寫作",
-  "cat": "內容創作 · 极简写作",
+  "cat": "內容創作 · 極簡寫作",
   "desc": "寫作與發布：一個人一台機器就能出博客與文章頁。",
   "gate": "A",
   "lic": "AGPL",
@@ -408,7 +408,7 @@
   "initial": "極",
   "version": "0.17.3",
   "data_loc": "SQLite",
-  "install": "",
+  "install": "./writefreely",
   "get": {
    "type": "remote"
   }
