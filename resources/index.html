@@ -4,239 +4,227 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPC 工具资源池 · HARTHELM｜家舵</title>
+<link rel="canonical" href="https://www.harthelm.com/resources/">
 <style>
   :root{
-    --bg:#0A1A2B; --panel:#102A44; --line:rgba(255,255,255,.12);
-    --fg:#F4F7FA; --muted:#93A9BC; --accent:#F28C28; --ok:#3FB27F;
+    --bg:#05090F; --bg2:#0A1420; --panel:rgba(15,28,42,.72);
+    --line:rgba(120,190,255,.14); --line2:rgba(120,190,255,.32);
+    --fg:#EAF2FA; --muted:#8497AC; --cyan:#38E1D6; --amber:#FFB347; --violet:#8B7CF6; --ok:#38E1A6;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);
-       font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-       line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
-  .brand{font-size:14px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase}
-  h1{font-size:clamp(30px,5vw,48px);line-height:1.22;margin:18px 0 14px;letter-spacing:-.4px}
-  .lead{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:62ch;margin:0}
-  .facts{display:flex;flex-wrap:wrap;gap:26px;margin:28px 0 0;padding:0;list-style:none}
-  .facts li{font-size:14px;color:var(--muted)}
-  .facts b{display:block;font-size:22px;color:var(--fg);font-weight:700;margin-bottom:2px}
-  nav{display:flex;gap:8px;flex-wrap:wrap;padding:24px 0 4px}
-  nav a{font-size:13px;color:var(--muted);border:1px solid var(--line);
-        padding:7px 13px;border-radius:999px}
-  nav a:hover{color:var(--fg);border-color:rgba(255,255,255,.28)}
-  section{padding:40px 0 8px}
-  h2{font-size:13px;letter-spacing:.22em;color:var(--muted);font-weight:600;
-     margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
-        padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
-  .card.live{border-color:rgba(242,140,40,.55);box-shadow:0 0 0 1px rgba(242,140,40,.18) inset}
-  .card h3{margin:0;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-  .tag.a{border-color:rgba(63,178,127,.5);color:var(--ok)}
-  .tag.b{border-color:rgba(242,140,40,.45);color:var(--accent)}
-  .tag.c{border-color:rgba(255,255,255,.2)}
-  .card p{margin:0;font-size:14px;color:var(--muted)}
-  .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#7E93A6;margin-top:auto;padding-top:8px}
-  .dl{display:inline-block;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:9px;
-       background:rgba(242,140,40,.14);border:1px solid rgba(242,140,40,.45);margin-top:4px}
-  .dl:hover{background:rgba(242,140,40,.22)}
-  .cta{margin:56px 0 0;padding:34px 30px;border:1px solid rgba(242,140,40,.4);
-       border-radius:16px;background:rgba(242,140,40,.06)}
-  .cta h2{border:0;padding:0;color:var(--fg);font-size:24px;letter-spacing:0;margin-bottom:10px}
-  .cta p{color:var(--muted);font-size:15px;margin:0 0 18px;max-width:64ch}
-  .btn{display:inline-block;background:var(--accent);color:#10202F;font-weight:700;
-       padding:12px 22px;border-radius:10px;font-size:15px}
-  footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);
-         font-size:12.5px;color:#6F8496}
-  footer p{margin:6px 0}
+  html,body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:"Noto Sans SC","PingFang SC",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  body{position:relative;overflow-x:hidden}
+  /* 背景：网格 + 光斑 */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .bg::before{content:"";position:absolute;inset:-40%;
+    background-image:linear-gradient(rgba(120,190,255,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(120,190,255,.055) 1px,transparent 1px);
+    background-size:56px 56px;transform:perspective(700px) rotateX(58deg);
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .b1{width:620px;height:620px;left:-160px;top:-180px;background:radial-gradient(circle,#1E5CFF,transparent 68%)}
+  .b2{width:520px;height:520px;right:-140px;top:60px;background:radial-gradient(circle,#12C2A0,transparent 70%)}
+  .b3{width:460px;height:460px;left:40%;top:520px;background:radial-gradient(circle,#8B5CF6,transparent 72%)}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* 顶部栏 */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0}
+  .logo{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.34em;color:var(--muted)}
+  .logo b{color:var(--fg);letter-spacing:.18em}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+  .nav{display:flex;gap:20px;font-size:13px;color:var(--muted)}
+  .nav a{color:inherit;text-decoration:none}
+  .nav a:hover{color:var(--cyan)}
+
+  /* HERO */
+  .hero{padding:66px 0 30px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.22em;
+    color:var(--cyan);border:1px solid rgba(56,225,214,.32);border-radius:999px;padding:5px 12px;
+    background:rgba(56,225,214,.06)}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.12;margin:20px 0 14px;letter-spacing:-.6px}
+  h1 em{font-style:normal;background:linear-gradient(92deg,var(--cyan),#6FA8FF 55%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:clamp(14px,1.5vw,17px);max-width:60ch;margin:0;line-height:1.72}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}
+  .stat{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;backdrop-filter:blur(10px);overflow:hidden}
+  .stat::after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 42%)}
+  .stat b{display:block;font-size:clamp(24px,3.4vw,34px);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .stat span{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+  .stat.c b{color:var(--cyan)} .stat.a b{color:var(--amber)} .stat.v b{color:var(--violet)} .stat.g b{color:var(--ok)}
+
+  /* 控制条 */
+  .ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:38px 0 18px;
+    padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,20,32,.72);backdrop-filter:blur(8px);
+    position:sticky;top:8px;z-index:5}
+  .search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .search input{flex:1;background:none;border:0;outline:0;color:var(--fg);font-size:13.5px}
+  .search input::placeholder{color:#5F7288}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+    padding:7px 12px;cursor:pointer;user-select:none;transition:.18s;background:transparent}
+  .chip:hover{color:var(--fg);border-color:var(--line2)}
+  .chip.on{color:#04121A;background:linear-gradient(92deg,var(--cyan),#6FE7DE);border-color:transparent;font-weight:700}
+
+  /* 卡片网格 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px;padding-bottom:20px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:18px 18px 16px;backdrop-filter:blur(10px);transition:.22s;overflow:hidden;
+    display:flex;flex-direction:column;gap:9px;min-height:186px}
+  .card::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;
+    background:linear-gradient(150deg,rgba(56,225,214,.55),transparent 40%,rgba(139,124,246,.4));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.22s}
+  .card:hover{transform:translateY(-3px);border-color:transparent;box-shadow:0 18px 40px -22px rgba(56,225,214,.55)}
+  .card:hover::before{opacity:1}
+  .card .head{display:flex;align-items:center;gap:10px}
+  .badge{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
+    font-weight:800;font-size:14px;color:#04121A;background:linear-gradient(140deg,var(--cyan),#7AD9FF)}
+  .card h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.1px;line-height:1.3}
+  .card .cat{font-size:11px;color:#647A90;letter-spacing:.05em}
+  .card p{margin:2px 0 0;font-size:12.8px;color:#A9BCCD;line-height:1.62;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .t{font-size:10.5px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+  .t.live{color:var(--ok);border-color:rgba(56,225,166,.42);background:rgba(56,225,166,.08)}
+  .t.gate{color:var(--amber);border-color:rgba(255,179,71,.38)}
+  .t.lic{color:#8FA6BF}
+  .empty{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
+
+  /* 交付区 */
+  .cta{margin:44px 0 0;padding:30px;border-radius:18px;border:1px solid rgba(56,225,214,.3);
+    background:linear-gradient(120deg,rgba(56,225,214,.09),rgba(139,124,246,.07));position:relative;overflow:hidden}
+  .cta h2{font-size:22px;margin:0 0 10px}
+  .cta p{color:#A9BCCD;font-size:14px;margin:0 0 16px;max-width:62ch;line-height:1.7}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;font-size:14px;
+    color:#04121A;background:linear-gradient(92deg,var(--cyan),#8CE3FF);text-decoration:none}
+  footer{margin-top:52px;padding:26px 0 60px;border-top:1px solid var(--line);color:#5F7288;font-size:12px;line-height:1.8}
+  footer b{color:#8FA6BF}
+  @media(max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:44px 0 22px}
+    .nav{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.card,.blob{transition:none;animation:none}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <div class="brand">HARTHELM｜家舵 · OPC Resource Pool</div>
-    <h1>一个人的公司，<br>也能用上专业工具</h1>
-    <p class="lead">这里是一批经过实测的开源工具：能跑、有中文说明、由我们帮你在自己的服务器或电脑上装好。不卖软件，卖落地。</p>
-    <ul class="facts">
-      <li><b>20</b>个候选已筛选</li>
-      <li><b>2</b>件已交付上线</li>
-      <li><b>100%</b>本地运行、数据不出机</li>
-      <li><b>0</b>元订阅费</li>
-    </ul>
-  </div>
-</header>
-
-<nav class="wrap">
-  <a href="#live">已交付</a>
-  <a href="#c1">客户与成交</a>
-  <a href="#c2">收款与账务</a>
-  <a href="#c3">内容与获客</a>
-  <a href="#c4">交付与协作</a>
-  <a href="#c5">自动化</a>
-  <a href="#c6">知识与 AI</a>
-</nav>
-
-<section id="live">
-  <div class="wrap">
-    <h2>已交付 · 可直接用</h2>
-    <div class="grid">
-<div class="card live">
-        <h3>文档提取 <span class="tag a">A · 已交付</span></h3>
-        <p>把 PDF 与扫描件转成可编辑文字。电子版 PDF 约 0.8 秒/页，表格原样保留；扫描件约 44 秒/页。</p>
-        <div class="meta"><span>单文件 exe · 120 MB</span><span>Windows</span><span>离线 · 不联网</span></div>
-        <a class="dl" href="https://drive.google.com/open?id=1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-" target="_blank" rel="noopener">下载工具与说明书（含 15 秒演示）→</a>
-      </div>
-<div class="card live">
-        <h3>ezBookkeeping <span class="tag a">A · 已交付</span></h3>
-        <p>多币种记账与流水台账。单文件 45 MB、0.7 秒启动、数据存本机一个文件；软件免费（MIT），我们做部署与培训。</p>
-        <div class="meta"><span>Windows 单机</span><span>手册 + 15 秒演示</span><span>不连银行</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section id="kits">
-  <div class="wrap">
-    <h2>行业包 · 从工具到业务链</h2>
-    <div class="grid">
-      <div class="card live">
-        <h3>跨境贸易包 <span class="tag a">6 环节 · 已出图</span></h3>
-        <p>从询盘到收款：询盘归集、报价、合约、采购进度、单据报关、收付对账。每环节配工具、交付物与可查证据。</p>
-        <div class="meta"><span>4/6 环节免容器</span><span>≈13 周落地</span></div>
-        <a class="dl" href="/resources/trade/">看流程地图 →</a>
-      </div>
-      <div class="card live">
-        <h3>专业服务包 <span class="tag a">6 环节 · 已出图</span></h3>
-        <p>从线索到复购：建档、提案、合约、交付与工时、计费收款、知识库。一人公司最典型的形态。</p>
-        <div class="meta"><span>4/6 环节免容器</span><span>≈13 周落地</span></div>
-        <a class="dl" href="/resources/services/">看流程地图 →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="c1">
-  <div class="wrap">
-    <h2>客户与成交</h2>
-    <div class="grid">
-      <div class="card"><h3>EspoCRM <span class="tag b">B · 评测中</span></h3>
-        <p>客户、邮件、漏斗一体，中文可用。适合客户量超过 Excel 能管的时候。</p>
-        <div class="meta"><span>需数据库</span><span>AGPL</span><span>自托管</span></div></div>
-      <div class="card"><h3>Twenty <span class="tag c">C · 待验</span></h3>
-        <p>现代界面 CRM，功能全但架子重。适合已经有服务器与运维能力的人。</p>
-        <div class="meta"><span>需容器</span><span>许可待核</span></div></div>
-      <div class="card"><h3>Documenso <span class="tag c">C · 待验</span></h3>
-        <p>电子签，替代按份收费的在线签约服务。</p>
-        <div class="meta"><span>需容器</span><span>AGPL</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="c2">
-  <div class="wrap">
-    <h2>收款与账务</h2>
-    <div class="grid">
-      <div class="card"><h3>ezbookkeeping <span class="tag a">A · 下一件上架</span></h3>
-        <p>多币种记账与流水台账，港新两地收款最要紧的那本账。</p>
-        <div class="meta"><span>单文件</span><span>MIT</span><span>Windows / Linux</span></div></div>
-      <div class="card"><h3>Invoice Ninja <span class="tag b">B · 评测中</span></h3>
-        <p>开票、报价、收款链接；适合有固定客户的服务型公司。</p>
-        <div class="meta"><span>需数据库</span><span>许可待核</span></div></div>
-      <div class="card"><h3>Firefly III <span class="tag b">B · 待验</span></h3>
-        <p>个人与小公司全账，看清现金流用。</p>
-        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="c3">
-  <div class="wrap">
-    <h2>内容与获客</h2>
-    <div class="grid">
-      <div class="card"><h3>Publii <span class="tag a">A · 待验</span></h3>
-        <p>桌面建站，出静态站直接上传，不用管服务器。</p>
-        <div class="meta"><span>桌面应用</span><span>GPL</span></div></div>
-      <div class="card"><h3>Listmonk <span class="tag b">B · 待验</span></h3>
-        <p>自有邮件名单与群发，不受平台限流。</p>
-        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
-      <div class="card"><h3>Formbricks <span class="tag c">C · 待验</span></h3>
-        <p>表单与问卷，用来收询盘、做客户调研。</p>
-        <div class="meta"><span>需容器</span><span>许可待核</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="c4">
-  <div class="wrap">
-    <h2>交付与协作</h2>
-    <div class="grid">
-      <div class="card"><h3>Vikunja <span class="tag a">A · 待验</span></h3>
-        <p>任务、看板、项目进度，一个人管多个客户项目。</p>
-        <div class="meta"><span>单文件</span><span>AGPL</span></div></div>
-      <div class="card"><h3>FreeScout <span class="tag b">B · 待验</span></h3>
-        <p>把 info@ 的共享邮箱变成客服工单，不再漏件。</p>
-        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
-      <div class="card"><h3>Cal.com <span class="tag c">C · 待验</span></h3>
-        <p>客户自助预约咨询时段，省来回确认。</p>
-        <div class="meta"><span>需容器</span><span>MIT</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="c5">
-  <div class="wrap">
-    <h2>自动化</h2>
-    <div class="grid">
-      <div class="card live"><h3>RapidOCR <span class="tag a">A · 已交付</span></h3>
-        <p>文档提取的识别引擎，纯 CPU、模型随包、可断网运行。</p>
-        <div class="meta"><span>Apache-2.0</span><span>本地推理</span></div></div>
-      <div class="card"><h3>n8n <span class="tag c">C · 许可待核</span></h3>
-        <p>工作流自动化，连几百个服务；商用条款需先核清。</p>
-        <div class="meta"><span>需容器</span><span>非标准开源</span></div></div>
-      <div class="card"><h3>Activepieces <span class="tag c">C · 待验</span></h3>
-        <p>同类更轻的工作流工具，适合简单流程。</p>
-        <div class="meta"><span>需容器</span><span>许可待核</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="c6">
-  <div class="wrap">
-    <h2>知识与 AI</h2>
-    <div class="grid">
-      <div class="card"><h3>AnythingLLM <span class="tag a">A · 待验</span></h3>
-        <p>桌面版私有知识库，把自家资料变成可问答的库。</p>
-        <div class="meta"><span>桌面应用</span><span>MIT</span></div></div>
-      <div class="card"><h3>Wiki.js <span class="tag b">B · 待验</span></h3>
-        <p>团队知识库与文档站，SOP 有地方放。</p>
-        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
-      <div class="card"><h3>Outline <span class="tag c">C · 许可待核</span></h3>
-        <p>现代文档协作与权限管理；许可属 BSL 类，需逐条核。</p>
-        <div class="meta"><span>需容器</span><span>BSL 类</span></div></div>
-    </div>
-  </div>
-</section>
+<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 
 <div class="wrap">
-  <div class="cta">
-    <h2>不会装？我们帮你装好</h2>
-    <p>每件工具都能代部署到你自己的服务器或电脑：账号归你、数据归你，我们只负责装好、写中文说明、教会你团队用起来。</p>
-    <a class="btn" href="mailto:office@harthelm.com?subject=OPC%20%E5%B7%A5%E5%85%B7%E5%92%A8%E8%AF%A2">写信咨询 office@harthelm.com</a>
+  <div class="top">
+    <div class="logo"><span class="dot"></span><b>HARTHELM</b> · 资源池</div>
+    <nav class="nav">
+      <a href="#shelf">货架</a><a href="/resources/trade/">行业包</a><a href="mailto:office@harthelm.com">联络</a>
+    </nav>
   </div>
+
+  <header class="hero">
+    <span class="eyebrow">LOCAL-FIRST · OPEN SOURCE · DELIVERED</span>
+    <h1>一百件工具，<br><em>装在你自己的机器上</em></h1>
+    <p class="lead">每个工具都经过实测：能装、能跑、能出结果。软件本身免费，我们收的是选型、部署、中文说明与培训的钱。数据不出你的机器。</p>
+    <div class="stats">
+      <div class="stat c"><b id="s-tools">0</b><span>已交付工具</span></div>
+      <div class="stat a"><b id="s-ind">0</b><span>覆盖行业</span></div>
+      <div class="stat v"><b id="s-video">0</b><span>行业演示长视频</span></div>
+      <div class="stat g"><b id="s-local">100%</b><span>本地运行</span></div>
+    </div>
+  </header>
+
+  <section id="shelf">
+    <div class="ctrl">
+      <label class="search">⌕<input id="q" placeholder="搜索工具、环节或行业…" autocomplete="off"></label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">没有匹配的工具，换个关键词试试。</div>
+  </section>
+
+  <div class="cta">
+    <h2>不会装？我们装好、写好说明、教到会用</h2>
+    <p>工具可以装在你自己的电脑或服务器上：账号归你、数据归你，我们只负责部署、中文手册与培训。也可以按行业打包交付——从流程地图到货架，一次配齐。</p>
+    <a class="btn" href="/resources/trade/">看行业包 →</a>
+  </div>
+
+  <footer>
+    <p><b>门槛标注</b>：A＝单机免容器｜B＝需自建数据库｜C＝需容器或复杂环境。状态「已交付」＝有速查卡与结论卡，且实机跑通。</p>
+    <p>工具均为第三方开源项目，本站提供选型、部署与说明，不对第三方软件功能与稳定性作担保。工具与经营支持，不构成对任何审批结果的承诺。</p>
+    <p>© HARTHELM｜家舵 · 2026</p>
+  </footer>
 </div>
 
-<footer>
-  <div class="wrap">
-    <p>标注说明：<b>A</b> 单机免容器、可直接交付｜<b>B</b> 需自建数据库｜<b>C</b> 需容器或复杂环境。</p>
-    <p>所有工具均为第三方开源项目，本站只提供选型、部署与说明，不对第三方软件的功能与稳定性作担保。</p>
-    <p>工具与落地支持，不构成对任何审批结果的承诺。｜ HARTHELM｜家舵 · 2026-12</p>
-  </div>
-</footer>
+<script id="tools-data" type="application/json">
+[
+ {"id":"T000","name":"文档提取","cat":"通用 · 单据识别","desc":"PDF 与扫描件转可编辑文字。电子版 0.8 秒/页保表格，扫描件 44 秒/页。","gate":"A","lic":"Apache-2.0","status":"live","ind":"通用","initial":"文"},
+ {"id":"T005","name":"ezBookkeeping","cat":"跨境贸易 · 收付对账","desc":"多币种记账与流水台账，单文件 45 MB、0.7 秒启动、数据存本机。","gate":"A","lic":"MIT","status":"live","ind":"跨境贸易","initial":"e"},
+ {"id":"T001","name":"Hugo","cat":"内容创作 · 建站","desc":"Markdown 变静态站，一个二进制，不需要服务器环境。","gate":"A","lic":"Apache-2.0","status":"live","ind":"内容创作","initial":"H"},
+ {"id":"T002","name":"hledger","cat":"财税记账 · 记账","desc":"纯文本复式记账，账本能进 Git，命令查出资产负债表。","gate":"A","lic":"GPL-3.0","status":"live","ind":"财税记账","initial":"h"},
+ {"id":"T003","name":"restic","cat":"装修工程 · 备份","desc":"加密增量备份，一个二进制，可备到本地盘、网盘或 S3。","gate":"A","lic":"BSD-2-Clause","status":"live","ind":"装修与工程承包","initial":"r"},
+ {"id":"T004","name":"File Browser","cat":"内容创作 · 文件共享","desc":"把文件夹变成网页版文件管理器，客户用浏览器就能收单据。","gate":"A","lic":"Apache-2.0","status":"live","ind":"内容创作","initial":"F"},
+ {"id":"T006","name":"Tesseract","cat":"通用 · OCR 引擎","desc":"离线 OCR 引擎，命令行批量识别扫描件。","gate":"A","lic":"Apache-2.0","status":"run","ind":"通用","initial":"T"},
+ {"id":"T007","name":"OCRmyPDF","cat":"法律合规 · 扫描件","desc":"给扫描 PDF 加文字层，之后可检索可复制。","gate":"A","lic":"MPL-2.0","status":"run","ind":"法律合规","initial":"O"},
+ {"id":"T008","name":"Stirling-PDF","cat":"跨境贸易 · 单据处理","desc":"本地 PDF 瑞士军刀：合并、拆分、压缩、转图。","gate":"A","lic":"MIT","status":"run","ind":"跨境贸易","initial":"S"},
+ {"id":"T009","name":"Kanboard","cat":"餐饮零售 · 任务","desc":"轻量看板，PHP 单目录，无需数据库集群。","gate":"A","lic":"MIT","status":"run","ind":"餐饮零售","initial":"K"},
+ {"id":"T010","name":"Vikunja","cat":"跨境贸易 · 订单进度","desc":"任务与看板，单二进制，一人管多客户项目。","gate":"A","lic":"AGPL-3.0","status":"cand","ind":"跨境贸易","initial":"V"},
+ {"id":"T011","name":"Paperless-ngx","cat":"跨境贸易 · 单据归档","desc":"扫描件自动归档、打标签、全文检索。","gate":"B","lic":"GPL-3.0","status":"cand","ind":"跨境贸易","initial":"P"}
+]
+</script>
 
+<script>
+(function(){
+  const data = JSON.parse(document.getElementById('tools-data').textContent);
+  const grid = document.getElementById('grid'), chips = document.getElementById('chips'),
+        q = document.getElementById('q'), empty = document.getElementById('empty');
+  const STATUS = {live:['已交付','live'], run:['试跑中','gate'], cand:['候选','lic']};
+
+  // 行业列表（按出现顺序）
+  const inds = ['全部', ...new Set(data.map(d=>d.ind))];
+  let cur = '全部';
+  inds.forEach((ind,i)=>{
+    const b=document.createElement('button');
+    b.className='chip'+(i===0?' on':''); b.textContent=ind; b.dataset.ind=ind;
+    b.onclick=()=>{cur=ind;[...chips.children].forEach(c=>c.classList.toggle('on',c===b));render();};
+    chips.appendChild(b);
+  });
+
+  function card(d){
+    const st = STATUS[d.status] || ['候选','lic'];
+    return `<article class="card">
+      <div class="head"><div class="badge">${d.initial}</div>
+        <div><h3>${d.name}</h3><div class="cat">${d.cat}</div></div></div>
+      <p>${d.desc}</p>
+      <div class="tags"><span class="t ${st[1]}">${st[0]}</span>
+        <span class="t gate">门槛 ${d.gate}</span><span class="t lic">${d.lic}</span></div>
+    </article>`;
+  }
+
+  function render(){
+    const kw = q.value.trim().toLowerCase();
+    const list = data.filter(d=>{
+      const okInd = (cur==='全部' || d.ind===cur);
+      const okKw = !kw || (d.name+d.cat+d.desc+d.ind).toLowerCase().includes(kw);
+      return okInd && okKw;
+    });
+    grid.innerHTML = list.map(card).join('');
+    empty.style.display = list.length ? 'none' : 'block';
+  }
+  q.addEventListener('input', render);
+  render();
+
+  // 数字滚动
+  function count(el, to, dur){
+    let s=null;
+    const step=(t)=>{ if(!s)s=t; const p=Math.min((t-s)/dur,1);
+      el.textContent = Math.round(to*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  count(document.getElementById('s-tools'), data.filter(d=>d.status==='live').length, 1100);
+  count(document.getElementById('s-ind'), new Set(data.filter(d=>d.status==='live').map(d=>d.ind)).size, 1100);
+  count(document.getElementById('s-video'), 0, 900);
+})();
+</script>
 </body>
 </html>
