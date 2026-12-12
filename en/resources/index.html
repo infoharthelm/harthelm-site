@@ -37,7 +37,7 @@
   </header>
 
   <div class="mini-app-banner" style="margin:22px 0 0;padding:16px 18px;border-radius:14px;border:1px solid rgba(56,225,214,.35);background:linear-gradient(92deg,rgba(56,225,214,.10),rgba(242,140,40,.06));display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b style="font-size:15px">Mini app · Receipt to ledger</b><span style="color:#8A9DB2;font-size:13px">Upload a receipt, get an importable CSV in about two seconds, and see the time saved</span><a href="/app/receipt/" style="margin-left:auto;padding:9px 16px;border-radius:9px;background:linear-gradient(92deg,#38E1D6,#8CE3FF);color:#04121A;font-weight:700;font-size:13px;text-decoration:none">Try it →</a></div>
-<div class="ind-bar"><div class="ind-t">By industry: one page each, grouped by nine business functions</div><div class="ind-links"><a class="ind-link" href="/resources/industry-trade/">Cross-border trade</a><a class="ind-link" href="/resources/industry-corporate-services/">Corporate services</a><a class="ind-link" href="/resources/industry-accounting/">Accounting</a><a class="ind-link" href="/resources/industry-legal/">Legal</a><a class="ind-link" href="/resources/industry-education/">Training</a><a class="ind-link" href="/resources/industry-property/">Property</a><a class="ind-link" href="/resources/industry-logistics/">Logistics</a><a class="ind-link" href="/resources/industry-fnb-retail/">F&B retail</a><a class="ind-link" href="/resources/industry-contracting/">Contracting</a><a class="ind-link" href="/resources/industry-content/">Content</a></div></div>
+<div class="ind-bar"><div class="ind-t">By industry: one page each, grouped by nine business functions</div><div class="ind-links"><a class="ind-link" href="/en/resources/industry-trade/">Cross-border trade</a><a class="ind-link" href="/en/resources/industry-corporate-services/">Corporate services</a><a class="ind-link" href="/en/resources/industry-accounting/">Accounting</a><a class="ind-link" href="/en/resources/industry-legal/">Legal</a><a class="ind-link" href="/en/resources/industry-education/">Training</a><a class="ind-link" href="/en/resources/industry-property/">Property</a><a class="ind-link" href="/en/resources/industry-logistics/">Logistics</a><a class="ind-link" href="/en/resources/industry-fnb-retail/">F&B retail</a><a class="ind-link" href="/en/resources/industry-contracting/">Contracting</a><a class="ind-link" href="/en/resources/industry-content/">Content</a></div></div>
 <style>
 .ind-bar{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .ind-t{font-size:12px;color:var(--muted);margin-bottom:10px}
@@ -71,140 +71,175 @@
 <script id="tools-data" type="application/json">[
  {
   "id": "T000",
-  "name": "文档提取",
-  "cat": "General · 单据识别",
-  "desc": "Turns PDFs and scans into editable text. Digital PDFs ~0.8s/page with tables kept; scans ~44s/page.",
+  "name": "Document capture",
+  "cat": "General · ",
+  "desc": "Receipt capture: upload one photo, get six fields and a bookable CSV.",
   "gate": "A",
-  "lic": "Apache-2.0",
+  "lic": "MIT",
   "status": "live",
   "ind": "General",
-  "initial": "文",
-  "version": "v1.0.0",
-  "data_loc": "local files only",
-  "install": "unzip and run ocr_tool.exe"
+  "initial": "D",
+  "version": "1.0",
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/drive/folders/1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-"
+  }
  },
  {
   "id": "T001",
   "name": "Multi-currency ledger",
-  "cat": "Cross-border trade · 收付对账",
-  "desc": "Multi-currency bookkeeping. A 45 MB single executable, 0.7s startup, data in one local file.",
+  "cat": "Cross-border trade · 收付与对账",
+  "desc": "Multi-currency ledger and reports, data stays on your machine.",
   "gate": "A",
   "lic": "MIT",
   "status": "live",
   "ind": "Cross-border trade",
   "initial": "M",
   "version": "2.2.0",
-  "data_loc": "data/ezbookkeeping.db",
-  "install": "ezbookkeeping.exe server run"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T093",
   "name": "Static site builder",
-  "cat": "Content · 建站",
-  "desc": "Markdown to static site with a single binary — no web server required.",
+  "cat": "Content creation · 静态站生成",
+  "desc": "Static site builder: edit Markdown, get a site, no database.",
   "gate": "A",
   "lic": "Apache-2.0",
   "status": "live",
-  "ind": "Content",
+  "ind": "Content creation",
   "initial": "S",
   "version": "0.140.2",
-  "data_loc": "site directory (local)",
-  "install": "hugo new site mysite && hugo --minify"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v"
+  }
  },
  {
   "id": "T028",
   "name": "CLI ledger",
-  "cat": "Accounting · 记账",
-  "desc": "Plain-text double-entry bookkeeping; the ledger is a file you can put in Git.",
+  "cat": "Accounting & tax · 命令行记账",
+  "desc": "Plain-text ledger on the command line; one file is one book.",
   "gate": "A",
   "lic": "GPL-3.0",
   "status": "live",
-  "ind": "Accounting",
+  "ind": "Accounting & tax",
   "initial": "C",
   "version": "2.0",
-  "data_loc": ".journal text file",
-  "install": "hledger -f 2026.journal bs"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za"
+  }
  },
  {
-  "id": "T003",
-  "name": "Local backup",
-  "cat": "Contracting · 备份",
-  "desc": "Encrypted incremental backup to a local disk, your own cloud, or S3.",
+  "id": "T086",
+  "name": "Restic",
+  "cat": "Renovation & contracting · 工地资料备份",
+  "desc": "Encrypted local backup: incremental, verifiable, restorable.",
   "gate": "A",
   "lic": "BSD-2-Clause",
   "status": "live",
-  "ind": "Contracting",
-  "initial": "L",
+  "ind": "Renovation & contracting",
+  "initial": "R",
   "version": "0.17.3",
-  "data_loc": "backup repository (local or own cloud)",
-  "install": "restic -r repo init && restic -r repo backup data"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3"
+  }
  },
  {
   "id": "T059",
-  "name": "File access",
-  "cat": "Content · 文件共享",
-  "desc": "Turns a folder into a browser-based file manager so clients can drop documents.",
+  "name": "FileBrowser",
+  "cat": "Property & leasing · 文件入口",
+  "desc": "File access in the browser, including from a phone.",
   "gate": "A",
   "lic": "Apache-2.0",
   "status": "live",
-  "ind": "Content",
+  "ind": "Property & leasing",
   "initial": "F",
   "version": "2.31.2",
-  "data_loc": "shared folder",
-  "install": "filebrowser -d fb.db -r /data -a 127.0.0.1 -p 8080"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=11hKK8FsbHxvUZ8RDCfGm4Rx3oHgdcr_K"
+  }
  },
  {
   "id": "T037",
   "name": "OCR engine",
-  "cat": "General · OCR 引擎",
-  "desc": "Offline OCR engine for batch scanning from the command line.",
+  "cat": "Legal & compliance · OCR 引擎",
+  "desc": "Offline OCR engine for mixed Chinese and English.",
   "gate": "A",
   "lic": "Apache-2.0",
   "status": "live",
-  "ind": "General",
+  "ind": "Legal & compliance",
   "initial": "O",
   "version": "5.3.4",
-  "data_loc": "本地图片（不出机）",
-  "install": "tesseract 单据.png out -l chi_sim+eng"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T036",
   "name": "Searchable scans",
-  "cat": "Legal & compliance · 扫描件",
-  "desc": "Adds a text layer to scanned PDFs so they become searchable and copyable.",
+  "cat": "Legal & compliance · 扫描件加文字层",
+  "desc": "Add a text layer to scans so they become searchable.",
   "gate": "A",
   "lic": "MPL-2.0",
   "status": "run",
   "ind": "Legal & compliance",
-  "initial": "S"
+  "initial": "S",
+  "version": "16.9",
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T002",
   "name": "PDF toolkit",
-  "cat": "Cross-border trade · 单据处理",
-  "desc": "Local PDF toolkit: merge, split, compress, convert.",
+  "cat": "Cross-border trade · 单据转换与合并",
+  "desc": "PDF toolkit: merge, split, compress, watermark, convert.",
   "gate": "A",
   "lic": "MIT",
   "status": "live",
   "ind": "Cross-border trade",
   "initial": "P",
-  "version": "3.5.0",
-  "data_loc": "local temp dir",
-  "install": "java -jar Stirling-PDF.jar"
+  "version": "0.38.0",
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T077",
   "name": "Task board",
-  "cat": "F&B retail · tasks & shifts",
-  "desc": "Task board for order scheduling, inspection and shipment; ships with an order-due-date template.",
-  "gate": "B",
+  "cat": "F&B & retail · 任务看板",
+  "desc": "Task board for order scheduling, inspection and shipment.",
+  "gate": "A",
   "lic": "MIT",
   "status": "live",
-  "ind": "F&B retail",
+  "ind": "F&B & retail",
   "initial": "T",
   "version": "1.2.58",
-  "data_loc": "data/db.sqlite (local)",
-  "install": "bash install.sh  # PHP 8 + pdo_sqlite",
+  "data_loc": "Local",
+  "install": "",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1Lf2Q6AAAhKbNzIDAMRDMg6mZDpCe96Lo"
@@ -213,125 +248,152 @@
  {
   "id": "T003",
   "name": "Document archive",
-  "cat": "Cross-border trade · 单据归档",
-  "desc": "Scanned documents auto-filed, tagged and full-text searchable.",
+  "cat": "Cross-border trade · 单据归档与检索",
+  "desc": "Document archive: scans filed, OCR'd and tagged automatically.",
   "gate": "B",
   "lic": "GPL-3.0",
   "status": "cand",
   "ind": "Cross-border trade",
-  "initial": "D"
+  "initial": "D",
+  "version": "2.14.0",
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T025",
   "name": "Company ledger",
-  "cat": "Accounting · invoicing",
-  "desc": "Bookkeeping and invoicing for small firms; PHP + MySQL, installed from the CLI.",
+  "cat": "Accounting & tax · 小企业账",
+  "desc": "Small-business bookkeeping and invoicing with reports.",
   "gate": "B",
   "lic": "GPL-3.0",
   "status": "live",
-  "ind": "Accounting",
+  "ind": "Accounting & tax",
   "initial": "C",
   "version": "3.3.3",
-  "data_loc": "MySQL database (client-owned)",
-  "install": "php artisan install --db-name=... --locale=zh-CN"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T014",
   "name": "Internal wiki",
-  "cat": "Corporate services · delivery docs",
-  "desc": "Organise delivery docs and know-how into books and chapters.",
+  "cat": "Corporate services · 交付资料库",
+  "desc": "Internal wiki: manuals, SOPs and cases, searchable.",
   "gate": "B",
   "lic": "MIT",
   "status": "live",
   "ind": "Corporate services",
   "initial": "I",
   "version": "26.12",
-  "data_loc": "MySQL database (client-owned)",
-  "install": "bash install.sh  # needs PHP 8 + MySQL + composer"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T030",
   "name": "Invoicing & payments",
-  "cat": "Accounting · invoicing & AR",
-  "desc": "Invoicing, quotes, clients and AR in one; rebrand before any client-facing use.",
+  "cat": "Accounting & tax · 开票与应收",
+  "desc": "Quoting, invoicing and payment records in one line.",
   "gate": "B",
-  "lic": "MIT (trademark)",
+  "lic": "MIT",
   "status": "live",
-  "ind": "Accounting",
+  "ind": "Accounting & tax",
   "initial": "I",
   "version": "1.7.2",
-  "data_loc": "MySQL database (client-owned)",
-  "install": "bash install.sh  # 需 PHP8+MySQL+composer+yarn+bcmath"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T019",
   "name": "Projects & milestones",
-  "cat": "Corporate services · projects & milestones",
-  "desc": "Projects and milestone collaboration; AGPL, deployed only, never redistributed.",
+  "cat": "Corporate services · 项目与里程碑",
+  "desc": "Projects and milestones: split work into stages and watch the blockers.",
   "gate": "B",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
   "ind": "Corporate services",
   "initial": "P",
   "version": "3.17.0",
-  "data_loc": "MySQL database (client-owned)",
-  "install": "bash install.sh  # 需 PHP8+MySQL+composer+Node20"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T013",
   "name": "Quotes & invoices",
-  "cat": "Corporate services · quotes & invoices",
-  "desc": "Quotes, invoices and client payments; SQLite-first, self-hosted.",
+  "cat": "Corporate services · 报价与发票",
+  "desc": "Quotes and invoices for clients, with payment tracking.",
   "gate": "B",
   "lic": "MIT",
   "status": "live",
   "ind": "Corporate services",
   "initial": "Q",
   "version": "3.1.4",
-  "data_loc": "SQLite (client-owned)",
-  "install": "bash install.sh  # 需 PHP8.4+bun+Node20，路径不能含中文"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T024",
   "name": "Full ledger & budget",
-  "cat": "Accounting · ledger & budget",
-  "desc": "Accounts, ledger and budgets; run it on your own machine.",
+  "cat": "Accounting & tax · 全账与预算",
+  "desc": "Full ledger, accounts and budgets for a company of one.",
   "gate": "B",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
-  "ind": "Accounting",
+  "ind": "Accounting & tax",
   "initial": "F",
   "version": "6.7.17",
-  "data_loc": "MySQL (client-owned)",
-  "install": "bash install.sh  # PHP 8.5+, MariaDB, composer; ASCII path only"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T004",
-  "name": "Inquiry ticketing",
-  "cat": "Cross-border trade · inquiry tickets",
+  "name": "FreeScout",
+  "cat": "Cross-border trade · 询盘工单",
   "desc": "Shared mailbox to tickets: inquiries filed, assigned, followed up.",
   "gate": "B",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
   "ind": "Cross-border trade",
-  "initial": "I",
+  "initial": "F",
   "version": "1.8.255",
-  "data_loc": "MySQL (client-owned)",
-  "install": "bash install.sh  # PHP 8.2+, MySQL, composer; ASCII path only"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T094",
   "name": "Docs site",
-  "cat": "Content · docs site",
-  "desc": "Client-facing docs built from Markdown; output is static HTML.",
+  "cat": "Content creation · 文档与作品集",
+  "desc": "Client docs site built from Markdown; static output.",
   "gate": "A",
   "lic": "BSD-2-Clause",
   "status": "live",
-  "ind": "Content",
+  "ind": "Content creation",
   "initial": "D",
   "version": "1.6.1",
-  "data_loc": "Local plain text",
-  "install": "pip install mkdocs && mkdocs build",
+  "data_loc": "Local",
+  "install": "",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1C358qm3t_2H8ahwkzsvmO9nNdJR9AIj4"
@@ -339,17 +401,20 @@
  },
  {
   "id": "T100",
-  "name": "Minimal publishing",
-  "cat": "Content · publishing",
-  "desc": "Writing and publishing on your own machine; no upstream branding in the UI.",
+  "name": "Minimal writing",
+  "cat": "Content creation · 极简写作",
+  "desc": "Writing and publishing on your own machine.",
   "gate": "A",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
-  "ind": "Content",
+  "ind": "Content creation",
   "initial": "M",
   "version": "0.17.3",
-  "data_loc": "SQLite single file (client-owned)",
-  "install": "./writefreely  # set sqlite3 + 127.0.0.1:18096 in config.ini"
+  "data_loc": "Local",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  }
 ]</script>
 <script src="../../assets/resources.js?v=3" defer></script>

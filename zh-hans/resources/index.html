@@ -34,7 +34,7 @@
   </header>
 
   <div class="mini-app-banner" style="margin:22px 0 0;padding:16px 18px;border-radius:14px;border:1px solid rgba(56,225,214,.35);background:linear-gradient(92deg,rgba(56,225,214,.10),rgba(242,140,40,.06));display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b style="font-size:15px">行业小应用 · 单据入账</b><span style="color:#8A9DB2;font-size:13px">上传一张单据，两秒出可入账 CSV，并算清比手工省多少时间</span><a href="/app/receipt/" style="margin-left:auto;padding:9px 16px;border-radius:9px;background:linear-gradient(92deg,#38E1D6,#8CE3FF);color:#04121A;font-weight:700;font-size:13px;text-decoration:none">进去试一下 →</a></div>
-<div class="ind-bar"><div class="ind-t">按行业看：每个行业一页，按公司九个职能分组</div><div class="ind-links"><a class="ind-link" href="/resources/industry-trade/">跨境贸易</a><a class="ind-link" href="/resources/industry-corporate-services/">公司秘书与注册代理</a><a class="ind-link" href="/resources/industry-accounting/">财税记账</a><a class="ind-link" href="/resources/industry-legal/">法律合规</a><a class="ind-link" href="/resources/industry-education/">教育培训</a><a class="ind-link" href="/resources/industry-property/">地产租赁</a><a class="ind-link" href="/resources/industry-logistics/">物流货代</a><a class="ind-link" href="/resources/industry-fnb-retail/">餐饮零售</a><a class="ind-link" href="/resources/industry-contracting/">装修与工程承包</a><a class="ind-link" href="/resources/industry-content/">内容创作</a></div></div>
+<div class="ind-bar"><div class="ind-t">按行业看：每个行业一页，按公司九个职能分组</div><div class="ind-links"><a class="ind-link" href="/zh-hans/resources/industry-trade/">跨境贸易</a><a class="ind-link" href="/zh-hans/resources/industry-corporate-services/">公司秘书与注册代理</a><a class="ind-link" href="/zh-hans/resources/industry-accounting/">财税记账</a><a class="ind-link" href="/zh-hans/resources/industry-legal/">法律合规</a><a class="ind-link" href="/zh-hans/resources/industry-education/">教育培训</a><a class="ind-link" href="/zh-hans/resources/industry-property/">地产租赁</a><a class="ind-link" href="/zh-hans/resources/industry-logistics/">物流货代</a><a class="ind-link" href="/zh-hans/resources/industry-fnb-retail/">餐饮零售</a><a class="ind-link" href="/zh-hans/resources/industry-contracting/">装修与工程承包</a><a class="ind-link" href="/zh-hans/resources/industry-content/">内容创作</a></div></div>
 <style>
 .ind-bar{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .ind-t{font-size:12px;color:var(--muted);margin-bottom:10px}
@@ -69,139 +69,174 @@
  {
   "id": "T000",
   "name": "文档提取",
-  "cat": "通用 · 单据识别",
-  "desc": "PDF 与扫描件转可编辑文字。电子版 0.8 秒/页保表格，扫描件 44 秒/页。",
+  "cat": "通用 · ",
+  "desc": "收据与单据识别：上传一张图，六个字段直接出可入账 CSV。",
   "gate": "A",
-  "lic": "Apache-2.0",
+  "lic": "MIT",
   "status": "live",
   "ind": "通用",
   "initial": "文",
-  "version": "v1.0.0",
-  "data_loc": "本地文件（不上传）",
-  "install": "解压后双击 ocr_tool.exe"
+  "version": "1.0",
+  "data_loc": "本机浏览器",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/drive/folders/1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-"
+  }
  },
  {
   "id": "T001",
   "name": "多币种记账",
-  "cat": "跨境贸易 · 收付对账",
-  "desc": "多币种记账与流水台账，单文件 45 MB、0.7 秒启动、数据存本机。",
+  "cat": "跨境贸易 · 收付与对账",
+  "desc": "多币种记账与报表，数据留在本机。",
   "gate": "A",
   "lic": "MIT",
   "status": "live",
   "ind": "跨境贸易",
   "initial": "多",
   "version": "2.2.0",
-  "data_loc": "data/ezbookkeeping.db",
-  "install": ".\\ezbookkeeping.exe server run"
+  "data_loc": "本机 SQLite",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T093",
   "name": "静态建站",
-  "cat": "内容创作 · 建站",
-  "desc": "Markdown 变静态站，一个二进制，不需要服务器环境。",
+  "cat": "内容创作 · 静态站生成",
+  "desc": "静态建站：改 Markdown 即出站，无数据库。",
   "gate": "A",
   "lic": "Apache-2.0",
   "status": "live",
   "ind": "内容创作",
   "initial": "静",
   "version": "0.140.2",
-  "data_loc": "站点目录（本地）",
-  "install": "hugo new site mysite && hugo --minify"
+  "data_loc": "纯文本＋产物目录",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v"
+  }
  },
  {
   "id": "T028",
   "name": "命令行记账",
-  "cat": "财税记账 · 记账",
-  "desc": "纯文本复式记账，账本能进 Git，命令查出资产负债表。",
+  "cat": "财税记账 · 命令行记账",
+  "desc": "命令行记账，纯文本账本可进 Git，一份文件就是一本账。",
   "gate": "A",
   "lic": "GPL-3.0",
   "status": "live",
   "ind": "财税记账",
   "initial": "命",
   "version": "2.0",
-  "data_loc": ".journal 文本文件",
-  "install": "hledger -f 2026.journal bs"
+  "data_loc": "纯文本文件",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za"
+  }
  },
  {
-  "id": "T003",
-  "name": "本地备份",
-  "cat": "装修工程 · 备份",
-  "desc": "加密增量备份，一个二进制，可备到本地盘、网盘或 S3。",
+  "id": "T086",
+  "name": "Restic",
+  "cat": "装修与工程承包 · 工地资料备份",
+  "desc": "本机加密备份，增量、可校验、可还原。",
   "gate": "A",
   "lic": "BSD-2-Clause",
   "status": "live",
   "ind": "装修与工程承包",
-  "initial": "本",
+  "initial": "R",
   "version": "0.17.3",
-  "data_loc": "备份仓库（本地/自有网盘）",
-  "install": "restic -r repo init && restic -r repo backup data"
+  "data_loc": "加密仓库目录",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3"
+  }
  },
  {
   "id": "T059",
-  "name": "文件入口",
-  "cat": "内容创作 · 文件共享",
-  "desc": "把文件夹变成网页版文件管理器，客户用浏览器就能收单据。",
+  "name": "FileBrowser",
+  "cat": "地产租赁 · 文件入口",
+  "desc": "文件入口：浏览器里管本机目录，手机也能进。",
   "gate": "A",
   "lic": "Apache-2.0",
   "status": "live",
-  "ind": "内容创作",
-  "initial": "文",
+  "ind": "地产租赁",
+  "initial": "F",
   "version": "2.31.2",
-  "data_loc": "被共享的目录",
-  "install": "filebrowser -d fb.db -r /data -a 127.0.0.1 -p 8080"
+  "data_loc": "本机目录",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=11hKK8FsbHxvUZ8RDCfGm4Rx3oHgdcr_K"
+  }
  },
  {
   "id": "T037",
   "name": "文字识别引擎",
-  "cat": "通用 · OCR 引擎",
-  "desc": "离线 OCR 引擎，命令行批量识别扫描件。",
+  "cat": "法律合规 · OCR 引擎",
+  "desc": "文字识别引擎，离线跑，中英混排。",
   "gate": "A",
   "lic": "Apache-2.0",
   "status": "live",
-  "ind": "通用",
+  "ind": "法律合规",
   "initial": "文",
   "version": "5.3.4",
-  "data_loc": "本地图片（不出机）",
-  "install": "tesseract 单据.png out -l chi_sim+eng"
+  "data_loc": "本机模型",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T036",
   "name": "扫描件加字层",
-  "cat": "法律合规 · 扫描件",
-  "desc": "给扫描 PDF 加文字层，之后可检索可复制。",
+  "cat": "法律合规 · 扫描件加文字层",
+  "desc": "给扫描件加文字层，之后可全文检索。",
   "gate": "A",
   "lic": "MPL-2.0",
   "status": "run",
   "ind": "法律合规",
-  "initial": "扫"
+  "initial": "扫",
+  "version": "16.9",
+  "data_loc": "PDF 本机",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T002",
   "name": "PDF 工具箱",
-  "cat": "跨境贸易 · 单据处理",
-  "desc": "本地 PDF 瑞士军刀：合并、拆分、压缩、转图。",
+  "cat": "跨境贸易 · 单据转换与合并",
+  "desc": "PDF 工具箱：合并、拆分、压缩、加水印、转图。",
   "gate": "A",
   "lic": "MIT",
   "status": "live",
   "ind": "跨境贸易",
   "initial": "P",
-  "version": "3.5.0",
-  "data_loc": "本机临时目录",
-  "install": "java -jar Stirling-PDF.jar"
+  "version": "0.38.0",
+  "data_loc": "本机文件",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T077",
   "name": "任务看板",
-  "cat": "餐饮零售 · 任务与排班",
-  "desc": "任务看板：订单排期、验货、出货一屏看完；附「订单交期」场景模板可直接套用。",
-  "gate": "B",
+  "cat": "餐饮零售 · 任务看板",
+  "desc": "任务看板：订单排期、验货、出货一屏看完。",
+  "gate": "A",
   "lic": "MIT",
   "status": "live",
   "ind": "餐饮零售",
   "initial": "任",
   "version": "1.2.58",
-  "data_loc": "data/db.sqlite（本地）",
-  "install": "bash install.sh  # PHP 8 + pdo_sqlite",
+  "data_loc": "SQLite",
+  "install": "",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1Lf2Q6AAAhKbNzIDAMRDMg6mZDpCe96Lo"
@@ -210,83 +245,104 @@
  {
   "id": "T003",
   "name": "文档归档柜",
-  "cat": "跨境贸易 · 单据归档",
-  "desc": "扫描件自动归档、打标签、全文检索。",
+  "cat": "跨境贸易 · 单据归档与检索",
+  "desc": "文档归档柜：扫描件自动归档、OCR、打标签。",
   "gate": "B",
   "lic": "GPL-3.0",
   "status": "cand",
   "ind": "跨境贸易",
-  "initial": "文"
+  "initial": "文",
+  "version": "2.14.0",
+  "data_loc": "本机目录＋SQLite",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T025",
   "name": "公司记账",
-  "cat": "财税记账 · 记账与开票",
-  "desc": "小公司记账与开票，PHP + MySQL，46 张表，命令行装好即用。",
+  "cat": "财税记账 · 小企业账",
+  "desc": "中小公司记账与开票，带报表。",
   "gate": "B",
   "lic": "GPL-3.0",
   "status": "live",
   "ind": "财税记账",
   "initial": "公",
   "version": "3.3.3",
-  "data_loc": "MySQL 库（客户自有）",
-  "install": "php artisan install --db-name=... --locale=zh-CN"
+  "data_loc": "MySQL",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T014",
   "name": "内部知识库",
   "cat": "专业服务·公司秘书与注册代理 · 交付资料库",
-  "desc": "用书与章节组织交付资料与知识库，新人接手不用问人。",
+  "desc": "内部知识库：手册、SOP、案例集中存放并可搜索。",
   "gate": "B",
   "lic": "MIT",
   "status": "live",
   "ind": "专业服务·公司秘书与注册代理",
   "initial": "内",
   "version": "26.12",
-  "data_loc": "MySQL 库（客户自有）",
-  "install": "bash install.sh  # 需 PHP 8 + MySQL + composer"
+  "data_loc": "MySQL",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T030",
   "name": "开票与收款",
   "cat": "财税记账 · 开票与应收",
-  "desc": "开票、报价、客户与应收一台管；对外须改客户自有名称（商标受限）。",
+  "desc": "开票与收款：报价、发票、收款记录一条线。",
   "gate": "B",
-  "lic": "MIT（商标受限）",
+  "lic": "MIT",
   "status": "live",
   "ind": "财税记账",
   "initial": "开",
   "version": "1.7.2",
-  "data_loc": "MySQL 库（客户自有）",
-  "install": "bash install.sh  # 需 PHP8+MySQL+composer+yarn+bcmath"
+  "data_loc": "MySQL",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T019",
   "name": "项目与里程碑",
   "cat": "专业服务·公司秘书与注册代理 · 项目与里程碑",
-  "desc": "项目与里程碑协作；AGPL，仅部署到客户自有环境，不打包分发。",
+  "desc": "项目与里程碑：把一个项目拆成阶段并盯住卡点。",
   "gate": "B",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
   "ind": "专业服务·公司秘书与注册代理",
   "initial": "项",
   "version": "3.17.0",
-  "data_loc": "MySQL 库（客户自有）",
-  "install": "bash install.sh  # 需 PHP8+MySQL+composer+Node20"
+  "data_loc": "MySQL",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T013",
   "name": "报价与发票",
   "cat": "专业服务·公司秘书与注册代理 · 报价与发票",
-  "desc": "报价、发票与客户收款，SQLite 优先；装到客户自己机器上。",
+  "desc": "报价与发票：客户、报价、发票与收款。",
   "gate": "B",
   "lic": "MIT",
   "status": "live",
   "ind": "专业服务·公司秘书与注册代理",
   "initial": "报",
   "version": "3.1.4",
-  "data_loc": "SQLite（客户自有）",
-  "install": "bash install.sh  # 需 PHP8.4+bun+Node20，路径不能含中文"
+  "data_loc": "SQLite",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T024",
@@ -294,32 +350,38 @@
   "cat": "财税记账 · 全账与预算",
   "desc": "全账本、账户与预算，适合一人公司自己管账。",
   "gate": "B",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
   "ind": "财税记账",
   "initial": "全",
   "version": "6.7.17",
-  "data_loc": "MySQL（客户自有）",
-  "install": "bash install.sh  # 需 PHP 8.5+、MariaDB、composer；路径不能含中文"
+  "data_loc": "MySQL",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T004",
-  "name": "询盘工单",
+  "name": "FreeScout",
   "cat": "跨境贸易 · 询盘工单",
   "desc": "共享邮箱转工单：客户询盘进来，自动归档、分派、跟进。",
   "gate": "B",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
   "ind": "跨境贸易",
-  "initial": "询",
+  "initial": "F",
   "version": "1.8.255",
-  "data_loc": "MySQL（客户自有）",
-  "install": "bash install.sh  # 需 PHP 8.2+、MySQL、composer；路径不能含中文"
+  "data_loc": "MySQL",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  },
  {
   "id": "T094",
   "name": "文档站",
-  "cat": "内容创作 · 文档站",
+  "cat": "内容创作 · 文档与作品集",
   "desc": "客户交付文件站：改 Markdown 即出站，产物是纯静态页。",
   "gate": "A",
   "lic": "BSD-2-Clause",
@@ -327,8 +389,8 @@
   "ind": "内容创作",
   "initial": "文",
   "version": "1.6.1",
-  "data_loc": "本機純文字",
-  "install": "pip install mkdocs && mkdocs build",
+  "data_loc": "纯文本",
+  "install": "",
   "get": {
    "type": "download",
    "url": "https://drive.google.com/open?id=1C358qm3t_2H8ahwkzsvmO9nNdJR9AIj4"
@@ -337,16 +399,19 @@
  {
   "id": "T100",
   "name": "极简写作",
-  "cat": "内容创作 · 内容发布",
-  "desc": "写作与发布：一个人一台机器就能出博客与文章页，界面无上游名。",
+  "cat": "内容创作 · 极简写作",
+  "desc": "写作与发布：一个人一台机器就能出博客与文章页。",
   "gate": "A",
-  "lic": "AGPL-3.0",
+  "lic": "AGPL",
   "status": "live",
   "ind": "内容创作",
   "initial": "极",
   "version": "0.17.3",
-  "data_loc": "SQLite 单文件（客户自有）",
-  "install": "./writefreely  # 先在 config.ini 设 sqlite3 与 127.0.0.1:18096"
+  "data_loc": "SQLite",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
  }
 ]</script>
 <script src="../../assets/resources.js?v=3" defer></script>
