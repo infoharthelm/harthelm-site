@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC Toolkit Library · HARTHELM</title>
+<link rel="canonical" href="https://www.harthelm.com/en/resources/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/">
+<link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OPC Toolkit Library · HARTHELM">
+<meta property="og:description" content="Tested open-source tools for one-person companies: deployable on your own machine, with Chinese and English guidance, deployed by us.">
+<style>
+  :root{
+    --bg:#0A1A2B; --panel:#102A44; --line:rgba(255,255,255,.12);
+    --fg:#F4F7FA; --muted:#93A9BC; --accent:#F28C28; --ok:#3FB27F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+  .brand{font-size:14px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase}
+  h1{font-size:clamp(30px,5vw,48px);line-height:1.22;margin:18px 0 14px;letter-spacing:-.4px}
+  .lead{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:62ch;margin:0}
+  .facts{display:flex;flex-wrap:wrap;gap:26px;margin:28px 0 0;padding:0;list-style:none}
+  .facts li{font-size:14px;color:var(--muted)}
+  .facts b{display:block;font-size:22px;color:var(--fg);font-weight:700;margin-bottom:2px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;padding:24px 0 4px}
+  nav a{font-size:13px;color:var(--muted);border:1px solid var(--line);
+        padding:7px 13px;border-radius:999px}
+  nav a:hover{color:var(--fg);border-color:rgba(255,255,255,.28)}
+  section{padding:40px 0 8px}
+  h2{font-size:13px;letter-spacing:.22em;color:var(--muted);font-weight:600;
+     margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+  .card.live{border-color:rgba(242,140,40,.55);box-shadow:0 0 0 1px rgba(242,140,40,.18) inset}
+  .card h3{margin:0;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.a{border-color:rgba(63,178,127,.5);color:var(--ok)}
+  .tag.b{border-color:rgba(242,140,40,.45);color:var(--accent)}
+  .tag.c{border-color:rgba(255,255,255,.2)}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#7E93A6;margin-top:auto;padding-top:8px}
+  .dl{display:inline-block;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:9px;
+       background:rgba(242,140,40,.14);border:1px solid rgba(242,140,40,.45);margin-top:4px}
+  .dl:hover{background:rgba(242,140,40,.22)}
+  .cta{margin:56px 0 0;padding:34px 30px;border:1px solid rgba(242,140,40,.4);
+       border-radius:16px;background:rgba(242,140,40,.06)}
+  .cta h2{border:0;padding:0;color:var(--fg);font-size:24px;letter-spacing:0;margin-bottom:10px}
+  .cta p{color:var(--muted);font-size:15px;margin:0 0 18px;max-width:64ch}
+  .btn{display:inline-block;background:var(--accent);color:#10202F;font-weight:700;
+       padding:12px 22px;border-radius:10px;font-size:15px}
+  footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);
+         font-size:12.5px;color:#6F8496}
+  footer p{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">HARTHELM · OPC Resource Pool</div>
+    <h1>Professional tools,<br>for a company of one</h1>
+    <p class="lead">A short list of open-source tools we have actually tested. Deployable on your own laptop or server, documented, and set up by us. We do not sell software — we deliver implementation.</p>
+    <ul class="facts">
+      <li><b>20</b>candidates screened</li>
+      <li><b>1</b>shipped</li>
+      <li><b>100%</b>local, data never leaves the machine</li>
+      <li><b>0</b>subscription fee</li>
+    </ul>
+  </div>
+</header>
+<section id="live">
+  <div class="wrap">
+    <h2>Shipped · ready to use</h2>
+    <div class="grid">
+      <div class="card live">
+        <h3>Document Extraction <span class="tag a">A · shipped</span></h3>
+        <p>Turns PDFs and scans into editable text. Digital PDFs: about 0.8s per page with tables preserved. Scans: about 44s per page.</p>
+        <div class="meta"><span>single .exe · 120 MB</span><span>Windows</span><span>offline</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="c2">
+  <div class="wrap">
+    <h2>Billing &amp; bookkeeping</h2>
+    <div class="grid">
+      <div class="card"><h3>ezbookkeeping <span class="tag a">A · next</span></h3>
+        <p>Multi-currency bookkeeping and transaction ledgers — the first ledger a cross-border solo company needs.</p>
+        <div class="meta"><span>single binary</span><span>MIT</span></div></div>
+      <div class="card"><h3>Invoice Ninja <span class="tag b">B · evaluating</span></h3>
+        <p>Invoices, quotes and payment links for service businesses.</p>
+        <div class="meta"><span>needs database</span><span>license to verify</span></div></div>
+    </div>
+  </div>
+</section>
+<section id="c4">
+  <div class="wrap">
+    <h2>Delivery &amp; collaboration</h2>
+    <div class="grid">
+      <div class="card"><h3>Vikunja <span class="tag a">A · to verify</span></h3>
+        <p>Tasks, kanban and project progress for one person running several clients.</p>
+        <div class="meta"><span>single binary</span><span>AGPL</span></div></div>
+      <div class="card"><h3>FreeScout <span class="tag b">B · to verify</span></h3>
+        <p>Turns a shared inbox into support tickets so no enquiry is lost.</p>
+        <div class="meta"><span>needs database</span><span>AGPL</span></div></div>
+    </div>
+  </div>
+</section>
+<section id="c5">
+  <div class="wrap">
+    <h2>Automation</h2>
+    <div class="grid">
+      <div class="card live"><h3>RapidOCR <span class="tag a">A · shipped</span></h3>
+        <p>The recognition engine behind Document Extraction. CPU only, model bundled, runs offline.</p>
+        <div class="meta"><span>Apache-2.0</span><span>local inference</span></div></div>
+      <div class="card"><h3>n8n <span class="tag c">C · license under review</span></h3>
+        <p>Workflow automation across hundreds of services; commercial terms must be cleared first.</p>
+        <div class="meta"><span>needs container</span><span>non-OSI license</span></div></div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="cta">
+    <h2>Not technical? We deploy it for you</h2>
+    <p>Every tool can be deployed onto your own server or laptop: the account stays yours, the data stays yours. We install it, write the guide, and train your team.</p>
+    <a class="btn" href="mailto:office@harthelm.com?subject=OPC%20tools%20enquiry">Write to office@harthelm.com</a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <p>Legend: <b>A</b> single machine, no container — deliverable now · <b>B</b> needs a self-hosted database · <b>C</b> needs containers or a complex stack.</p>
+    <p>All tools are third-party open-source projects. We provide selection, deployment and documentation only, with no warranty on third-party functionality.</p>
+    <p>Tools and implementation support; no representation is made about the outcome of any application. · HARTHELM · 2026-12</p>
+  </div>
+</footer>
+</body>
+</html>

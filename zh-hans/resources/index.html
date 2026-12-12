@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC 工具资源池 · HARTHELM｜家舵</title>
+<style>
+  :root{
+    --bg:#0A1A2B; --panel:#102A44; --line:rgba(255,255,255,.12);
+    --fg:#F4F7FA; --muted:#93A9BC; --accent:#F28C28; --ok:#3FB27F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+  .brand{font-size:14px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase}
+  h1{font-size:clamp(30px,5vw,48px);line-height:1.22;margin:18px 0 14px;letter-spacing:-.4px}
+  .lead{font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:62ch;margin:0}
+  .facts{display:flex;flex-wrap:wrap;gap:26px;margin:28px 0 0;padding:0;list-style:none}
+  .facts li{font-size:14px;color:var(--muted)}
+  .facts b{display:block;font-size:22px;color:var(--fg);font-weight:700;margin-bottom:2px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;padding:24px 0 4px}
+  nav a{font-size:13px;color:var(--muted);border:1px solid var(--line);
+        padding:7px 13px;border-radius:999px}
+  nav a:hover{color:var(--fg);border-color:rgba(255,255,255,.28)}
+  section{padding:40px 0 8px}
+  h2{font-size:13px;letter-spacing:.22em;color:var(--muted);font-weight:600;
+     margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+  .card.live{border-color:rgba(242,140,40,.55);box-shadow:0 0 0 1px rgba(242,140,40,.18) inset}
+  .card h3{margin:0;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.a{border-color:rgba(63,178,127,.5);color:var(--ok)}
+  .tag.b{border-color:rgba(242,140,40,.45);color:var(--accent)}
+  .tag.c{border-color:rgba(255,255,255,.2)}
+  .card p{margin:0;font-size:14px;color:var(--muted)}
+  .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#7E93A6;margin-top:auto;padding-top:8px}
+  .dl{display:inline-block;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:9px;
+       background:rgba(242,140,40,.14);border:1px solid rgba(242,140,40,.45);margin-top:4px}
+  .dl:hover{background:rgba(242,140,40,.22)}
+  .cta{margin:56px 0 0;padding:34px 30px;border:1px solid rgba(242,140,40,.4);
+       border-radius:16px;background:rgba(242,140,40,.06)}
+  .cta h2{border:0;padding:0;color:var(--fg);font-size:24px;letter-spacing:0;margin-bottom:10px}
+  .cta p{color:var(--muted);font-size:15px;margin:0 0 18px;max-width:64ch}
+  .btn{display:inline-block;background:var(--accent);color:#10202F;font-weight:700;
+       padding:12px 22px;border-radius:10px;font-size:15px}
+  footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);
+         font-size:12.5px;color:#6F8496}
+  footer p{margin:6px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">HARTHELM｜家舵 · OPC Resource Pool</div>
+    <h1>一个人的公司，<br>也能用上专业工具</h1>
+    <p class="lead">这里是一批经过实测的开源工具：能跑、有中文说明、由我们帮你在自己的服务器或电脑上装好。不卖软件，卖落地。</p>
+    <ul class="facts">
+      <li><b>20</b>个候选已筛选</li>
+      <li><b>1</b>件已交付上线</li>
+      <li><b>100%</b>本地运行、数据不出机</li>
+      <li><b>0</b>元订阅费</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="wrap">
+  <a href="#live">已交付</a>
+  <a href="#c1">客户与成交</a>
+  <a href="#c2">收款与账务</a>
+  <a href="#c3">内容与获客</a>
+  <a href="#c4">交付与协作</a>
+  <a href="#c5">自动化</a>
+  <a href="#c6">知识与 AI</a>
+</nav>
+
+<section id="live">
+  <div class="wrap">
+    <h2>已交付 · 可直接用</h2>
+    <div class="grid">
+      <div class="card live">
+        <h3>文档提取 <span class="tag a">A · 已交付</span></h3>
+        <p>把 PDF 与扫描件转成可编辑文字。电子版 PDF 约 0.8 秒/页，表格原样保留；扫描件约 44 秒/页。</p>
+        <div class="meta"><span>单文件 exe · 120 MB</span><span>Windows</span><span>离线 · 不联网</span></div>
+        <a class="dl" href="https://drive.google.com/open?id=1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-" target="_blank" rel="noopener">下载工具与说明书（含 15 秒演示）→</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="c1">
+  <div class="wrap">
+    <h2>客户与成交</h2>
+    <div class="grid">
+      <div class="card"><h3>EspoCRM <span class="tag b">B · 评测中</span></h3>
+        <p>客户、邮件、漏斗一体，中文可用。适合客户量超过 Excel 能管的时候。</p>
+        <div class="meta"><span>需数据库</span><span>AGPL</span><span>自托管</span></div></div>
+      <div class="card"><h3>Twenty <span class="tag c">C · 待验</span></h3>
+        <p>现代界面 CRM，功能全但架子重。适合已经有服务器与运维能力的人。</p>
+        <div class="meta"><span>需容器</span><span>许可待核</span></div></div>
+      <div class="card"><h3>Documenso <span class="tag c">C · 待验</span></h3>
+        <p>电子签，替代按份收费的在线签约服务。</p>
+        <div class="meta"><span>需容器</span><span>AGPL</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="c2">
+  <div class="wrap">
+    <h2>收款与账务</h2>
+    <div class="grid">
+      <div class="card"><h3>ezbookkeeping <span class="tag a">A · 下一件上架</span></h3>
+        <p>多币种记账与流水台账，港新两地收款最要紧的那本账。</p>
+        <div class="meta"><span>单文件</span><span>MIT</span><span>Windows / Linux</span></div></div>
+      <div class="card"><h3>Invoice Ninja <span class="tag b">B · 评测中</span></h3>
+        <p>开票、报价、收款链接；适合有固定客户的服务型公司。</p>
+        <div class="meta"><span>需数据库</span><span>许可待核</span></div></div>
+      <div class="card"><h3>Firefly III <span class="tag b">B · 待验</span></h3>
+        <p>个人与小公司全账，看清现金流用。</p>
+        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="c3">
+  <div class="wrap">
+    <h2>内容与获客</h2>
+    <div class="grid">
+      <div class="card"><h3>Publii <span class="tag a">A · 待验</span></h3>
+        <p>桌面建站，出静态站直接上传，不用管服务器。</p>
+        <div class="meta"><span>桌面应用</span><span>GPL</span></div></div>
+      <div class="card"><h3>Listmonk <span class="tag b">B · 待验</span></h3>
+        <p>自有邮件名单与群发，不受平台限流。</p>
+        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
+      <div class="card"><h3>Formbricks <span class="tag c">C · 待验</span></h3>
+        <p>表单与问卷，用来收询盘、做客户调研。</p>
+        <div class="meta"><span>需容器</span><span>许可待核</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="c4">
+  <div class="wrap">
+    <h2>交付与协作</h2>
+    <div class="grid">
+      <div class="card"><h3>Vikunja <span class="tag a">A · 待验</span></h3>
+        <p>任务、看板、项目进度，一个人管多个客户项目。</p>
+        <div class="meta"><span>单文件</span><span>AGPL</span></div></div>
+      <div class="card"><h3>FreeScout <span class="tag b">B · 待验</span></h3>
+        <p>把 info@ 的共享邮箱变成客服工单，不再漏件。</p>
+        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
+      <div class="card"><h3>Cal.com <span class="tag c">C · 待验</span></h3>
+        <p>客户自助预约咨询时段，省来回确认。</p>
+        <div class="meta"><span>需容器</span><span>MIT</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="c5">
+  <div class="wrap">
+    <h2>自动化</h2>
+    <div class="grid">
+      <div class="card live"><h3>RapidOCR <span class="tag a">A · 已交付</span></h3>
+        <p>文档提取的识别引擎，纯 CPU、模型随包、可断网运行。</p>
+        <div class="meta"><span>Apache-2.0</span><span>本地推理</span></div></div>
+      <div class="card"><h3>n8n <span class="tag c">C · 许可待核</span></h3>
+        <p>工作流自动化，连几百个服务；商用条款需先核清。</p>
+        <div class="meta"><span>需容器</span><span>非标准开源</span></div></div>
+      <div class="card"><h3>Activepieces <span class="tag c">C · 待验</span></h3>
+        <p>同类更轻的工作流工具，适合简单流程。</p>
+        <div class="meta"><span>需容器</span><span>许可待核</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="c6">
+  <div class="wrap">
+    <h2>知识与 AI</h2>
+    <div class="grid">
+      <div class="card"><h3>AnythingLLM <span class="tag a">A · 待验</span></h3>
+        <p>桌面版私有知识库，把自家资料变成可问答的库。</p>
+        <div class="meta"><span>桌面应用</span><span>MIT</span></div></div>
+      <div class="card"><h3>Wiki.js <span class="tag b">B · 待验</span></h3>
+        <p>团队知识库与文档站，SOP 有地方放。</p>
+        <div class="meta"><span>需数据库</span><span>AGPL</span></div></div>
+      <div class="card"><h3>Outline <span class="tag c">C · 许可待核</span></h3>
+        <p>现代文档协作与权限管理；许可属 BSL 类，需逐条核。</p>
+        <div class="meta"><span>需容器</span><span>BSL 类</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta">
+    <h2>不会装？我们帮你装好</h2>
+    <p>每件工具都能代部署到你自己的服务器或电脑：账号归你、数据归你，我们只负责装好、写中文说明、教会你团队用起来。</p>
+    <a class="btn" href="mailto:office@harthelm.com?subject=OPC%20%E5%B7%A5%E5%85%B7%E5%92%A8%E8%AF%A2">写信咨询 office@harthelm.com</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>标注说明：<b>A</b> 单机免容器、可直接交付｜<b>B</b> 需自建数据库｜<b>C</b> 需容器或复杂环境。</p>
+    <p>所有工具均为第三方开源项目，本站只提供选型、部署与说明，不对第三方软件的功能与稳定性作担保。</p>
+    <p>工具与落地支持，不构成对任何审批结果的承诺。｜ HARTHELM｜家舵 · 2026-12</p>
+  </div>
+</footer>
+
+</body>
+</html>

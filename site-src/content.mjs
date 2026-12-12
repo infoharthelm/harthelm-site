@@ -28,6 +28,7 @@ export const STR = {
   "nav.about": row("關於我們", "关于我们", "About"),
   "nav.services": row("服務", "服务", "Our Services"),
   "nav.tools": row("工具", "工具", "Tools"),
+  "nav.resources": row("資源池", "资源池", "Resource Pool"),
   "nav.process": row("流程", "流程", "Process"),
   "nav.insights": row("資訊", "资讯", "Briefings"),
   "nav.cases": row("案例", "案例", "Cases"),

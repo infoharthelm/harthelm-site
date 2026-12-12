@@ -20,6 +20,7 @@ export const NAV = [
   ["about/index.html", "nav.about"],
   ["services/index.html", "nav.services"],
   ["tools/index.html", "nav.tools"],
+  ["resources/index.html", "nav.resources"],
   ["process/index.html", "nav.process"],
   ["insights/index.html", "nav.insights"],
   ["cases.html", "nav.cases"],

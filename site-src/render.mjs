@@ -1069,6 +1069,8 @@ patchSelfcheckChrome(OUT);
 
 /** Public HTML routes emitted by the generator (excludes noindex selfcheck). */
 const SITEMAP_ROUTES = pages.map(([route]) => route).filter((route) => route !== "asmtp/index.html");
+// /resources/ 为独立页（不由 pages 生成），单独入 sitemap
+SITEMAP_ROUTES.push("resources/index.html");
 
 function sitemapAlternateLinks(route) {
   return LANGS.map((item) => {
