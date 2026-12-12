@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務鏈：工具怎麼串起來 · HARTHELM</title>
+<link rel="canonical" href="https://www.harthelm.com/resources/chains/">
+<style>
+ body{background:#FBFAF7;color:#16232B;margin:0;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+ .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+ .top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;border-bottom:1px solid #E4DED1;font-size:13px}
+ .top b{letter-spacing:.12em} .top a{color:#6C7B86;text-decoration:none} .top a:hover{color:#0E7C66}
+ .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#8C9AA4;margin:14px 0 0}
+ .crumb a{color:#6C7B86;text-decoration:none} .crumb b{color:#16232B}
+ .hero{padding:30px 0 6px}
+ .eyebrow{display:inline-block;font-size:11px;letter-spacing:.16em;color:#0E7C66;background:#E9F5F1;border:1px solid #CBE7DE;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+ h1{font-size:clamp(24px,3.6vw,34px);line-height:1.25;margin:0 0 12px}
+ .lead{font-size:14.5px;line-height:1.85;color:#55666F;max-width:72ch;margin:0}
+ .stack{display:flex;flex-direction:column;gap:14px;margin:24px 0 0}
+ .chain{background:#fff;border:1px solid #E4DED1;border-radius:14px;padding:18px 20px;box-shadow:0 10px 24px -22px rgba(30,42,50,.5)}
+ .ch-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+ .ch-head h2{margin:0;font-size:16px}
+ .ch-head .tag{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:600}
+ .tag.tested{background:#E8F6EF;color:#0B6B4F;border:1px solid #C4E8D8}
+ .tag.ready{background:#EEF3FE;color:#1D4ED8;border:1px solid #D3E0FB}
+ .tag.gap{background:#FDF6E6;color:#8A5A00;border:1px solid #F0E2BE}
+ .ch-cat{font-size:11.5px;color:#8C9AA4}
+ .ch-desc{font-size:13px;color:#55666F;line-height:1.7;margin:0 0 12px}
+ .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ .step{display:flex;align-items:center;gap:7px;background:#F7FCFA;border:1px solid #C4E8D8;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;color:#0B6B4F}
+ .step .n{font-size:10px;color:#5B8C7B;font-weight:500}
+ .step.miss{background:#FFFDF6;border:1px dashed #E0C48A;color:#8A5A00;font-weight:600}
+ .arrow{color:#B9C4C0;font-size:12px}
+ .ch-note{font-size:11.5px;color:#6C7B86;margin:12px 0 0;line-height:1.7}
+ .legend{margin:18px 0 0;padding:14px 16px;border:1px solid #E4DED1;border-radius:12px;background:#fff;font-size:12px;color:#6C7B86;line-height:1.9}
+ footer{margin-top:28px;padding:18px 0 34px;border-top:1px solid #E4DED1;color:#7A8892;font-size:11.5px;line-height:1.8}
+</style></head><body>
+<div class="wrap">
+  <div class="top"><span><b>HARTHELM</b> · Tool library · Chains</span><span style="margin-left:auto"><a href="/resources/">← 工具資源庫</a></span></div>
+  <nav class="crumb"><a href="/">首頁</a><span>›</span><a href="/tools/">工具</a><span>›</span><a href="/resources/">工具資源庫</a><span>›</span><b>業務鏈</b></nav>
+  <header class="hero"><div class="eyebrow">L2.5 · CHAINS</div><h1>八條業務鏈，能跑的四條，缺件的四條</h1><p class="lead">單件工具解決一個動作，業務鏈解決一件事。下面八條鏈都來自真實客戶場景：綠色是已交付的環節，虛線是還缺的環節。缺口不藏著——缺什麼直接寫出來，這比假裝全能更有用。</p></header>
+  <div class="stack"><div class="chain"><div class="ch-head"><h2>單據入賬閉環</h2><span class="tag tested">已實測</span><span class="ch-cat">跨境貿易 · 財稅</span></div>
+      <p class="ch-desc">每天二十張單據，從拍照到進賬本，中間不換系統。</p><div class="flow"><span class="step">單據識別</span><span class="arrow">→</span><span class="step">多幣種記賬</span><span class="arrow">→</span><span class="step">命令列記賬</span><span class="arrow">→</span><span class="step">已端到端實測：3.5 分鐘 → 2.74 秒，每月約省 25 小時。</span></div><p class="ch-note">已端到端實測：3.5 分鐘 → 2.74 秒，每月約省 25 小時。</p></div><div class="chain"><div class="ch-head"><h2>詢盤到收款</h2><span class="tag ready">可組</span><span class="ch-cat">跨境貿易</span></div>
+      <p class="ch-desc">客戶詢盤進來，報價、開票、收到錢，一條線走完。</p><div class="flow"><span class="step">詢盤工單</span><span class="arrow">→</span><span class="step">報價與發票</span><span class="arrow">→</span><span class="step">開票與收款</span><span class="arrow">→</span><span class="step">多幣種記賬</span><span class="arrow">→</span><span class="step">四件都已交付；尚未串成一條做端到端實測。</span></div><p class="ch-note">四件都已交付；尚未串成一條做端到端實測。</p></div><div class="chain"><div class="ch-head"><h2>倉庫與設備</h2><span class="tag ready">可組</span><span class="ch-cat">物流貨代 · 裝修工程</span></div>
+      <p class="ch-desc">備件、設備、工單三者對得上：誰領了什麼、哪臺該保養、哪單在等件。</p><div class="flow"><span class="step">物料與庫存</span><span class="arrow">→</span><span class="step">資產與設備</span><span class="arrow">→</span><span class="step">工單與項目</span><span class="arrow">→</span><span class="step">三件都已交付；尚未串成一條做端到端實測。</span></div><p class="ch-note">三件都已交付；尚未串成一條做端到端實測。</p></div><div class="chain"><div class="ch-head"><h2>內容到建站</h2><span class="tag ready">可組</span><span class="ch-cat">內容創作 · 專業服務</span></div>
+      <p class="ch-desc">寫、發、掛上自己的域名，全程不租第三方平台。</p><div class="flow"><span class="step">極簡寫作</span><span class="arrow">→</span><span class="step">靜態建站</span><span class="arrow">→</span><span class="step">文檔站</span><span class="arrow">→</span><span class="step">三件都已交付；尚未串成一條做端到端實測。</span></div><p class="ch-note">三件都已交付；尚未串成一條做端到端實測。</p></div><div class="chain"><div class="ch-head"><h2>合同簽署</h2><span class="tag gap">有缺口</span><span class="ch-cat">跨境貿易 · 法律</span></div>
+      <p class="ch-desc">從報價到合同簽字再到開票，簽字這一步目前靠紙。</p><div class="flow"><span class="step">報價與發票</span><span class="arrow">→</span><span class="step miss">✕ 電子簽署</span><span class="arrow">→</span><span class="step">開票與收款</span></div><p class="ch-note">缺口未補前，這一步用手工或紙張替代。</p></div><div class="chain"><div class="ch-head"><h2>客戶接待</h2><span class="tag gap">有缺口</span><span class="ch-cat">專業服務 · 物流</span></div>
+      <p class="ch-desc">觸達、接待、答覆沉澱成知識，缺一個把多渠道訊息收在一處的工作台。</p><div class="flow"><span class="step">客戶觸達自動化</span><span class="arrow">→</span><span class="step">詢盤工單</span><span class="arrow">→</span><span class="step miss">✕ 客服工作台</span><span class="arrow">→</span><span class="step">內部知識庫</span></div><p class="ch-note">缺口未補前，這一步用手工或紙張替代。</p></div><div class="chain"><div class="ch-head"><h2>經營看板</h2><span class="tag gap">有缺口</span><span class="ch-cat">財稅 · 全部行業</span></div>
+      <p class="ch-desc">賬有了，但沒有一屏能看懂的經營數字。</p><div class="flow"><span class="step">多幣種記賬</span><span class="arrow">→</span><span class="step miss">✕ 經營看板</span></div><p class="ch-note">缺口未補前，這一步用手工或紙張替代。</p></div><div class="chain"><div class="ch-head"><h2>培訓交付</h2><span class="tag gap">有缺口</span><span class="ch-cat">教育培訓 · 專業服務</span></div>
+      <p class="ch-desc">知識庫與文檔站有了，還缺能離線發課程的一件。</p><div class="flow"><span class="step">內部知識庫</span><span class="arrow">→</span><span class="step">文檔站</span><span class="arrow">→</span><span class="step miss">✕ 離線課程</span></div><p class="ch-note">缺口未補前，這一步用手工或紙張替代。</p></div></div>
+  <div class="legend">狀態說明：<b>已實測</b>＝端到端跑過並有數字；<b>可組</b>＝每個環節都有已交付工具，但還沒串起來做端到端實測；<b>有缺口</b>＝中間缺一件，現在只能用人工或紙張補。</div>
+  <footer><p>缺口件不掛「已交付」；鏈條在缺口補齊前不放進對外報價的套餐裡。</p><p>工具與經營支持，不構成對任何審批結果的承諾。｜ HARTHELM · 2026-12-12</p></footer>
+</div></body></html>
