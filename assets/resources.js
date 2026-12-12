@@ -55,9 +55,16 @@
 
   function cardHtml(d) {
     var st = STATUS[d.status] || STATUS.cand;
+    var g = d.get || (typeof GET_MAP !== "undefined" ? GET_MAP[d.name] : null) || {};
+    var flag = g.type === "download"
+      ? '<span class="get-flag dl">' + (isEn ? "↓ download" : "↓ 可下载") + "</span>"
+      : g.type === "remote"
+        ? '<span class="get-flag rm">' + (isEn ? "remote setup" : "远程安装") + "</span>"
+        : "";
     return (
       '<button type="button" class="card" data-id="' + escapeHtml(d.id) + '" aria-haspopup="dialog">' +
       '<span class="hud" aria-hidden="true"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></span>' +
+      flag +
       '<div class="head"><div class="badge" aria-hidden="true">' + escapeHtml(d.initial || "?") + "</div>" +
       "<div><h3>" + escapeHtml(d.name) + '</h3><div class="cat">' + escapeHtml(d.cat) + "</div></div></div>" +
       "<p>" + escapeHtml(d.desc) + "</p>" +
@@ -87,6 +94,22 @@
     if (item) openDrawer(item);
   });
 
+  /* 获取方式映射（Hermes 2026-12-12 追加；A 级可下载，B 级只做远程安装协助，不暴露来源仓库） */
+  var GET_MAP = {
+    "文档提取": { type: "download", url: "https://drive.google.com/open?id=1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-" },
+    "Hugo": { type: "download", url: "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v" },
+    "restic": { type: "download", url: "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3" },
+    "hledger": { type: "download", url: "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za" },
+    "File Browser": { type: "download", url: "https://drive.google.com/open?id=11hKK8FsbHxvUZ8RDCfGm4Rx3oHgdcr_K" },
+    "ezBookkeeping": { type: "remote" },
+    "Tesseract": { type: "remote" },
+    "Stirling-PDF": { type: "remote" },
+    "Akaunting": { type: "remote" },
+    "Kanboard": { type: "remote" },
+    "BookStack": { type: "remote" },
+    "InvoicePlane": { type: "remote" }
+  };
+
   /* Drawer */
   var root = document.createElement("div");
   root.id = "drawer-root";
@@ -105,7 +128,9 @@
     "<div><dt>" + LABELS.install + "</dt><dd>" +
     '<div class="install-row"><code id="drawer-install"></code>' +
     '<button type="button" class="copy-btn" id="drawer-copy">' + LABELS.copy + "</button></div></dd></div>" +
-    "</dl></aside>";
+    "</dl>" +
+    '<div class="get-block" id="drawer-get"></div>' +
+    "</aside>";
   document.body.appendChild(root);
 
   var lastFocus = null;
@@ -125,6 +150,20 @@
     copyBtn.disabled = !canCopy;
     copyBtn.textContent = LABELS.copy;
     copyBtn.classList.remove("ok");
+    var getBox = document.getElementById("drawer-get");
+    var g = d.get || (typeof GET_MAP !== "undefined" ? GET_MAP[d.name] : null) || {};
+    if (g.type === "download" && g.url) {
+      getBox.innerHTML = '<a class="btn-get" href="' + g.url + '" target="_blank" rel="noopener">' +
+        (isEn ? "↓ Download package (with cheat-sheet)" : "↓ 下载安装包（含速查卡）") + '</a>' +
+        '<p class="get-note">' + (isEn ? "Unzip and run; data stays on your machine." : "解压即用；数据不出本机。") + '</p>';
+    } else if (g.type === "remote") {
+      var subj = encodeURIComponent((isEn ? "Remote install: " : "远程安装协助：") + d.name);
+      getBox.innerHTML = '<a class="btn-get btn-remote" href="mailto:office@harthelm.com?subject=' + subj + '">' +
+        (isEn ? "Remote install assistance (phone + remote control)" : "远程安装协助（电话＋远程控制）") + '</a>' +
+        '<p class="get-note">' + (isEn ? "Includes environment check and setup; no on-site visit." : "含环境检查与安装；不上门。") + '</p>';
+    } else {
+      getBox.innerHTML = '<p class="get-note">' + (isEn ? "Not released yet." : "尚未开放获取。") + '</p>';
+    }
     root.hidden = false;
     document.body.classList.add("drawer-open");
     root.querySelector(".drawer").focus();

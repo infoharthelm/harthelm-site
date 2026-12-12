@@ -139,6 +139,16 @@ h1 em{font-style:normal;background:linear-gradient(92deg,var(--accent),#FFB347 5
 .t.live{color:var(--ok);border-color:rgba(63,178,127,.42);background:rgba(63,178,127,.08)}
 .t.gate{color:var(--amber);border-color:rgba(255,179,71,.38)}
 .t.lic{color:#8FA6BF}
+/* 获取方式标记与按钮（Hermes 2026-12-12 追加） */
+.get-flag{position:absolute;top:10px;right:12px;font-size:10px;padding:2px 7px;border-radius:999px;letter-spacing:.02em;z-index:2}
+.get-flag.dl{color:#38E1A6;border:1px solid rgba(56,225,166,.45);background:rgba(56,225,166,.08)}
+.get-flag.rm{color:#8FA6BF;border:1px solid rgba(143,166,191,.4);background:rgba(143,166,191,.07)}
+.get-block{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.btn-get{display:inline-block;text-align:center;padding:11px 16px;border-radius:10px;font-weight:700;font-size:14px;
+  color:#04121A;background:linear-gradient(92deg,#F28C28,#FFC978);text-decoration:none;border:1px solid rgba(255,255,255,.18)}
+.btn-get:hover{filter:brightness(1.06)}
+.btn-get.btn-remote{background:linear-gradient(92deg,#2B6CB0,#38E1D6)}
+.get-note{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
 .empty{padding:60px 0;text-align:center;color:var(--muted);font-size:14px}
 
 .cta{margin:48px 0 0;padding:32px;border-radius:18px;border:1px solid rgba(242,140,40,.35);
