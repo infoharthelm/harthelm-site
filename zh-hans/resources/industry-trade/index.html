@@ -23,6 +23,10 @@
   .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#7A93A8;margin:12px 0 6px}
   .crumb a{color:#8AB4C8;text-decoration:none}.crumb a:hover{color:#38E1D6}
   .crumb b{color:#EAF2F7}
+  table.kit{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px}
+  table.kit th,table.kit td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.5}
+  table.kit th{font-size:11px;color:var(--muted);font-weight:500}
+  table.kit td b{font-size:12.5px}
   @media(max-width:760px){.tool-row{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
@@ -34,7 +38,11 @@
     <p class="lead">从询盘到收款：单据、订单、供应商、开票与对账。 本页按公司九个职能分组；一件工具可同时服务多个行业，但每个行业都配了本行业专属工具。</p>
     <div class="kpi"><div><b>9</b>入库工具</div><div><b>3</b>已交付</div><div><b>9</b>职能分组</div></div>
   </header>
-  <section class="fn"><h2>流程改造样例（L3） <span class="cnt">1</span></h2><a href="/zh-hans/resources/workflows/receipt-to-ledger/" style="display:block;background:var(--panel);border:1px solid rgba(56,225,214,.35);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit"><b style="font-size:15px">单据入账：3.5 分钟 → 2.74 秒</b><div style="color:#A9CCDD;font-size:12.5px;margin-top:6px">识别引擎＋小应用映射＋记账，一条闭环；含改造前后耗时与人力成本对比。</div><div style="color:var(--accent);font-size:12.5px;margin-top:8px">看改造方案 →</div></a></section>
+  <section class="fn"><h2>行业包 · 六个环节要闭环 <span class="cnt">6</span></h2>
+      <table class="kit"><thead><tr><th>环节</th><th>痛点</th><th>配的工具</th><th>交付物</th></tr></thead><tbody><tr><td><b>01 询盘归集</b></td><td>询盘散在邮箱、WhatsApp 与平台后台，漏一条丢一单</td><td>询盘工单＋邮箱规则</td><td>询盘台账（来源/客户/产品/时效）</td></tr><tr><td><b>02 报价生成</b></td><td>每次重算成本、版本混乱</td><td>报价模板＋表格脚本</td><td>带版本号的报价单 PDF</td></tr><tr><td><b>03 订单与合约</b></td><td>口头确认，纠纷无依据</td><td>合同模板＋电子签署（可纸签）</td><td>订单确认书／服务合同</td></tr><tr><td><b>04 采购与进度</b></td><td>供应商多、交期乱，客户问了才发现延期</td><td>任务看板＋进度表</td><td>订单进度看板、供应商台账</td></tr><tr><td><b>05 单据与报关</b></td><td>发票、装箱单、提单全是扫描件，录一遍错一遍</td><td>单据识别（已交付）＋数据字典</td><td>报关资料包、单据结构化表</td></tr><tr><td><b>06 收付与对账</b></td><td>多币种多账户，月底对不上</td><td>多币种记账（已交付）＋对账脚本</td><td>月度对账表、应收应付清单</td></tr></tbody></table>
+      <p class="muted" style="margin-top:10px">90 天起步：第 1 个月先做「单据与报关」，最痛、见效最快；第 2 个月做「收付与对账」，跑一次完整月结；第 3 个月做「询盘归集」，开始统计响应时效。</p>
+      <p class="muted">季度证据册归集七项：成交合同与订单确认书、开具与收到的商业发票、银行流水与收款凭证、客户往来与响应时效、供应商往来与验货记录、物流与报关单据、本季在岗工时与办公支出。</p></section>
+<section class="fn"><h2>流程改造样例（L3） <span class="cnt">1</span></h2><a href="/zh-hans/resources/workflows/receipt-to-ledger/" style="display:block;background:var(--panel);border:1px solid rgba(56,225,214,.35);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit"><b style="font-size:15px">单据入账：3.5 分钟 → 2.74 秒</b><div style="color:#A9CCDD;font-size:12.5px;margin-top:6px">识别引擎＋小应用映射＋记账，一条闭环；含改造前后耗时与人力成本对比。</div><div style="color:var(--accent);font-size:12.5px;margin-top:8px">看改造方案 →</div></a></section>
 <section class="fn"><h2>公司註冊與合規 <span class="cnt">0</span></h2><p class="muted">该职能暂无已入库工具，正在补。</p></section>
 <section class="fn"><h2>財務與稅務 <span class="cnt">3</span></h2><div class="tool-row">
         <div class="tr-l"><b>多币种记账</b><span class="tr-cat">收付与对账</span></div>

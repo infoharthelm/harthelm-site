@@ -23,6 +23,10 @@
   .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#7A93A8;margin:12px 0 6px}
   .crumb a{color:#8AB4C8;text-decoration:none}.crumb a:hover{color:#38E1D6}
   .crumb b{color:#EAF2F7}
+  table.kit{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px}
+  table.kit th,table.kit td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.5}
+  table.kit th{font-size:11px;color:var(--muted);font-weight:500}
+  table.kit td b{font-size:12.5px}
   @media(max-width:760px){.tool-row{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
@@ -34,7 +38,11 @@
     <p class="lead">從詢盤到收款：單據、訂單、供應商、開票與對賬。 本頁按公司九個職能分組；一件工具可同時服務多個行業，但每個行業都配了本行業專屬工具。</p>
     <div class="kpi"><div><b>9</b>入庫工具</div><div><b>3</b>已交付</div><div><b>9</b>職能分組</div></div>
   </header>
-  <section class="fn"><h2>流程改造樣例（L3） <span class="cnt">1</span></h2><a href="/resources/workflows/receipt-to-ledger/" style="display:block;background:var(--panel);border:1px solid rgba(56,225,214,.35);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit"><b style="font-size:15px">單據入賬：3.5 分鐘 → 2.74 秒</b><div style="color:#A9CCDD;font-size:12.5px;margin-top:6px">識別引擎＋小應用映射＋記賬，一條閉環；含改造前後耗時與人力成本對比。</div><div style="color:var(--accent);font-size:12.5px;margin-top:8px">看改造方案 →</div></a></section>
+  <section class="fn"><h2>行業包 · 六個環節要閉環 <span class="cnt">6</span></h2>
+      <table class="kit"><thead><tr><th>環節</th><th>痛點</th><th>配的工具</th><th>交付物</th></tr></thead><tbody><tr><td><b>01 詢盤歸集</b></td><td>詢盤散在郵箱、WhatsApp 與平台後台，漏一條丟一單</td><td>詢盤工單＋郵箱規則</td><td>詢盤台賬（來源/客戶/產品/時效）</td></tr><tr><td><b>02 報價生成</b></td><td>每次重算成本、版本混亂</td><td>報價模板＋表格腳本</td><td>帶版本號的報價單 PDF</td></tr><tr><td><b>03 訂單與合約</b></td><td>口頭確認，糾紛無依據</td><td>合同模板＋電子簽署（可紙簽）</td><td>訂單確認書／服務合同</td></tr><tr><td><b>04 採購與進度</b></td><td>供應商多、交期亂，客戶問了才發現延期</td><td>任務看板＋進度表</td><td>訂單進度看板、供應商台賬</td></tr><tr><td><b>05 單據與報關</b></td><td>發票、裝箱單、提單全是掃描件，錄一遍錯一遍</td><td>單據識別（已交付）＋數據字典</td><td>報關資料包、單據結構化表</td></tr><tr><td><b>06 收付與對賬</b></td><td>多幣種多賬戶，月底對不上</td><td>多幣種記賬（已交付）＋對賬腳本</td><td>月度對賬表、應收應付清單</td></tr></tbody></table>
+      <p class="muted" style="margin-top:10px">90 天起步：第 1 個月先做「單據與報關」，最痛、見效最快；第 2 個月做「收付與對賬」，跑一次完整月結；第 3 個月做「詢盤歸集」，開始統計響應時效。</p>
+      <p class="muted">季度證據冊歸集七項：成交合同與訂單確認書、開具與收到的商業發票、銀行流水與收款憑證、客戶往來與響應時效、供應商往來與驗貨記錄、物流與報關單據、本季在崗工時與辦公支出。</p></section>
+<section class="fn"><h2>流程改造樣例（L3） <span class="cnt">1</span></h2><a href="/resources/workflows/receipt-to-ledger/" style="display:block;background:var(--panel);border:1px solid rgba(56,225,214,.35);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit"><b style="font-size:15px">單據入賬：3.5 分鐘 → 2.74 秒</b><div style="color:#A9CCDD;font-size:12.5px;margin-top:6px">識別引擎＋小應用映射＋記賬，一條閉環；含改造前後耗時與人力成本對比。</div><div style="color:var(--accent);font-size:12.5px;margin-top:8px">看改造方案 →</div></a></section>
 <section class="fn"><h2>公司注册与合规 <span class="cnt">0</span></h2><p class="muted">該職能暫無已入庫工具，正在補。</p></section>
 <section class="fn"><h2>财务与税务 <span class="cnt">3</span></h2><div class="tool-row">
         <div class="tr-l"><b>多幣種記賬</b><span class="tr-cat">收付与对账</span></div>

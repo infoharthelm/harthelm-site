@@ -23,6 +23,10 @@
   .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#7A93A8;margin:12px 0 6px}
   .crumb a{color:#8AB4C8;text-decoration:none}.crumb a:hover{color:#38E1D6}
   .crumb b{color:#EAF2F7}
+  table.kit{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px}
+  table.kit th,table.kit td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;line-height:1.5}
+  table.kit th{font-size:11px;color:var(--muted);font-weight:500}
+  table.kit td b{font-size:12.5px}
   @media(max-width:760px){.tool-row{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
@@ -34,7 +38,11 @@
     <p class="lead">From inquiry to payment: documents, orders, suppliers, invoicing. Grouped by the nine business functions. A tool may serve several industries, but every industry page also carries tools specific to it.</p>
     <div class="kpi"><div><b>9</b>Tools listed</div><div><b>3</b>Delivered</div><div><b>9</b>Functions</div></div>
   </header>
-  <section class="fn"><h2>Workflow rebuild (L3) <span class="cnt">1</span></h2><a href="/en/resources/workflows/receipt-to-ledger/" style="display:block;background:var(--panel);border:1px solid rgba(56,225,214,.35);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit"><b style="font-size:15px">Receipts to ledger: 3.5 min → 2.74 s</b><div style="color:#A9CCDD;font-size:12.5px;margin-top:6px">OCR engine + field mapping + ledger in one loop, with before/after time and cost comparison.</div><div style="color:var(--accent);font-size:12.5px;margin-top:8px">See the workflow →</div></a></section>
+  <section class="fn"><h2>Vertical kit · six steps to close the loop <span class="cnt">6</span></h2>
+      <table class="kit"><thead><tr><th>Step</th><th>Pain</th><th>Tools</th><th>Deliverable</th></tr></thead><tbody><tr><td><b>01 Inquiry intake</b></td><td>Inquiries live in mailboxes, WhatsApp and marketplaces; one missed message, one lost order</td><td>Inquiry ticketing + mailbox rules</td><td>Inquiry register (source, client, product, response time)</td></tr><tr><td><b>02 Quotation</b></td><td>Costs recalculated every time, versions drift</td><td>Quotation template + sheet script</td><td>Versioned quotation PDF</td></tr><tr><td><b>03 Order & contract</b></td><td>Verbal confirmation, nothing to rely on later</td><td>Contract template + e-signature (paper works too)</td><td>Order confirmation / service contract</td></tr><tr><td><b>04 Purchasing & progress</b></td><td>Many suppliers, tangled lead times; delays surface only when the client asks</td><td>Task board + progress sheet</td><td>Order progress board, supplier register</td></tr><tr><td><b>05 Documents & customs</b></td><td>Invoices, packing lists and waybills are scans; retyped and re-mistyped</td><td>Receipt capture (delivered) + data dictionary</td><td>Customs pack, structured document table</td></tr><tr><td><b>06 Payments & reconciliation</b></td><td>Multi-currency, multi-account; month-end never matches</td><td>Multi-currency ledger (delivered) + reconciliation script</td><td>Monthly reconciliation, receivables list</td></tr></tbody></table>
+      <p class="muted" style="margin-top:10px">First 90 days: month 1 documents and customs (most painful, fastest payoff); month 2 payments and reconciliation, run one full close; month 3 inquiry intake with response-time tracking.</p>
+      <p class="muted">Quarterly evidence book, seven items: contracts and order confirmations, issued and received invoices, bank statements and receipts, client correspondence and response times, supplier correspondence and inspections, logistics and customs documents, hours worked and office costs.</p></section>
+<section class="fn"><h2>Workflow rebuild (L3) <span class="cnt">1</span></h2><a href="/en/resources/workflows/receipt-to-ledger/" style="display:block;background:var(--panel);border:1px solid rgba(56,225,214,.35);border-radius:10px;padding:14px 16px;text-decoration:none;color:inherit"><b style="font-size:15px">Receipts to ledger: 3.5 min → 2.74 s</b><div style="color:#A9CCDD;font-size:12.5px;margin-top:6px">OCR engine + field mapping + ledger in one loop, with before/after time and cost comparison.</div><div style="color:var(--accent);font-size:12.5px;margin-top:8px">See the workflow →</div></a></section>
 <section class="fn"><h2>Company setup & compliance <span class="cnt">0</span></h2><p class="muted">Nothing in this function yet — being added.</p></section>
 <section class="fn"><h2>Finance & tax <span class="cnt">3</span></h2><div class="tool-row">
         <div class="tr-l"><b>Multi-currency ledger</b><span class="tr-cat">收付与对账</span></div>

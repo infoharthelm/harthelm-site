@@ -1099,7 +1099,7 @@ patchSelfcheckChrome(OUT);
 const SITEMAP_ROUTES = pages.map(([route]) => route).filter((route) => route !== "asmtp/index.html");
 // /resources/ 为独立页（不由 pages 生成），单独入 sitemap
 SITEMAP_ROUTES.push("resources/index.html");
-SITEMAP_ROUTES.push("resources/trade/index.html", "resources/services/index.html");
+// 行业包页已合并进 L2 行业页，不再入 sitemap（旧 URL 保留跳转）
 // L2 行业页（三语）与 L3 流程页、小应用
 const INDUSTRY_SLUGS = ["trade","corporate-services","accounting","legal","education","property","logistics","fnb-retail","contracting","content"];
 SITEMAP_ROUTES.push(...INDUSTRY_SLUGS.map((s) => `resources/industry-${s}/index.html`));
