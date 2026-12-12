@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPC 工具资源池 · HARTHELM｜家舵</title>
 <link rel="canonical" href="https://www.harthelm.com/resources/">
 <link rel="stylesheet" href="../assets/resources.css">
+<link rel="stylesheet" href="../assets/box.css">
 <style>
 .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#7A93A8;margin:12px 0 6px}
 .crumb a{color:#8AB4C8;text-decoration:none}.crumb a:hover{color:#38E1D6;text-decoration:underline}
@@ -18,12 +19,12 @@
 <div class="wrap">
   <div class="top">
     <div class="logo"><span class="dot" aria-hidden="true"></span><b>HARTHELM</b> · 资源池</div>
-<nav class="crumb" aria-label="面包屑"><a href="/">首頁</a><span>›</span><a href="/tools/">工具</a><span>›</span><b>工具資源庫</b></nav>
-    <nav class="nav"><a href="#shelf">货架</a><a href="/resources/trade/">行业包 · 贸易</a><a href="/resources/services/">行业包 · 服务</a><a href="mailto:office@harthelm.com">联络</a></nav>
+<nav class="crumb" aria-label="麵包屑"><a href="/">首頁</a><span>›</span><a href="/tools/">工具</a><span>›</span><b>工具百寶箱</b></nav>
+    <nav class="nav"><a href="#shelf">貨架</a><a href="#industries">按行業</a><a href="/app/receipt/">小應用</a><a href="mailto:office@harthelm.com">聯絡</a></nav>
   </div>
 
   <header class="hero">
-    <span class="eyebrow">LOCAL-FIRST · OPEN SOURCE · DELIVERED</span>
+    <span class="eyebrow">工具百寶箱 · 本地優先 · 開源 · 已實測</span>
     <h1>一百件工具，<br><em>装在你自己的机器上</em></h1>
     <p class="lead">每个工具都经过实测：能装、能跑、能出结果。软件本身免费，我们收的是选型、部署、中文说明与培训的钱。数据不出你的机器。</p>
     <div class="stats" aria-live="polite">
@@ -34,14 +35,7 @@
   </header>
 
   <div class="mini-app-banner" style="margin:22px 0 0;padding:16px 18px;border-radius:14px;border:1px solid rgba(56,225,214,.35);background:linear-gradient(92deg,rgba(56,225,214,.10),rgba(242,140,40,.06));display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b style="font-size:15px">行业小应用 · 单据入账</b><span style="color:#8A9DB2;font-size:13px">上传一张单据，两秒出可入账 CSV，并算清比手工省多少时间</span><a href="/app/receipt/" style="margin-left:auto;padding:9px 16px;border-radius:9px;background:linear-gradient(92deg,#38E1D6,#8CE3FF);color:#04121A;font-weight:700;font-size:13px;text-decoration:none">进去试一下 →</a></div>
-<div class="ind-bar"><div class="ind-t">按行業看：每個行業一頁，按公司九個職能分組</div><div class="ind-links"><a class="ind-link" href="/resources/industry-trade/">跨境貿易</a><a class="ind-link" href="/resources/industry-corporate-services/">公司秘書與註冊代理</a><a class="ind-link" href="/resources/industry-accounting/">財稅記賬</a><a class="ind-link" href="/resources/industry-legal/">法律合規</a><a class="ind-link" href="/resources/industry-education/">教育培訓</a><a class="ind-link" href="/resources/industry-property/">地產租賃</a><a class="ind-link" href="/resources/industry-logistics/">物流貨代</a><a class="ind-link" href="/resources/industry-fnb-retail/">餐飲零售</a><a class="ind-link" href="/resources/industry-contracting/">裝修與工程承包</a><a class="ind-link" href="/resources/industry-content/">內容創作</a></div></div>
-<style>
-.ind-bar{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.ind-t{font-size:12px;color:var(--muted);margin-bottom:10px}
-.ind-links{display:flex;flex-wrap:wrap;gap:7px}
-.ind-link{font-size:12px;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.ind-link:hover{border-color:var(--accent);color:var(--accent)}
-</style>
+<div class="ind-bar" id="industries"><div class="ind-t">按行業看：每個行業一頁，按公司九個職能分組</div><div class="ind-links"><a class="ind-link" href="/resources/industry-trade/">跨境貿易</a><a class="ind-link" href="/resources/industry-corporate-services/">公司秘書與註冊代理</a><a class="ind-link" href="/resources/industry-accounting/">財稅記賬</a><a class="ind-link" href="/resources/industry-legal/">法律合規</a><a class="ind-link" href="/resources/industry-education/">教育培訓</a><a class="ind-link" href="/resources/industry-property/">地產租賃</a><a class="ind-link" href="/resources/industry-logistics/">物流貨代</a><a class="ind-link" href="/resources/industry-fnb-retail/">餐飲零售</a><a class="ind-link" href="/resources/industry-contracting/">裝修與工程承包</a><a class="ind-link" href="/resources/industry-content/">內容創作</a></div></div>
 <section id="shelf" aria-label="资源池">
     <div class="ctrl">
       <label class="search">⌕<input id="q" type="search" placeholder="搜索工具、环节或行业…" autocomplete="off"></label>
