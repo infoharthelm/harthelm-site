@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单据入账 · 跨境贸易小应用 v1</title>
+<style>
+  :root{
+    --bg:#070D15; --panel:rgba(16,30,45,.82); --line:rgba(120,190,255,.16);
+    --fg:#EAF2FA; --muted:#8A9DB2; --amber:#F28C28; --cyan:#38E1D6; --green:#38E1A6; --red:#FF6B6B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 15% 0%,#123049 0%,#070D15 55%);color:var(--fg);
+       font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 20px 60px}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.3em;color:var(--muted)}
+  .top b{color:var(--fg);letter-spacing:.14em}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:22px 0 10px}
+  h1 em{font-style:normal;color:var(--cyan)}
+  .lead{color:var(--muted);font-size:14.5px;max-width:62ch;line-height:1.7;margin:0 0 8px}
+  .badge{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.18em;color:var(--cyan);
+         border:1px solid rgba(56,225,214,.35);background:rgba(56,225,214,.07);padding:5px 12px;border-radius:999px}
+
+  .drop{margin:26px 0 0;border:1.5px dashed rgba(120,190,255,.34);border-radius:16px;background:var(--panel);
+        padding:38px 20px;text-align:center;transition:.2s;cursor:pointer}
+  .drop.hot{border-color:var(--cyan);background:rgba(56,225,214,.06)}
+  .drop h2{margin:0 0 8px;font-size:17px}
+  .drop p{margin:0;color:var(--muted);font-size:13px}
+  .drop input{display:none}
+  .hint{margin-top:14px;font-size:11.5px;color:#647A90}
+
+  .pipe{display:none;margin:22px 0 0;gap:10px}
+  .pipe.on{display:flex;flex-wrap:wrap}
+  .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .step .k{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .step .v{font-size:16px;font-weight:700;margin-top:4px}
+  .step.done{border-color:rgba(56,225,166,.45)}
+  .step.done .v{color:var(--green)}
+  .step.run .v{color:var(--amber)}
+
+  .cols{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:18px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 12px;font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+  th{font-size:11px;color:var(--muted);font-weight:500}
+  td.k{color:var(--muted);width:34%}
+  .amt{color:var(--green);font-weight:700}
+  .warnbox{color:#FFD08A;font-size:12px;line-height:1.6}
+  .muted{color:var(--muted);font-size:12px;line-height:1.6}
+  .btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:13.5px;
+       color:#04121A;background:linear-gradient(92deg,var(--cyan),#8CE3FF);border:0;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(56,225,214,.45)}
+
+  .cmp{margin-top:16px}
+  .bars{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
+  .bar{display:flex;align-items:center;gap:10px;font-size:12.5px}
+  .bar .lab{width:96px;color:var(--muted);flex:0 0 96px}
+  .bar .track{flex:1;height:22px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;position:relative}
+  .bar .fill{height:100%;border-radius:6px}
+  .bar.trad .fill{background:linear-gradient(90deg,#8B5CF6,#FF6B6B);width:100%}
+  .bar.smart .fill{background:linear-gradient(90deg,var(--cyan),var(--green));width:2%}
+  .bar .num{width:88px;text-align:right;font-variant-numeric:tabular-nums}
+  .calc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+  .calc input{width:76px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;
+              padding:7px 9px;color:var(--fg);font-size:13px}
+  .saving{margin-top:12px;font-size:14px}
+  .saving b{color:var(--green);font-size:20px}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:#647A90;font-size:11.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>HARTHELM</b> · 行业小应用</span><span>APP-01 · v1</span></div>
+  <h1>把收款单据，<em>两秒记进账</em></h1>
+  <p class="lead">上传一张单据照片：本地识别、自动提取日期／金额／币种／客户／用途／单号，直接生成可入账的 CSV。图片不上传服务器，全部在你这台设备上算。</p>
+  <span class="badge">本地运行 · 数据不出机 · 无订阅</span>
+
+  <label class="drop" id="drop">
+    <h2>把单据图片拖到这里，或点击选择</h2>
+    <p>支持 JPG / PNG / 扫描件，建议 300 dpi 以上</p>
+    <input type="file" id="file" accept="image/*">
+    <div class="hint">首次识别会加载中文语言包（约 1.7 MB），之后有缓存</div>
+  </label>
+
+  <div class="pipe" id="pipe">
+    <div class="step" id="s1"><div class="k">① 识别 OCR</div><div class="v" id="v1">—</div></div>
+    <div class="step" id="s2"><div class="k">② 结构化</div><div class="v" id="v2">—</div></div>
+    <div class="step" id="s3"><div class="k">③ 生成 CSV</div><div class="v" id="v3">—</div></div>
+    <div class="step" id="s4"><div class="k">合计</div><div class="v" id="v4">—</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h3>识别结果</h3>
+      <table>
+        <tbody>
+          <tr><td class="k">日期</td><td id="f-date">—</td></tr>
+          <tr><td class="k">客户 / 对手方</td><td id="f-payer">—</td></tr>
+          <tr><td class="k">用途</td><td id="f-purpose">—</td></tr>
+          <tr><td class="k">币种</td><td id="f-cur">—</td></tr>
+          <tr><td class="k">金额</td><td id="f-amt" class="amt">—</td></tr>
+          <tr><td class="k">单号</td><td id="f-ref">—</td></tr>
+        </tbody>
+      </table>
+      <div id="ocrwarn" class="warnbox" style="margin-top:10px"></div>
+      <button class="btn" id="dl" disabled>下载可入账 CSV</button>
+      <p class="muted" id="csvnote" style="margin-top:8px">识别完成后可下载；字段缺失会留空，不编造。</p>
+    </div>
+
+    <div class="card">
+      <h3>省了多少时间</h3>
+      <div class="bars">
+        <div class="bar trad"><span class="lab">手工抄录</span><span class="track"><span class="fill"></span></span><span class="num" id="n-trad">3–5 分钟</span></div>
+        <div class="bar smart"><span class="lab">这套小应用</span><span class="track"><span class="fill" id="smart-fill"></span></span><span class="num" id="n-smart">— 秒</span></div>
+      </div>
+      <div class="calc">
+        每天单据 <input id="i-perday" type="number" value="20" min="1" max="500"> 张 ·
+        每月 <input id="i-days" type="number" value="22" min="1" max="31"> 天 ·
+        人工时薪 <input id="i-rate" type="number" value="150" min="1"> 元
+      </div>
+      <div class="saving" id="saving">识别后显示每月节省</div>
+      <p class="muted" style="margin-top:10px">算法：省下时间 =（手工 3.5 分钟 − 实测耗时）× 单据数；金额按人工时薪折算，仅作内部测算，不含复核与归档时间。</p>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>处理边界</b>：只适用于结构相对固定的收付款单据；多行明细表格不保结构。金额与币种入账前请人工复核——工具降低抄录量，不替代复核责任。</p>
+    <p>本页在浏览器内完成识别，图片不会离开你的设备。工具与经营支持，不构成对任何审批结果的承诺。｜ HARTHELM｜家舵</p>
+  </footer>
+</div>
+
+<script src="./assets/tesseract.min.js"></script>
+<script>
+(function(){
+  var drop=document.getElementById('drop'), input=document.getElementById('file');
+  var pipe=document.getElementById('pipe');
+  var dlBtn=document.getElementById('dl'), lastCsv=null;
+
+  ['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('hot');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('hot');});});
+  drop.addEventListener('drop',function(ev){var f=ev.dataTransfer.files[0]; if(f) run(f);});
+  input.addEventListener('change',function(){var f=input.files[0]; if(f) run(f);});
+
+  function setStep(id,text,cls){var el=document.getElementById(id); el.className='step'+(cls?(' '+cls):''); document.getElementById('v'+id.slice(1)).textContent=text;}
+
+  function parseFields(text){
+    var f={date:null,payer:null,purpose:null,cur:null,amt:null,ref:null};
+    var DATE=/(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})/, AMT=/(\d{1,3}(?:,\d{3})*(?:\.\d{2})|\d+\.\d{2})/,
+        CUR=/\b(HKD|USD|CNY|RMB|EUR|GBP|SGD)\b/i, REF=/\b([A-Z]{2,4}-\d{6,8}(?:-\d{2})?)\b/;
+    text.split(/\n+/).forEach(function(raw){
+      var line=raw.trim(); if(!line) return; var low=line.toLowerCase();
+      if(!f.date){var m=line.match(DATE); if(m){f.date=m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);}}
+      if(!f.amt && (line.indexOf('金额')>=0||low.indexOf('amount')>=0)){var a=line.match(AMT); if(a) f.amt=a[1].replace(/,/g,'');}
+      if(!f.cur){var c=line.match(CUR); if(c){var u=c[1].toUpperCase(); f.cur=(u==='RMB'?'CNY':u);}}
+      if(!f.payer && (line.indexOf('客户')>=0||low.indexOf('payer')>=0)){f.payer=val(line);}
+      if(!f.purpose && (line.indexOf('用途')>=0||low.indexOf('purpose')>=0)){f.purpose=val(line);}
+      if(!f.ref){var r=line.match(REF); if(r) f.ref=r[1];}
+    });
+    if(!f.amt){var a2=text.match(AMT); if(a2) f.amt=a2[1].replace(/,/g,'');}
+    if(!f.cur){var c2=text.match(CUR); if(c2){var u2=c2[1].toUpperCase(); f.cur=(u2==='RMB'?'CNY':u2);}}
+    return f;
+    function val(s){var m=s.split(/[:：]/); if(m.length>1) return m[1].trim(); var p=s.split(/\s{2,}/); return p[p.length-1].trim();}
+  }
+
+  function run(file){
+    pipe.classList.add('on');
+    setStep('s1','识别中…','run'); setStep('s2','等待','');setStep('s3','等待','');setStep('s4','—','');
+    var t0=performance.now();
+    Tesseract.recognize(file,'chi_sim+eng',{
+      workerPath:'./assets/worker.min.js',
+      corePath:'./assets/',
+      langPath:'./assets',
+      logger:function(m){ if(m.status==='recognizing text') setStep('s1','识别中 '+Math.round(m.progress*100)+'%','run'); }
+    }).then(function(res){
+      var t1=performance.now(); var text=res.data.text||'';
+      setStep('s1',((t1-t0)/1000).toFixed(2)+' s','done');
+      var t2=performance.now();
+      var f=parseFields(text);
+      setStep('s2',((t2-t1)*1000).toFixed(0)+' ms','done');
+      document.getElementById('f-date').textContent=f.date||'未识别';
+      document.getElementById('f-payer').textContent=f.payer||'未识别';
+      document.getElementById('f-purpose').textContent=f.purpose||'未识别';
+      document.getElementById('f-cur').textContent=f.cur||'未识别';
+      document.getElementById('f-amt').textContent=f.amt?(f.cur||'')+' '+f.amt:'未识别';
+      document.getElementById('f-ref').textContent=f.ref||'未识别';
+
+      var t3=performance.now();
+      var HEADER=['Time','Timezone','Type','Category','Sub Category','Account','Account Currency','Amount','Account2','Account2 Currency','Account2 Amount','Geographic Location','Tags','Description'];
+      var desc=[f.payer,f.purpose,f.ref].filter(Boolean).join(' / ');
+      var row=[(f.date?f.date+' 00:00:00':''),'+08:00','Income','职业收入','客户汇款','汇丰港币',(f.cur||''),(f.amt||''),'','','','','',desc];
+      lastCsv=HEADER.join(',')+'\n'+row.map(function(x){return /[",\n]/.test(x)?'"'+String(x).replace(/"/g,'""')+'"':x;}).join(',')+'\n';
+      setStep('s3',((performance.now()-t3)*1000).toFixed(0)+' ms','done');
+      var total=(performance.now()-t0)/1000;
+      setStep('s4',total.toFixed(2)+' s','done');
+      dlBtn.disabled=false;
+
+      var miss=[];
+      if(!f.date)miss.push('日期'); if(!f.amt)miss.push('金额'); if(!f.cur)miss.push('币种');
+      document.getElementById('ocrwarn').textContent = miss.length? ('未识别：'+miss.join('、')+'（CSV 留空，请人工补）') : '';
+
+      // 对比条
+      var smart=total, trad=210; // 3.5 分钟 = 210 秒
+      document.getElementById('n-smart').textContent=smart.toFixed(2)+' 秒';
+      document.getElementById('smart-fill').style.width=Math.max(1.5,(smart/trad)*100)+'%';
+      updateSaving(smart);
+    }).catch(function(err){
+      setStep('s1','失败',''); document.getElementById('ocrwarn').textContent='识别失败：'+err.message;
+    });
+  }
+
+  function updateSaving(smart){
+    var per=+document.getElementById('i-perday').value||0;
+    var days=+document.getElementById('i-days').value||0;
+    var rate=+document.getElementById('i-rate').value||0;
+    var trad=210, secPerDoc=Math.max(trad-smart,0);
+    var hoursPerMonth=secPerDoc*per*days/3600;
+    var money=hoursPerMonth*rate;
+    document.getElementById('saving').innerHTML='每月省 <b>'+hoursPerMonth.toFixed(1)+' 小时</b>，折合约 <b>'+Math.round(money).toLocaleString()+' 元</b>';
+  }
+  ['i-perday','i-days','i-rate'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',function(){
+      var t=document.getElementById('n-smart').textContent;
+      if(t&&t!=='— 秒') updateSaving(parseFloat(t));
+    });
+  });
+
+  dlBtn.addEventListener('click',function(){
+    if(!lastCsv) return;
+    var b=new Blob([lastCsv],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download='单据入账_'+Date.now()+'.csv'; a.click();
+  });
+})();
+</script>
+</body>
+</html>
