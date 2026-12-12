@@ -505,4 +505,25 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/chains/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/chains/"/>
   </url>
+  <url>
+    <loc>https://www.harthelm.com/resources/delivery/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/delivery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/delivery/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/delivery/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/zh-hans/resources/delivery/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/delivery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/delivery/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/delivery/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/en/resources/delivery/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/delivery/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/delivery/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/delivery/"/>
+  </url>
 </urlset>
