@@ -1,131 +1,91 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>流程改造 · 单据入账（跨境贸易）· HARTHELM</title>
+<title>每天二十張單據，能不能不靠人手抄？ · HARTHELM</title>
 <link rel="canonical" href="https://www.harthelm.com/resources/workflows/receipt-to-ledger/">
 <link rel="stylesheet" href="/assets/resources.css">
 <style>
-  .whero{padding:44px 0 8px}
-  .whero h1{font-size:clamp(26px,4.6vw,40px);margin:10px 0 10px;line-height:1.2}
-  .whero .lead{color:var(--muted);max-width:66ch;line-height:1.7;font-size:14.5px}
-  .tagline{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-  h2.sec{font-size:13px;letter-spacing:.14em;color:var(--muted);margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:600}
-  .flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
-  .fbox{flex:1 1 170px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
-  .fbox .n{font-size:10.5px;color:var(--accent);letter-spacing:.1em}
-  .fbox .t{font-size:14px;font-weight:700;margin:4px 0 6px}
-  .fbox .d{font-size:12px;color:#A9BCCD;line-height:1.5}
-  .fbox .s{font-size:11.5px;color:var(--muted);margin-top:6px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:820px){.two{grid-template-columns:1fr}}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-  .panel.old{border-color:rgba(255,107,107,.35)}
-  .panel.new{border-color:rgba(56,225,166,.4)}
-  .panel h3{margin:0 0 10px;font-size:14px}
-  .panel.old h3{color:#FF8E8E}
-  .panel.new h3{color:var(--ok)}
-  .panel ol{margin:0;padding-left:18px;font-size:13px;color:#C6D4E0;line-height:1.9}
-  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-  th,td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
-  th{font-size:11.5px;color:var(--muted);font-weight:500}
-  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-  td.bad{color:#FF8E8E;font-weight:700}
-  td.good{color:var(--ok);font-weight:700}
-  .note{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:10px}
-  .cta{margin-top:26px;padding:20px;border-radius:14px;border:1px solid rgba(56,225,214,.35);
-       background:linear-gradient(92deg,rgba(56,225,214,.09),rgba(242,140,40,.05));display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .cta a{padding:10px 18px;border-radius:9px;background:linear-gradient(92deg,#38E1D6,#8CE3FF);color:#04121A;font-weight:700;font-size:13.5px;text-decoration:none}
+  body{background:#FBFAF7;color:#16232B}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;border-bottom:1px solid #E4DED1;font-size:13px}
+  .top b{letter-spacing:.12em}
+  .top a{color:#6C7B86;text-decoration:none} .top a:hover{color:#0E7C66}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#8C9AA4;margin:14px 0 0}
+  .crumb a{color:#6C7B86;text-decoration:none} .crumb b{color:#16232B}
+  .whero{padding:30px 0 6px}
+  .eyebrow{display:inline-block;font-size:11px;letter-spacing:.16em;color:#0E7C66;background:#E9F5F1;
+    border:1px solid #CBE7DE;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  h1{font-size:clamp(24px,3.6vw,34px);line-height:1.25;margin:0 0 12px}
+  .lead{font-size:14.5px;line-height:1.85;color:#55666F;max-width:72ch;margin:0}
+  .qa{margin:26px 0 0;display:flex;flex-direction:column;gap:14px}
+  .qbox{background:#fff;border:1px solid #E4DED1;border-radius:14px;padding:18px 20px;box-shadow:0 10px 24px -20px rgba(30,42,50,.5)}
+  .q{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+  .q .n{flex:0 0 34px;height:34px;border-radius:10px;background:#E9F5F1;color:#0E7C66;display:grid;place-items:center;font-weight:800;font-size:13px}
+  .q h2{margin:0;font-size:16px;line-height:1.5;color:#16232B;font-weight:700}
+  .a{margin:0;font-size:13.5px;line-height:1.85;color:#4E5F69}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .meta span{font-size:11.5px;padding:4px 10px;border-radius:7px;background:#FBF9F4;border:1px solid #E4DED1;color:#5B6C76}
+  .meta .k{background:#0E7C66;color:#fff;border-color:#0E7C66;font-weight:600}
+  h2.sec{font-size:13px;letter-spacing:.12em;color:#6C7B86;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid #E4DED1}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid #E4DED1;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;border-bottom:1px solid #EFEAE0;text-align:left;vertical-align:top}
+  th{background:#F6F3EC;font-size:11.5px;color:#5B6C76;font-weight:600}
+  td.good{color:#0B6B4F;font-weight:700} td.bad{color:#B42318;font-weight:700}
+  .note{font-size:11.5px;color:#6C7B86;line-height:1.75;margin-top:10px}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+  @media(max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+  .fbox{background:#fff;border:1px solid #E4DED1;border-radius:12px;padding:13px 14px}
+  .fbox .n{font-size:10.5px;color:#0E7C66;letter-spacing:.1em}
+  .fbox .t{font-size:13.5px;font-weight:700;margin:4px 0 5px}
+  .fbox .d{font-size:12px;color:#5B6C76;line-height:1.6}
+  .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+  footer{margin-top:28px;padding:18px 0 34px;border-top:1px solid #E4DED1;color:#7A8892;font-size:11.5px;line-height:1.8}
 </style>
-<style>
-.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#7A93A8;margin:12px 0 6px}
-.crumb a{color:#8AB4C8;text-decoration:none}.crumb a:hover{color:#38E1D6;text-decoration:underline}
-.crumb b{color:#EAF2F7;font-weight:600}
-</style>
-</head>
-<body>
+</head><body>
 <div class="wrap">
-  <div class="top"><span><b>HARTHELM</b> · 资源库 · 流程改造</span>
-    <span><a href="/resources/industry-trade/" style="color:var(--muted);text-decoration:none">← 跨境贸易行业页</a></span></div>
-<nav class="crumb" aria-label="面包屑"><a href="/">首頁</a><span>›</span><a href="/tools/">工具</a><span>›</span><a href="/resources/">工具資源庫</a><span>›</span><a href="/resources/industry-trade/">跨境貿易</a><span>›</span><b>單據入賬</b></nav>
-
+  <div class="top"><span><b>HARTHELM</b> · L3 · 場景改造</span><span style="margin-left:auto"><a href="/resources/industry-trade/">← {crumb[-2][0]}</a></span></div>
+  <nav class="crumb"><a href="/">首頁</a><span>›</span><a href="/tools/">工具</a><span>›</span><a href="/resources/">工具資源庫</a><span>›</span><a href="/resources/industry-trade/">跨境貿易</a><span>›</span><b>單據入賬</b></nav>
   <header class="whero">
-    <div class="eyebrow">L3 · 场景流程改造</div>
-    <h1>单据入账：把每天 20 张单据的抄写，压成 1 分钟</h1>
-    <p class="lead">跨境贸易小公司的真实日常：客户水单、供应商发票、平台费用单，一天二十来张，全靠人照着抄进账。
-      这条改造把「看单据—抄数字—录账簿」整段换成「拍一下—上传—出可入账 CSV」，中间不换系统、不上云。</p>
-    <div class="tagline">
-      <span class="t live">已实测</span><span class="t gate">门槛 A</span><span class="t lic">本地运行</span><span class="t lic">不联网</span>
-    </div>
+    <div class="eyebrow">L3 · 場景改造</div>
+    <h1>每天二十張單據，能不能不靠人手抄？</h1>
+    <p class="lead">這是跨境貿易小公司最日常的一段：客戶水單、供應商發票、平台費用單，一天二十來張。下面用五個客戶真正會問的問題，把這段流程拆開說明——用哪件工具、卡在哪、省多少。</p>
   </header>
-
-  <h2 class="sec">改造前的流程（传统做法）</h2>
-  <div class="two">
-    <div class="panel old">
-      <h3>手工抄录 · 5 步</h3>
-      <ol>
-        <li>收到水单／发票（图片或扫描件）</li>
-        <li>打开记账软件或 Excel，新建一行</li>
-        <li>照着图逐字抄：日期、对手方、币种、金额、单号</li>
-        <li>核对一遍，改错字</li>
-        <li>存盘，另存单据图到归档目录</li>
-      </ol>
-      <p class="note">单张耗时约 <b>3–5 分钟</b>（取中位 3.5 分钟）；抄错金额是常见事故，且错账要到月底对不上才会被发现。</p>
+  <section class="qa">
+    <div class="qbox">
+      <div class="q"><span class="n">Q1</span><h2>我們一天二十幾張單據，全都靠人照著抄進 Excel，能不能不抄？</h2></div>
+      <p class="a">能，但先把「抄」和「核」分開。現在的做法是拍照或掃描後直接拖進一個網頁小應用，它在瀏覽器裡把日期、客戶、用途、幣種、金額、單號六個欄位抽出來，直接生成可入賬的 CSV。人只剩一件事：掃一眼金額與幣種，確認。</p>
+      <div class="meta"><span class="k">文字辨識引擎 ＋ 單據識別小應用</span><span>單張 2.74 秒（瀏覽器版）／1.57 秒（本機原生）</span></div>
     </div>
-    <div class="panel new">
-      <h3>改造后 · 4 步</h3>
-      <ol>
-        <li>拍照或用扫描件（手机即可）</li>
-        <li>拖进网页小应用，浏览器内识别（不上传）</li>
-        <li>2.7 秒出六个字段 + 可入账 CSV</li>
-        <li>人工扫一眼金额与币种，确认入账</li>
-      </ol>
-      <p class="note">单张实测 <b>2.74 秒</b>（浏览器版）／<b>1.57 秒</b>（本地原生版）。原始图片与 CSV 都留在本机。</p>
+    <div class="qbox">
+      <div class="q"><span class="n">Q2</span><h2>識別錯了誰負責？金額抄錯是要出事的。</h2></div>
+      <p class="a">這條必須說清：識別不可能 100%，所以流程裡「人工確認」是必經一步，不是可選項。工具的責任是把六個欄位擺到你面前、按固定格式導出；金額與幣種入賬前必須人工複核，賬目真實性由公司自己負責。我們不在這裡打包票。</p>
+      <div class="meta"><span class="k">小應用（欄位容錯抽取）＋ 記賬工具</span><span>錯賬風險：從「抄錯沒人發現」變成「入賬前必看一眼」</span></div>
     </div>
-  </div>
-
-  <h2 class="sec">用了哪几件工具（都处于「已交付」状态）</h2>
-  <div class="flow">
-    <div class="fbox"><div class="n">① OCR 引擎</div><div class="t">文字识别引擎</div>
-      <div class="d">离线识别，中英混排；中文包 1.7 MB 随包。</div><div class="s">Apache-2.0 · 门槛 A</div></div>
-    <div class="fbox"><div class="n">② 字段映射</div><div class="t">小应用「单据入账」</div>
-      <div class="d">容错正则抽六个字段，输出 14 列 CSV（与 多币种记账 同格式）。</div><div class="s">HARTHELM 交付件 · APP-01</div></div>
-    <div class="fbox"><div class="n">③ 记账</div><div class="t">命令行记账／多币种记账</div>
-      <div class="d">前者纯文本账本可进 Git；后者带界面、多币种、可导报表。</div><div class="s">GPL-3.0 ／ MIT · 门槛 A</div></div>
-  </div>
-
-  <h2 class="sec">改造前后对比（每月 440 张：20 张/天 × 22 天）</h2>
-  <table>
-    <thead><tr><th style="width:26%">指标</th><th style="width:30%">传统（手工抄录）</th><th style="width:30%">改造后</th><th>变化</th></tr></thead>
-    <tbody>
-      <tr><td>单张耗时</td><td class="num bad">210 秒（3.5 分钟）</td><td class="num good">2.74 秒</td><td>约为原来的 1.3%</td></tr>
-      <tr><td>每月总耗时</td><td class="num bad">约 25.7 小时</td><td class="num good">约 0.33 小时</td><td>省 25 小时以上</td></tr>
-      <tr><td>折算人力成本</td><td class="num bad">约 ¥3,850（@¥150/时）</td><td class="num good">约 ¥50</td><td>每月省约 ¥3,800</td></tr>
-      <tr><td>录入错误</td><td class="num">依赖人眼，抄错金额常见</td><td class="num good">字段由正则兜底</td><td>仍需人工复核一次</td></tr>
-      <tr><td>数据去向</td><td>录入过程可能进第三方云</td><td class="num good">全程本机</td><td>单据不出机</td></tr>
-      <tr><td>可追溯性</td><td>图与账两处分离</td><td class="num good">原图／识别文本／CSV／账簿四层留档</td><td>可回查每一步</td></tr>
-    </tbody>
-  </table>
-  <p class="note"><b>口径说明：</b>「3.5 分钟」是手工抄录的中位估算，未含排队与被打断；「2.74 秒」是我在线上页面（/app/receipt/）实测，含首次语言包加载；「1.57 秒」是本地原生 文字识别引擎 实测。人力成本按 ¥150/时估算，客户可按自己时薪换算。错误率未做统计实验，只写方向不写百分比——不给没有基线的数字。</p>
-
-  <h2 class="sec">怎么开始（客户侧的落地步骤）</h2>
-  <div class="flow">
-    <div class="fbox"><div class="n">第 1 步</div><div class="t">先试 10 张</div><div class="d">用你自己最近 10 张单据跑一遍，看识别率与字段是否够用。</div></div>
-    <div class="fbox"><div class="n">第 2 步</div><div class="t">定字段口径</div><div class="d">确认账户名、分类、币种写法与你的账簿一致（这一步决定能不能直接导入）。</div></div>
-    <div class="fbox"><div class="n">第 3 步</div><div class="t">部署到你机器</div><div class="d">远程安装协助（电话＋远程控制），装完给你三条命令与一页速查卡。</div></div>
-    <div class="fbox"><div class="n">第 4 步</div><div class="t">跑一个月再看</div><div class="d">月度复盘：实际跑了多少张、省了多少小时、有没有错账。</div></div>
-  </div>
-
-  <div class="cta">
-    <div><b>先自己试一张</b><div class="note" style="margin:4px 0 0">不用注册、不用留邮箱，图片不会离开你的设备。</div></div>
-    <a href="/app/receipt/">打开单据入账小应用 →</a>
-  </div>
-
-  <footer style="margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:#647A90;font-size:11.5px;line-height:1.7">
-    <p>本页只描述已实测的流程与数字；不等同于承诺。金额与币种入账前必须人工复核，账目真实性由客户负责。</p>
-    <p>工具与经营支持，不构成对任何审批结果的承诺。｜ HARTHELM｜家舵 · 2026-12-12</p>
-  </footer>
+    <div class="qbox">
+      <div class="q"><span class="n">Q3</span><h2>數據會不會傳到你們或雲上？客戶的單據不能外流。</h2></div>
+      <p class="a">不會。識別在你自己這台機器（或你自己的伺服器）的瀏覽器裡跑，圖片不出機；導出的 CSV 也只是下載到本地目錄。我們拿不到你的單據，也不需要。</p>
+      <div class="meta"><span class="k">離線識別引擎（模型隨包）</span><span>上傳伺服器：0 次</span></div>
+    </div>
+    <div class="qbox">
+      <div class="q"><span class="n">Q4</span><h2>裝起來麻煩嗎？我們沒有人懂技術。</h2></div>
+      <p class="a">這件是門檻 A：單機、免容器、免數據庫。我們遠程幫你裝好，給你一頁速查卡和三條命令；日常就是你拍照、拖進去、按下載。壞了找我們，賬本與原圖都在你自己硬盤上，丟不了。</p>
+      <div class="meta"><span class="k">本機部署 ＋ 中文手冊 ＋ 速查卡</span><span>首次部署約 15 分鐘（遠程協助）</span></div>
+    </div>
+    <div class="qbox">
+      <div class="q"><span class="n">Q5</span><h2>到底能省多少？給個能拿去算的數。</h2></div>
+      <p class="a">按每月 440 張（20 張 × 22 天）：手工按每張 3.5 分鐘算約 25.7 小時；改造後按 2.74 秒算約 0.33 小時。以每小時 ¥150 折算，約從 ¥3,850 降到 ¥50，一個月省 25 小時上下、約 ¥3,800。這是估算口徑，你可以用自己的時薪重算。</p>
+      <div class="meta"><span class="k">三件工具串成一條閉環</span><span>省 25 小時／月，約 ¥3,800／月</span></div>
+    </div>
+  </section>
+  <h2 class="sec">改造前後對比（每月 440 張）</h2>
+  <table><thead><tr><th>指標</th><th>傳統（手工抄錄）</th><th>改造後</th><th>變化</th></tr></thead><tbody><tr><td>單張耗時</td><td class="bad">210 秒（3.5 分鐘）</td><td class="">2.74 秒</td><td>約為原來的 1.3%</td></tr><tr><td>每月總耗時</td><td class="bad">約 25.7 小時</td><td class="">約 0.33 小時</td><td>省 25 小時以上</td></tr><tr><td>折算人力成本</td><td class="bad">約 ¥3,850（@¥150/時）</td><td class="">約 ¥50</td><td>每月省約 ¥3,800</td></tr><tr><td>錄入錯誤</td><td class="bad">靠人眼，抄錯金額常見</td><td class="">欄位由規則兜底</td><td>仍需人工複核一次</td></tr><tr><td>數據去向</td><td class="bad">錄入過程可能進第三方雲</td><td class="">全程本機</td><td>單據不出機</td></tr><tr><td>可追溯</td><td class="bad">圖與賬兩處分離</td><td class="">原圖／識別文本／CSV／賬簿四層留檔</td><td>可回查每一步</td></tr></tbody></table>
+  <p class="note">口徑說明：「3.5 分鐘」是手工抄錄的中位估算，未含排隊與被打斷；「2.74 秒」是線上頁面實測（含首次語言包加載）；「1.57 秒」是本機原生實測。人力成本按 ¥150/時估算。錯誤率只寫方向、不寫百分比——不給沒有基線的數字。</p>
+  <h2 class="sec">怎麼開始（四步）</h2>
+  <div class="flow"><div class="fbox"><div class="n">第 1 步</div><div class="t">先試 10 張</div><div class="d">用你最近 10 張真實單據跑一遍，看識別率夠不夠。</div></div><div class="fbox"><div class="n">第 2 步</div><div class="t">定字段口徑</div><div class="d">確認賬戶名、分類、幣種寫法與你的賬簿一致。</div></div><div class="fbox"><div class="n">第 3 步</div><div class="t">部署到你機器</div><div class="d">遠程協助安裝，裝完給三條命令與一頁速查卡。</div></div><div class="fbox"><div class="n">第 4 步</div><div class="t">跑一個月再看</div><div class="d">月度複盤：跑了多少張、省多少小時、有沒有錯賬。</div></div></div>
+  <div class="cta"><div><b>先自己試一張</b><div class="note" style="margin:4px 0 0">不用註冊、不留郵箱，圖片不會離開你的設備。</div></div><a href="/app/receipt/" style="margin-left:auto">打開單據入賬小應用 →</a></div>
+  <footer><p>本頁只描述已實測的流程與數字，不等同於承諾。金額與幣種入賬前必須人工複核，賬目真實性由客戶負責。</p><p>工具與經營支持，不構成對任何審批結果的承諾。｜ HARTHELM · 2026-12-12</p></footer>
 </div>
-</body>
-</html>
+</body></html>

@@ -28,7 +28,34 @@
   table.kit th{font-size:11px;color:var(--muted);font-weight:500}
   table.kit td b{font-size:12.5px}
   @media(max-width:760px){.tool-row{grid-template-columns:1fr}}
-</style></head><body>
+</style>
+<style>
+  :root{--ind:#0891B2;--ind-tint:#E6F6FA}
+  body{background:#FBFAF7}
+  .ihero{position:relative;margin:0 -20px 6px;padding:44px 20px 26px;border-radius:0 0 18px 18px;
+    background:
+      radial-gradient(520px 200px at 88% -10%, #E6F6FA 0%, rgba(255,255,255,0) 70%),
+      linear-gradient(180deg, #E6F6FA 0%, #FBFAF7 100%);
+    border-bottom:1px solid var(--line)}
+  .ihero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(var(--ind) .7px, transparent .7px);background-size:14px 14px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.35), transparent 70%)}
+  .ihero .eyebrow{color:var(--ind);font-weight:600}
+  .ihero h1{color:#16232B}
+  .kpi div{background:#fff}
+  .fn h2{color:#16232B}
+  .fn{border-top-color:var(--line)}
+  .tool-row{background:#fff;box-shadow:0 1px 0 rgba(30,42,50,.03)}
+  .tool-row:hover{border-color:var(--ind)}
+  .tr-l b{color:#16232B}
+  .tr-d{color:#5B6C76}
+  .t.live{color:#0B6B4F;background:#E8F6EF;border-color:#C4E8D8}
+  .crumb a{color:#6C7B86} .crumb b{color:#16232B}
+  table.kit th{background:var(--ind-tint);color:#3A4A54}
+  table.kit td b{color:#16232B}
+  .muted{color:#6C7B86}
+</style>
+</head><body>
 <div class="wrap">
   <div class="top"><span><b>HARTHELM</b> · 工具資源庫</span><span><a href="/resources/" style="color:var(--muted);text-decoration:none">← 工具資源庫</a></span></div>
   <nav class="crumb"><a href="/">首頁</a><span>›</span><a href="/tools/">工具</a><span>›</span><a href="/resources/">工具資源庫</a><span>›</span><b>教育培訓</b></nav>
