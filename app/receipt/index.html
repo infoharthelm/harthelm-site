@@ -6,78 +6,90 @@
 <title>单据入账 · 跨境贸易小应用 v1</title>
 <style>
   :root{
-    --bg:#070D15; --panel:rgba(16,30,45,.82); --line:rgba(120,190,255,.16);
-    --fg:#EAF2FA; --muted:#8A9DB2; --amber:#F28C28; --cyan:#38E1D6; --green:#38E1A6; --red:#FF6B6B;
+    --bg:#F6F3EC; --panel:#FFFFFF; --line:#E4DED1;
+    --fg:#16232B; --muted:#6C7B86; --accent:#0E7C66; --green:#12805C; --amber:#B7791F; --red:#B42318;
+    --tint:#E9F5F1; --tint2:#FBF9F4;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1200px 700px at 15% 0%,#123049 0%,#070D15 55%);color:var(--fg);
-       font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
-  .wrap{max-width:1080px;margin:0 auto;padding:34px 20px 60px}
-  .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.3em;color:var(--muted)}
+  body{margin:0;color:var(--fg);min-height:100vh;
+       background:
+         radial-gradient(900px 420px at 12% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+         radial-gradient(700px 380px at 92% 2%, #FBF4E4 0%, rgba(251,244,228,0) 62%),
+         var(--bg);
+       font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:30px 20px 56px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+       font-size:12px;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line)}
   .top b{color:var(--fg);letter-spacing:.14em}
-  h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:22px 0 10px}
-  h1 em{font-style:normal;color:var(--cyan)}
-  .lead{color:var(--muted);font-size:14.5px;max-width:62ch;line-height:1.7;margin:0 0 8px}
-  .badge{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.18em;color:var(--cyan);
-         border:1px solid rgba(56,225,214,.35);background:rgba(56,225,214,.07);padding:5px 12px;border-radius:999px}
+  .top a{color:var(--muted);text-decoration:none}
+  .top a:hover{color:var(--accent)}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.22;margin:20px 0 10px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--accent);border-bottom:3px solid #BFE6DA;padding-bottom:1px}
+  .lead{color:#55666F;font-size:14.5px;max-width:64ch;line-height:1.8;margin:0 0 6px}
+  .badge{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.14em;color:var(--accent);
+         border:1px solid #CBE7DE;background:var(--tint);padding:5px 12px;border-radius:999px}
 
-  .drop{margin:26px 0 0;border:1.5px dashed rgba(120,190,255,.34);border-radius:16px;background:var(--panel);
-        padding:38px 20px;text-align:center;transition:.2s;cursor:pointer}
-  .drop.hot{border-color:var(--cyan);background:rgba(56,225,214,.06)}
+  .drop{margin:24px 0 0;border:1.5px dashed var(--line2,#CFC6B4);border-radius:16px;background:#fff;
+        padding:34px 20px;text-align:center;transition:.2s;cursor:pointer;
+        box-shadow:0 10px 26px -22px rgba(30,42,50,.55)}
+  .drop:hover{border-color:var(--accent)}
+  .drop.hot{border-color:var(--accent);background:var(--tint)}
   .drop h2{margin:0 0 8px;font-size:17px}
   .drop p{margin:0;color:var(--muted);font-size:13px}
   .drop input{display:none}
-  .hint{margin-top:14px;font-size:11.5px;color:#647A90}
+  .hint{margin-top:14px;font-size:11.5px;color:#8C9AA4}
 
-  .pipe{display:none;margin:22px 0 0;gap:10px}
+  .pipe{display:none;margin:20px 0 0;gap:10px}
   .pipe.on{display:flex;flex-wrap:wrap}
-  .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
   .step .k{font-size:11px;color:var(--muted);letter-spacing:.08em}
   .step .v{font-size:16px;font-weight:700;margin-top:4px}
-  .step.done{border-color:rgba(56,225,166,.45)}
+  .step.done{border-color:#C4E8D8;background:#F7FCFA}
   .step.done .v{color:var(--green)}
   .step.run .v{color:var(--amber)}
 
   .cols{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:18px}
   @media(max-width:820px){.cols{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card h3{margin:0 0 12px;font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;
+        box-shadow:0 10px 24px -22px rgba(30,42,50,.5)}
+  .card h3{margin:0 0 12px;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600}
   table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{text-align:left;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+  th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #EFEAE0;vertical-align:top}
   th{font-size:11px;color:var(--muted);font-weight:500}
   td.k{color:var(--muted);width:34%}
   .amt{color:var(--green);font-weight:700}
-  .warnbox{color:#FFD08A;font-size:12px;line-height:1.6}
-  .muted{color:var(--muted);font-size:12px;line-height:1.6}
+  .warnbox{color:#8A5A00;font-size:12px;line-height:1.65;background:#FDF6E6;border:1px solid #F0E2BE;border-radius:8px;padding:8px 10px}
+  .muted{color:var(--muted);font-size:12px;line-height:1.65}
   .btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:13.5px;
-       color:#04121A;background:linear-gradient(92deg,var(--cyan),#8CE3FF);border:0;cursor:pointer}
-  .btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(56,225,214,.45)}
+       color:#fff;background:var(--accent);border:0;cursor:pointer}
+  .btn:disabled{background:#B9C4C0;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid #CBE7DE}
 
   .cmp{margin-top:16px}
   .bars{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
   .bar{display:flex;align-items:center;gap:10px;font-size:12.5px}
   .bar .lab{width:96px;color:var(--muted);flex:0 0 96px}
-  .bar .track{flex:1;height:22px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden;position:relative}
+  .bar .track{flex:1;height:22px;background:#F1EDE4;border-radius:6px;overflow:hidden;position:relative}
   .bar .fill{height:100%;border-radius:6px}
-  .bar.trad .fill{background:linear-gradient(90deg,#8B5CF6,#FF6B6B);width:100%}
-  .bar.smart .fill{background:linear-gradient(90deg,var(--cyan),var(--green));width:2%}
-  .bar .num{width:88px;text-align:right;font-variant-numeric:tabular-nums}
+  .bar.trad .fill{background:linear-gradient(90deg,#EFC9C9,#E8A0A0);width:100%}
+  .bar.smart .fill{background:linear-gradient(90deg,#0E7C66,#39B58F);width:2%}
+  .bar .num{width:88px;text-align:right;font-variant-numeric:tabular-nums;color:#3E4E58}
   .calc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
-  .calc input{width:76px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;
+  .calc input{width:76px;background:#fff;border:1px solid var(--line);border-radius:8px;
               padding:7px 9px;color:var(--fg);font-size:13px}
-  .saving{margin-top:12px;font-size:14px}
+  .saving{margin-top:12px;font-size:14px;color:#3E4E58}
   .saving b{color:var(--green);font-size:20px}
-  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:#647A90;font-size:11.5px;line-height:1.7}
-  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#7A93A8;margin:14px 0 4px}
-  .crumb a{color:#8AB4C8;text-decoration:none}
-  .crumb a:hover{color:var(--cyan);text-decoration:underline}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#7A8892;font-size:11.5px;line-height:1.8}
+  footer b{color:#3E4E58}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#8C9AA4;margin:12px 0 2px}
+  .crumb a{color:#6C7B86;text-decoration:none}
+  .crumb a:hover{color:var(--accent);text-decoration:underline}
   .crumb b{color:var(--fg);font-weight:600}
-  .top a:hover{color:var(--cyan)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span><b>HARTHELM</b> · 行业小应用</span><span><a href="/resources/trade/" style="color:#8AB4C8;text-decoration:none">← 跨境贸易行业页</a>　·　<a href="/resources/" style="color:#8AB4C8;text-decoration:none">工具资源库</a>　·　APP-01 · v1</span></div>
+  <div class="top"><span><b>HARTHELM</b> · 行业小应用</span><span><a href="/resources/industry-trade/" style="color:#6C7B86;text-decoration:none">← 跨境贸易行业页</a>　·　<a href="/resources/" style="color:#6C7B86;text-decoration:none">工具资源库</a>　·　APP-01 · v1</span></div>
   <nav class="crumb" aria-label="面包屑">
     <a href="/">首页</a><span>›</span><a href="/tools/">工具</a><span>›</span><a href="/resources/">工具资源库</a><span>›</span><a href="/resources/trade/">跨境贸易</a><span>›</span><b>单据入账</b>
   </nav>
