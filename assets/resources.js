@@ -155,7 +155,7 @@
     if (g.type === "download" && g.url) {
       getBox.innerHTML = '<a class="btn-get" href="' + g.url + '" target="_blank" rel="noopener">' +
         (isEn ? "↓ Download package (with cheat-sheet)" : "↓ 下载安装包（含速查卡）") + '</a>' +
-        '<p class="get-note">' + (isEn ? "Unzip and run; data stays on your machine." : "解压即用；数据不出本机。") + '</p>';
+        '<p class="get-note">' + (isEn ? "Linux server build. Unzip and run; data stays on your machine." : "Linux 服务器版；解压即用，数据不出本机。") + '</p>';
     } else if (g.type === "remote") {
       var subj = encodeURIComponent((isEn ? "Remote install: " : "远程安装协助：") + d.name);
       getBox.innerHTML = '<a class="btn-get btn-remote" href="mailto:office@harthelm.com?subject=' + subj + '">' +
