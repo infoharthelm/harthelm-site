@@ -81,7 +81,7 @@
   "install": "解压后双击 ocr_tool.exe"
  },
  {
-  "id": "T005",
+  "id": "T001",
   "name": "多币种记账",
   "cat": "跨境贸易 · 收付对账",
   "desc": "多币种记账与流水台账，单文件 45 MB、0.7 秒启动、数据存本机。",
@@ -95,7 +95,7 @@
   "install": ".\\ezbookkeeping.exe server run"
  },
  {
-  "id": "T001",
+  "id": "T093",
   "name": "静态建站",
   "cat": "内容创作 · 建站",
   "desc": "Markdown 变静态站，一个二进制，不需要服务器环境。",
@@ -109,7 +109,7 @@
   "install": "hugo new site mysite && hugo --minify"
  },
  {
-  "id": "T002",
+  "id": "T028",
   "name": "命令行记账",
   "cat": "财税记账 · 记账",
   "desc": "纯文本复式记账，账本能进 Git，命令查出资产负债表。",
@@ -137,7 +137,7 @@
   "install": "restic -r repo init && restic -r repo backup data"
  },
  {
-  "id": "T004",
+  "id": "T059",
   "name": "文件入口",
   "cat": "内容创作 · 文件共享",
   "desc": "把文件夹变成网页版文件管理器，客户用浏览器就能收单据。",
@@ -151,7 +151,7 @@
   "install": "filebrowser -d fb.db -r /data -a 127.0.0.1 -p 8080"
  },
  {
-  "id": "T006",
+  "id": "T037",
   "name": "文字识别引擎",
   "cat": "通用 · OCR 引擎",
   "desc": "离线 OCR 引擎，命令行批量识别扫描件。",
@@ -165,7 +165,7 @@
   "install": "tesseract 单据.png out -l chi_sim+eng"
  },
  {
-  "id": "T007",
+  "id": "T036",
   "name": "扫描件加字层",
   "cat": "法律合规 · 扫描件",
   "desc": "给扫描 PDF 加文字层，之后可检索可复制。",
@@ -176,7 +176,7 @@
   "initial": "扫"
  },
  {
-  "id": "T008",
+  "id": "T002",
   "name": "PDF 工具箱",
   "cat": "跨境贸易 · 单据处理",
   "desc": "本地 PDF 瑞士军刀：合并、拆分、压缩、转图。",
@@ -190,7 +190,7 @@
   "install": "java -jar Stirling-PDF.jar"
  },
  {
-  "id": "T009",
+  "id": "T077",
   "name": "任务看板",
   "cat": "餐饮零售 · 任务与排班",
   "desc": "轻量看板，PHP 单目录，无需数据库集群。",
@@ -204,7 +204,7 @@
   "install": "bash install.sh  # PHP 8 + pdo_sqlite"
  },
  {
-  "id": "T010",
+  "id": "T005",
   "name": "交期看板",
   "cat": "跨境贸易 · 订单进度",
   "desc": "任务与看板，单二进制，一人管多客户项目。",
@@ -215,7 +215,7 @@
   "initial": "交"
  },
  {
-  "id": "T011",
+  "id": "T003",
   "name": "文档归档柜",
   "cat": "跨境贸易 · 单据归档",
   "desc": "扫描件自动归档、打标签、全文检索。",
@@ -226,7 +226,7 @@
   "initial": "文"
  },
  {
-  "id": "T012",
+  "id": "T025",
   "name": "公司记账",
   "cat": "财税记账 · 记账与开票",
   "desc": "小公司记账与开票，PHP + MySQL，46 张表，命令行装好即用。",
@@ -308,6 +308,20 @@
   "version": "6.7.17",
   "data_loc": "MySQL（客户自有）",
   "install": "bash install.sh  # 需 PHP 8.5+、MariaDB、composer；路径不能含中文"
+ },
+ {
+  "id": "T004",
+  "name": "询盘工单",
+  "cat": "跨境贸易 · 询盘工单",
+  "desc": "共享邮箱转工单：客户询盘进来，自动归档、分派、跟进。",
+  "gate": "B",
+  "lic": "AGPL-3.0",
+  "status": "live",
+  "ind": "跨境贸易",
+  "initial": "询",
+  "version": "1.8.255",
+  "data_loc": "MySQL（客户自有）",
+  "install": "bash install.sh  # 需 PHP 8.2+、MySQL、composer；路径不能含中文"
  }
 ]</script>
 <script src="../../assets/resources.js?v=3" defer></script>

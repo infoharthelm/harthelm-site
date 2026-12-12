@@ -84,7 +84,7 @@
   "install": "unzip and run ocr_tool.exe"
  },
  {
-  "id": "T005",
+  "id": "T001",
   "name": "Multi-currency ledger",
   "cat": "Cross-border trade · 收付对账",
   "desc": "Multi-currency bookkeeping. A 45 MB single executable, 0.7s startup, data in one local file.",
@@ -98,7 +98,7 @@
   "install": "ezbookkeeping.exe server run"
  },
  {
-  "id": "T001",
+  "id": "T093",
   "name": "Static site builder",
   "cat": "Content · 建站",
   "desc": "Markdown to static site with a single binary — no web server required.",
@@ -112,7 +112,7 @@
   "install": "hugo new site mysite && hugo --minify"
  },
  {
-  "id": "T002",
+  "id": "T028",
   "name": "CLI ledger",
   "cat": "Accounting · 记账",
   "desc": "Plain-text double-entry bookkeeping; the ledger is a file you can put in Git.",
@@ -140,7 +140,7 @@
   "install": "restic -r repo init && restic -r repo backup data"
  },
  {
-  "id": "T004",
+  "id": "T059",
   "name": "File access",
   "cat": "Content · 文件共享",
   "desc": "Turns a folder into a browser-based file manager so clients can drop documents.",
@@ -154,7 +154,7 @@
   "install": "filebrowser -d fb.db -r /data -a 127.0.0.1 -p 8080"
  },
  {
-  "id": "T006",
+  "id": "T037",
   "name": "OCR engine",
   "cat": "General · OCR 引擎",
   "desc": "Offline OCR engine for batch scanning from the command line.",
@@ -168,7 +168,7 @@
   "install": "tesseract 单据.png out -l chi_sim+eng"
  },
  {
-  "id": "T007",
+  "id": "T036",
   "name": "Searchable scans",
   "cat": "Legal & compliance · 扫描件",
   "desc": "Adds a text layer to scanned PDFs so they become searchable and copyable.",
@@ -179,7 +179,7 @@
   "initial": "S"
  },
  {
-  "id": "T008",
+  "id": "T002",
   "name": "PDF toolkit",
   "cat": "Cross-border trade · 单据处理",
   "desc": "Local PDF toolkit: merge, split, compress, convert.",
@@ -193,7 +193,7 @@
   "install": "java -jar Stirling-PDF.jar"
  },
  {
-  "id": "T009",
+  "id": "T077",
   "name": "Task board",
   "cat": "F&B retail · tasks & shifts",
   "desc": "Lightweight kanban; a single PHP directory, no database cluster.",
@@ -207,7 +207,7 @@
   "install": "bash install.sh  # PHP 8 + pdo_sqlite"
  },
  {
-  "id": "T010",
+  "id": "T005",
   "name": "Delivery board",
   "cat": "Cross-border trade · 订单进度",
   "desc": "Tasks and boards for one person running several clients.",
@@ -218,7 +218,7 @@
   "initial": "D"
  },
  {
-  "id": "T011",
+  "id": "T003",
   "name": "Document archive",
   "cat": "Cross-border trade · 单据归档",
   "desc": "Scanned documents auto-filed, tagged and full-text searchable.",
@@ -229,7 +229,7 @@
   "initial": "D"
  },
  {
-  "id": "T012",
+  "id": "T025",
   "name": "Company ledger",
   "cat": "Accounting · invoicing",
   "desc": "Bookkeeping and invoicing for small firms; PHP + MySQL, installed from the CLI.",
@@ -311,6 +311,20 @@
   "version": "6.7.17",
   "data_loc": "MySQL (client-owned)",
   "install": "bash install.sh  # PHP 8.5+, MariaDB, composer; ASCII path only"
+ },
+ {
+  "id": "T004",
+  "name": "Inquiry ticketing",
+  "cat": "Cross-border trade · inquiry tickets",
+  "desc": "Shared mailbox to tickets: inquiries filed, assigned, followed up.",
+  "gate": "B",
+  "lic": "AGPL-3.0",
+  "status": "live",
+  "ind": "Cross-border trade",
+  "initial": "I",
+  "version": "1.8.255",
+  "data_loc": "MySQL (client-owned)",
+  "install": "bash install.sh  # PHP 8.2+, MySQL, composer; ASCII path only"
  }
 ]</script>
 <script src="../../assets/resources.js?v=3" defer></script>
