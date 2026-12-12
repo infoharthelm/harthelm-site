@@ -77,19 +77,6 @@
       }
     },
     {
-      "route": "resources/index.html",
-      "href": {
-        "hant": "/resources/",
-        "hans": "/zh-hans/resources/",
-        "en": "/en/resources/"
-      },
-      "label": {
-        "hant": "資源池",
-        "hans": "资源池",
-        "en": "Resource Pool"
-      }
-    },
-    {
       "route": "process/index.html",
       "href": {
         "hant": "/process/",
