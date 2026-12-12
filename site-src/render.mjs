@@ -1103,7 +1103,6 @@ SITEMAP_ROUTES.push("resources/trade/index.html", "resources/services/index.html
 // L2 行业页（三语）与 L3 流程页、小应用
 const INDUSTRY_SLUGS = ["trade","corporate-services","accounting","legal","education","property","logistics","fnb-retail","contracting","content"];
 SITEMAP_ROUTES.push(...INDUSTRY_SLUGS.map((s) => `resources/industry-${s}/index.html`));
-SITEMAP_ROUTES.push("resources/workflows/receipt-to-ledger/index.html");
 
 function sitemapAlternateLinks(route) {
   return LANGS.map((item) => {

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow rebuild · Receipts to ledger · HARTHELM</title>
+<link rel="canonical" href="https://www.harthelm.com/en/resources/workflows/receipt-to-ledger/">
+<link rel="stylesheet" href="/assets/resources.css">
+<style>
+  .whero{padding:44px 0 8px}
+  .whero h1{font-size:clamp(26px,4.6vw,40px);margin:10px 0;line-height:1.2}
+  .whero .lead{color:var(--muted);max-width:66ch;line-height:1.7;font-size:14.5px}
+  h2.sec{font-size:13px;letter-spacing:.14em;color:var(--muted);margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:600}
+  .flow{display:flex;gap:8px;flex-wrap:wrap}
+  .fbox{flex:1 1 170px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+  .fbox .n{font-size:10.5px;color:var(--accent);letter-spacing:.1em}
+  .fbox .t{font-size:14px;font-weight:700;margin:4px 0 6px}
+  .fbox .d{font-size:12px;color:#A9BCCD;line-height:1.5}
+  .fbox .s{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .panel.old{border-color:rgba(255,107,107,.35)} .panel.new{border-color:rgba(56,225,166,.4)}
+  .panel h3{margin:0 0 10px;font-size:14px}
+  .panel.old h3{color:#FF8E8E} .panel.new h3{color:var(--ok)}
+  .panel ol{margin:0;padding-left:18px;font-size:13px;color:#C6D4E0;line-height:1.9}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
+  th{font-size:11.5px;color:var(--muted);font-weight:500}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.bad{color:#FF8E8E;font-weight:700} td.good{color:var(--ok);font-weight:700}
+  .note{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:10px}
+  .cta{margin-top:26px;padding:20px;border-radius:14px;border:1px solid rgba(56,225,214,.35);
+       background:linear-gradient(92deg,rgba(56,225,214,.09),rgba(242,140,40,.05));display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta a{padding:10px 18px;border-radius:9px;background:linear-gradient(92deg,#38E1D6,#8CE3FF);color:#04121A;font-weight:700;font-size:13.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>HARTHELM</b> · Tool library · Workflow</span>
+    <span><a href="/en/resources/industry-trade/" style="color:var(--muted);text-decoration:none">← Cross-border trade</a></span></div>
+  <nav class="crumb" aria-label="breadcrumb"><a href="/en/">Home</a><span>›</span><a href="/en/tools/">Tools</a><span>›</span><a href="/en/resources/">Tool library</a><span>›</span><a href="/en/resources/industry-trade/">Cross-border trade</a><span>›</span><b>Receipts to ledger</b></nav>
+
+  <header class="whero">
+    <div class="eyebrow">L3 · Workflow rebuild</div>
+    <h1>Receipts to ledger: from a 3.5-minute copy job to 2.7 seconds</h1>
+    <p class="lead">A small trading company gets about twenty payment slips and supplier invoices a day. Every one of them used to be retyped by hand.
+      This rebuild turns “look — copy — post” into “shoot — upload — get a bookable CSV”, without changing your accounting system and without sending documents to a server.</p>
+  </header>
+
+  <h2 class="sec">Before: the manual routine</h2>
+  <div class="two">
+    <div class="panel old">
+      <h3>Hand entry · 5 steps</h3>
+      <ol>
+        <li>Receive the slip or invoice (photo or scan)</li>
+        <li>Open the ledger or a spreadsheet, add a row</li>
+        <li>Copy date, counterparty, currency, amount, reference</li>
+        <li>Re-check for typos</li>
+        <li>Save, then file the image separately</li>
+      </ol>
+      <p class="note">About <b>3–5 minutes</b> per document (3.5 min median). Wrong amounts are the common failure, and they surface only at month-end reconciliation.</p>
+    </div>
+    <div class="panel new">
+      <h3>After · 4 steps</h3>
+      <ol>
+        <li>Take a photo (a phone is enough)</li>
+        <li>Drop it into the web app; recognition runs in the browser</li>
+        <li>Six fields and a bookable CSV in 2.7 seconds</li>
+        <li>Glance at amount and currency, then post</li>
+      </ol>
+      <p class="note">Measured <b>2.74 s</b> in the browser and <b>1.57 s</b> natively. Images and CSV never leave the machine.</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Tools used (all delivered)</h2>
+  <div class="flow">
+    <div class="fbox"><div class="n">① OCR</div><div class="t">OCR engine</div><div class="d">Offline recognition, mixed Chinese and English.</div><div class="s">Apache-2.0 · Gate A</div></div>
+    <div class="fbox"><div class="n">② Mapping</div><div class="t">Receipt capture app</div><div class="d">Tolerant extraction of six fields into a 14-column CSV.</div><div class="s">HARTHELM deliverable · APP-01</div></div>
+    <div class="fbox"><div class="n">③ Ledger</div><div class="t">CLI ledger · multi-currency ledger</div><div class="d">Plain text for Git users, or a GUI with reports.</div><div class="s">GPL-3.0 / MIT · Gate A</div></div>
+  </div>
+
+  <h2 class="sec">Before vs after (440 documents per month: 20/day × 22 days)</h2>
+  <table>
+    <thead><tr><th style="width:26%">Metric</th><th style="width:30%">Manual</th><th style="width:30%">Rebuilt</th><th>Change</th></tr></thead>
+    <tbody>
+      <tr><td>Time per document</td><td class="num bad">210 s (3.5 min)</td><td class="num good">2.74 s</td><td>about 1.3% of before</td></tr>
+      <tr><td>Monthly effort</td><td class="num bad">≈ 25.7 hours</td><td class="num good">≈ 0.33 hours</td><td>saves 25+ hours</td></tr>
+      <tr><td>Labour cost</td><td class="num bad">≈ HK$4,200 (@HK$165/h)</td><td class="num good">≈ HK$55</td><td>≈ HK$4,150 saved monthly</td></tr>
+      <tr><td>Entry errors</td><td class="num">human eye only</td><td class="num good">regex-backed fields</td><td>still needs one human check</td></tr>
+      <tr><td>Data path</td><td>may pass a third-party cloud</td><td class="num good">all local</td><td>documents never leave the machine</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>How the numbers were obtained:</b> 3.5 minutes is a median estimate for manual entry, excluding interruptions; 2.74 s is measured on our live page (<code>/app/receipt/</code>) including first-time language-model load; 1.57 s is the native run. Labour cost is an estimate — substitute your own hourly rate. Error rates are described as direction only: we do not publish percentages without a measured baseline.</p>
+
+  <div class="cta">
+    <div><b>Try one document yourself</b><div class="note" style="margin:4px 0 0">No sign-up, no email, images stay on your device.</div></div>
+    <a href="/app/receipt/">Open the receipt app →</a>
+  </div>
+
+  <footer style="margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:#647A90;font-size:11.5px;line-height:1.7">
+    <p>This page describes a workflow we actually ran; it is not a guarantee of results. Amounts and currencies must be reviewed before posting; the client owns the accuracy of their books.</p>
+    <p>Tools and operating support; not a promise of any approval outcome. · HARTHELM · 2026-12-12</p>
+  </footer>
+</div>
+</body>
+</html>
