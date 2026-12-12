@@ -284,6 +284,26 @@ function wideHead(lang, kicker, title, lead) {
 }
 
 function tools(lang) {
+  const RES_POOL = {
+    hant: {
+      badge: "OPC 服務",
+      title: "工具資源庫：一人公司能直接用的工具",
+      body: "我們把可落地的開源工具逐件實測後收進資源庫，按行業與公司職能分組，並附上落地流程與改造前後的耗時對比。這是 OPC 服務的一部分，可按需單獨了解。",
+      cta: "看工具資源庫 →",
+    },
+    hans: {
+      badge: "OPC 服务",
+      title: "工具资源库：一人公司能直接用的工具",
+      body: "我们把可落地的开源工具逐件实测后收进资源库，按行业与公司职能分组，并附上落地流程与改造前后的耗时对比。这是 OPC 服务的一部分，可按需单独了解。",
+      cta: "看工具资源库 →",
+    },
+    en: {
+      badge: "OPC service",
+      title: "Tool library: tools a company of one can actually use",
+      body: "Every tool is tested before it enters the library, grouped by industry and business function, with the implementation flow and before/after time comparison. It is part of our OPC service.",
+      cta: "Open the tool library →",
+    },
+  };
   const steps = stepGrid([
     ["1", t(lang, "tools.check.s1t"), t(lang, "tools.check.s1b")],
     ["2", t(lang, "tools.check.s2t"), t(lang, "tools.check.s2b")],
@@ -325,6 +345,14 @@ function tools(lang) {
         </article>
       </div>
       <p class="note-box">${esc(t(lang, "tools.board.warn"))}</p>
+    </div>
+  </section>
+  <section class="section section-paper" id="resource-pool">
+    <div class="wrap">
+      <div class="mark">${esc(RES_POOL[lang].badge)}</div>
+      <h2>${esc(RES_POOL[lang].title)}</h2>
+      <p class="intro">${esc(RES_POOL[lang].body)}</p>
+      <p style="margin-top:16px"><a class="btn btn-line" href="${esc(urlFor(lang, "resources/index.html"))}">${esc(RES_POOL[lang].cta)}</a></p>
     </div>
   </section>`;
   return shell(lang, "tools/index.html", "HARTHELM · " + t(lang, "tools.title"), t(lang, "tools.lead"), body);
