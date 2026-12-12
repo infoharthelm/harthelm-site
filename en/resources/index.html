@@ -196,7 +196,7 @@
   "id": "T077",
   "name": "Task board",
   "cat": "F&B retail · tasks & shifts",
-  "desc": "Lightweight kanban; a single PHP directory, no database cluster.",
+  "desc": "Task board for order scheduling, inspection and shipment; ships with an order-due-date template.",
   "gate": "B",
   "lic": "MIT",
   "status": "live",
@@ -204,18 +204,11 @@
   "initial": "T",
   "version": "1.2.58",
   "data_loc": "data/db.sqlite (local)",
-  "install": "bash install.sh  # PHP 8 + pdo_sqlite"
- },
- {
-  "id": "T005",
-  "name": "Delivery board",
-  "cat": "Cross-border trade · 订单进度",
-  "desc": "Tasks and boards for one person running several clients.",
-  "gate": "A",
-  "lic": "AGPL-3.0",
-  "status": "cand",
-  "ind": "Cross-border trade",
-  "initial": "D"
+  "install": "bash install.sh  # PHP 8 + pdo_sqlite",
+  "get": {
+   "type": "download",
+   "url": "https://drive.google.com/open?id=1Lf2Q6AAAhKbNzIDAMRDMg6mZDpCe96Lo"
+  }
  },
  {
   "id": "T003",
