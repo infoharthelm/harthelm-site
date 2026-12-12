@@ -176,7 +176,7 @@
     pipe.classList.add('on');
     setStep('s1','识别中…','run'); setStep('s2','等待','');setStep('s3','等待','');setStep('s4','—','');
     var t0=performance.now();
-    Tesseract.recognize(file,'chi_sim+eng',{
+    文字识别引擎.recognize(file,'chi_sim+eng',{
       workerPath:'./assets/worker.min.js',
       corePath:'./assets/',
       langPath:'./assets',

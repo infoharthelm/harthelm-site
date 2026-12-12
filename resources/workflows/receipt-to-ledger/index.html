@@ -87,11 +87,11 @@
 
   <h2 class="sec">用了哪几件工具（都处于「已交付」状态）</h2>
   <div class="flow">
-    <div class="fbox"><div class="n">① OCR 引擎</div><div class="t">Tesseract 5.3.4</div>
+    <div class="fbox"><div class="n">① OCR 引擎</div><div class="t">文字识别引擎</div>
       <div class="d">离线识别，中英混排；中文包 1.7 MB 随包。</div><div class="s">Apache-2.0 · 门槛 A</div></div>
     <div class="fbox"><div class="n">② 字段映射</div><div class="t">小应用「单据入账」</div>
-      <div class="d">容错正则抽六个字段，输出 14 列 CSV（与 ezBookkeeping 同格式）。</div><div class="s">HARTHELM 交付件 · APP-01</div></div>
-    <div class="fbox"><div class="n">③ 记账</div><div class="t">hledger / ezBookkeeping</div>
+      <div class="d">容错正则抽六个字段，输出 14 列 CSV（与 多币种记账 同格式）。</div><div class="s">HARTHELM 交付件 · APP-01</div></div>
+    <div class="fbox"><div class="n">③ 记账</div><div class="t">命令行记账／多币种记账</div>
       <div class="d">前者纯文本账本可进 Git；后者带界面、多币种、可导报表。</div><div class="s">GPL-3.0 ／ MIT · 门槛 A</div></div>
   </div>
 
@@ -107,7 +107,7 @@
       <tr><td>可追溯性</td><td>图与账两处分离</td><td class="num good">原图／识别文本／CSV／账簿四层留档</td><td>可回查每一步</td></tr>
     </tbody>
   </table>
-  <p class="note"><b>口径说明：</b>「3.5 分钟」是手工抄录的中位估算，未含排队与被打断；「2.74 秒」是我在线上页面（/app/receipt/）实测，含首次语言包加载；「1.57 秒」是本地原生 Tesseract 实测。人力成本按 ¥150/时估算，客户可按自己时薪换算。错误率未做统计实验，只写方向不写百分比——不给没有基线的数字。</p>
+  <p class="note"><b>口径说明：</b>「3.5 分钟」是手工抄录的中位估算，未含排队与被打断；「2.74 秒」是我在线上页面（/app/receipt/）实测，含首次语言包加载；「1.57 秒」是本地原生 文字识别引擎 实测。人力成本按 ¥150/时估算，客户可按自己时薪换算。错误率未做统计实验，只写方向不写百分比——不给没有基线的数字。</p>
 
   <h2 class="sec">怎么开始（客户侧的落地步骤）</h2>
   <div class="flow">
