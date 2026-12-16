@@ -61,7 +61,7 @@
     <p><b>Legend</b>: A = single machine, no container · B = needs a database · C = containers or a complex stack. “Delivered” means a cheat-sheet and a verdict card exist, and it ran on a real machine.</p>
     <p>All tools are third-party open-source projects. We provide selection, deployment and documentation only, with no warranty on third-party functionality. Tools and operating support; no representation about the outcome of any application.</p>
     <p>© HARTHELM · 2026</p>
-  <p style="margin-top:6px;opacity:.75">Library build v3 · 2026-12-12 · tools are named by scenario</p>
+  <p style="margin-top:6px;opacity:.75">Library build v4 · 2026-12-16 · tools are named by scenario</p>
 </footer>
 </div>
 
@@ -477,6 +477,74 @@
   "version": "",
   "data_loc": "",
   "install": "",
+  "get": {
+   "type": "remote"
+  }
+ },
+ {
+  "id": "T104",
+  "name": "Slide builder",
+  "cat": "內容創作 · 簡報製作",
+  "desc": "Turn a topic or outline into an editable PPTX with native shapes and text.",
+  "gate": "A",
+  "lic": "MIT",
+  "status": "live",
+  "ind": "內容創作",
+  "initial": "簡",
+  "version": "7.1.0",
+  "data_loc": "本機檔案",
+  "install": "python3 scripts/svg_to_pptx.py …",
+  "get": {
+   "type": "remote"
+  }
+ },
+ {
+  "id": "T105",
+  "name": "PDF to markdown",
+  "cat": "通用 · 文件解析",
+  "desc": "Convert scanned PDFs to Markdown, keeping headings, tables and figure order.",
+  "gate": "A",
+  "lic": "Apache-2.0（模型 OpenRAIL-M）",
+  "status": "live",
+  "ind": "通用",
+  "initial": "解",
+  "version": "2.2.1",
+  "data_loc": "本機模型",
+  "install": "pip install marker-pdf && marker_single …",
+  "get": {
+   "type": "remote"
+  }
+ },
+ {
+  "id": "T106",
+  "name": "Time tracking",
+  "cat": "專業服務 · 工時記錄",
+  "desc": "Log hours by client and project; export timesheets for billing.",
+  "gate": "B",
+  "lic": "AGPL-3.0（代部署、不分發）",
+  "status": "live",
+  "ind": "專業服務",
+  "initial": "工",
+  "version": "2.74.0",
+  "data_loc": "本機 MariaDB",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
+ },
+ {
+  "id": "T107",
+  "name": "Chinese OCR",
+  "cat": "法律合規 · 文字辨識",
+  "desc": "Offline OCR for Chinese receipts and tables on CPU.",
+  "gate": "A",
+  "lic": "Apache-2.0",
+  "status": "live",
+  "ind": "法律合規",
+  "initial": "辨",
+  "version": "3.8.0",
+  "data_loc": "本機模型",
+  "install": "pip install paddleocr",
   "get": {
    "type": "remote"
   }
