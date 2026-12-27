@@ -10,15 +10,20 @@
   var empty = document.getElementById("empty");
   var lang = (document.documentElement.lang || "zh").toLowerCase();
   var isEn = lang.indexOf("en") === 0;
+  var isHant = !isEn && (lang.indexOf("zh-hant") === 0 || lang.indexOf("zh-tw") === 0);
 
   var STATUS = isEn
     ? { live: ["Delivered", "live"], run: ["Testing", "gate"], cand: ["Candidate", "lic"] }
-    : { live: ["已交付", "live"], run: ["试跑中", "gate"], cand: ["候选", "lic"] };
-  var ALL = isEn ? "All" : "全部";
-  var NOT_RECORDED = isEn ? "Not recorded" : "未记录";
+    : isHant
+      ? { live: ["已交付", "live"], run: ["試跑中", "gate"], cand: ["候選", "lic"] }
+      : { live: ["已交付", "live"], run: ["试跑中", "gate"], cand: ["候选", "lic"] };
+  var ALL = isEn ? "All" : (isHant ? "全部" : "全部");
+  var NOT_RECORDED = isEn ? "Not recorded" : (isHant ? "未記錄" : "未记录");
   var LABELS = isEn
     ? { version: "Version", license: "License", dataLoc: "Data location", install: "Install command", copy: "Copy", copied: "Copied", gate: "Gate" }
-    : { version: "版本", license: "许可", dataLoc: "数据位置", install: "安装命令", copy: "复制", copied: "已复制", gate: "门槛" };
+    : isHant
+      ? { version: "版本", license: "許可", dataLoc: "數據位置", install: "安裝命令", copy: "複製", copied: "已複製", gate: "門檻" }
+      : { version: "版本", license: "许可", dataLoc: "数据位置", install: "安装命令", copy: "复制", copied: "已复制", gate: "门槛" };
 
   var inds = [ALL].concat(Array.from(new Set(data.map(function (d) { return d.ind; }))));
   var cur = ALL;
@@ -55,11 +60,11 @@
 
   function cardHtml(d) {
     var st = STATUS[d.status] || STATUS.cand;
-    var g = d.get || (typeof GET_MAP !== "undefined" ? GET_MAP[d.name] : null) || {};
+    var g = d.get || (typeof GET_MAP !== "undefined" ? (GET_MAP[d.id] || GET_MAP[d.name]) : null) || {};
     var flag = g.type === "download"
-      ? '<span class="get-flag dl">' + (isEn ? "↓ download" : "↓ 可下载") + "</span>"
+      ? '<span class="get-flag dl">' + (isEn ? "↓ download" : (isHant ? "↓ 可下載" : "↓ 可下载")) + "</span>"
       : g.type === "remote"
-        ? '<span class="get-flag rm">' + (isEn ? "remote setup" : "远程安装") + "</span>"
+        ? '<span class="get-flag rm">' + (isEn ? "remote setup" : (isHant ? "遠端安裝" : "远程安装")) + "</span>"
         : "";
     return (
       '<button type="button" class="card" data-id="' + escapeHtml(d.id) + '" aria-haspopup="dialog">' +
@@ -96,20 +101,20 @@
 
   /* 获取方式映射（Hermes 2026-12-12 追加；A 级可下载，B 级只做远程安装协助，不暴露来源仓库） */
   var GET_MAP = {
-    "文档提取": { type: "download", url: "https://drive.google.com/open?id=1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-" },
-    "静态建站": { type: "download", url: "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v" },
-    "本地备份": { type: "download", url: "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3" },
-    "命令行记账": { type: "download", url: "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za" },
-    "文件入口": { type: "download", url: "https://drive.google.com/open?id=11hKK8FsbHxvUZ8RDCfGm4Rx3oHgdcr_K" },
-    "多币种记账": { type: "remote" },
-    "文字识别引擎": { type: "remote" },
-    "PDF 工具箱": { type: "remote" },
-    "公司记账": { type: "remote" },
-    "任务看板": { type: "remote" },
-    "内部知识库": { type: "remote" },
-    "开票与收款": { type: "remote" },
-    "项目与里程碑": { type: "remote" },
-    "报价与发票": { type: "remote" }
+    "T000": { type: "download", url: "https://drive.google.com/open?id=1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-" },
+    "T093": { type: "download", url: "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v" },
+    "T086": { type: "download", url: "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3" },
+    "T028": { type: "download", url: "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za" },
+    "T059": { type: "download", url: "https://drive.google.com/open?id=11hKK8FsbHxvUZ8RDCfGm4Rx3oHgdcr_K" },
+    "T001": { type: "remote" },
+    "T037": { type: "remote" },
+    "T002": { type: "remote" },
+    "T025": { type: "remote" },
+    "T077": { type: "remote" },
+    "T014": { type: "remote" },
+    "T030": { type: "remote" },
+    "T019": { type: "remote" },
+    "T013": { type: "remote" }
   };
 
   /* Drawer */
@@ -118,9 +123,9 @@
   root.className = "drawer-root";
   root.hidden = true;
   root.innerHTML =
-    '<button type="button" class="drawer-backdrop" aria-label="' + (isEn ? "Close" : "关闭") + '"></button>' +
+    '<button type="button" class="drawer-backdrop" aria-label="' + (isEn ? "Close" : (isHant ? "關閉" : "关闭")) + '"></button>' +
     '<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">' +
-    '<button type="button" class="drawer-close" aria-label="' + (isEn ? "Close" : "关闭") + '">×</button>' +
+    '<button type="button" class="drawer-close" aria-label="' + (isEn ? "Close" : (isHant ? "關閉" : "关闭")) + '">×</button>' +
     '<span class="hud" aria-hidden="true"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></span>' +
     '<h2 id="drawer-title"></h2><div class="cat" id="drawer-cat"></div><p class="desc" id="drawer-desc"></p>' +
     "<dl>" +
@@ -153,18 +158,18 @@
     copyBtn.textContent = LABELS.copy;
     copyBtn.classList.remove("ok");
     var getBox = document.getElementById("drawer-get");
-    var g = d.get || (typeof GET_MAP !== "undefined" ? GET_MAP[d.name] : null) || {};
+    var g = d.get || (typeof GET_MAP !== "undefined" ? (GET_MAP[d.id] || GET_MAP[d.name]) : null) || {};
     if (g.type === "download" && g.url) {
       getBox.innerHTML = '<a class="btn-get" href="' + g.url + '" target="_blank" rel="noopener">' +
-        (isEn ? "↓ Download package (with cheat-sheet)" : "↓ 下载安装包（含速查卡）") + '</a>' +
-        '<p class="get-note">' + (isEn ? "Linux server build. Unzip and run; data stays on your machine." : "Linux 服务器版；解压即用，数据不出本机。") + '</p>';
+        (isEn ? "↓ Download package (with cheat-sheet)" : (isHant ? "↓ 下載安裝包（含速查卡）" : "↓ 下载安装包（含速查卡）")) + '</a>' +
+        '<p class="get-note">' + (isEn ? "Unzip and run; data stays on your machine." : (isHant ? "解壓即用，數據不出本機。" : "解压即用，数据不出本机。")) + '</p>';
     } else if (g.type === "remote") {
-      var subj = encodeURIComponent((isEn ? "Remote install: " : "远程安装协助：") + d.name);
+      var subj = encodeURIComponent((isEn ? "Remote install: " : (isHant ? "遠端安裝協助：" : "远程安装协助：")) + d.name);
       getBox.innerHTML = '<a class="btn-get btn-remote" href="mailto:office@harthelm.com?subject=' + subj + '">' +
-        (isEn ? "Remote install assistance (phone + remote control)" : "远程安装协助（电话＋远程控制）") + '</a>' +
-        '<p class="get-note">' + (isEn ? "Includes environment check and setup; no on-site visit." : "含环境检查与安装；不上门。") + '</p>';
+        (isEn ? "Remote install assistance (phone + remote control)" : (isHant ? "遠端安裝協助（電話＋遠端控制）" : "远程安装协助（电话＋远程控制）")) + '</a>' +
+        '<p class="get-note">' + (isEn ? "Includes environment check and setup; no on-site visit." : (isHant ? "含環境檢查與安裝；不上門。" : "含环境检查与安装；不上门。")) + '</p>';
     } else {
-      getBox.innerHTML = '<p class="get-note">' + (isEn ? "Not released yet." : "尚未开放获取。") + '</p>';
+      getBox.innerHTML = '<p class="get-note">' + (isEn ? "Not released yet." : (isHant ? "尚未開放獲取。" : "尚未开放获取。")) + '</p>';
     }
     root.hidden = false;
     document.body.classList.add("drawer-open");
