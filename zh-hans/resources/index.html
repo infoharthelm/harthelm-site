@@ -63,491 +63,493 @@
 </footer>
 </div>
 
-<script id="tools-data" type="application/json">[
- {
-  "id": "T000",
-  "name": "文档提取",
-  "cat": "通用 · 单据识别",
-  "desc": "收据与单据识别：上传一张图，六个字段直接出可入账 CSV。",
-  "gate": "A",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "通用",
-  "initial": "文",
-  "version": "1.0",
-  "data_loc": "本机浏览器",
-  "install": "",
-  "get": {
-   "type": "download",
-   "url": "https://drive.google.com/drive/folders/1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-"
+<script id="tools-data" type="application/json">
+[
+  {
+    "id": "T000",
+    "name": "文档提取",
+    "cat": "通用 · 单据识别",
+    "desc": "收据与单据识别：上传一张图，六个字段直接出可入账 CSV。",
+    "gate": "A",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "通用",
+    "initial": "文",
+    "version": "1.0",
+    "data_loc": "本机浏览器",
+    "install": "",
+    "get": {
+      "type": "download",
+      "url": "https://drive.google.com/drive/folders/1loT_o1KcmV0zmx5qoylN2gx_7DkAM6j-"
+    }
+  },
+  {
+    "id": "T001",
+    "name": "多币种记账",
+    "cat": "跨境贸易 · 收付与对账",
+    "desc": "多币种记账与报表，数据留在本机。",
+    "gate": "A",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "跨境贸易",
+    "initial": "多",
+    "version": "2.2.0",
+    "data_loc": "本机 SQLite",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T093",
+    "name": "静态建站",
+    "cat": "内容创作 · 静态建站",
+    "desc": "静态建站：改 Markdown 即出站，无数据库。",
+    "gate": "A",
+    "lic": "Apache-2.0",
+    "status": "live",
+    "ind": "内容创作",
+    "initial": "静",
+    "version": "0.140.2",
+    "data_loc": "纯文本＋产物目录",
+    "install": "",
+    "get": {
+      "type": "download",
+      "url": "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v"
+    }
+  },
+  {
+    "id": "T028",
+    "name": "命令行记账",
+    "cat": "财税记账 · 命令行记账",
+    "desc": "命令行记账，纯文本账本可进 Git，一份文件就是一本账。",
+    "gate": "A",
+    "lic": "GPL-3.0",
+    "status": "live",
+    "ind": "财税记账",
+    "initial": "命",
+    "version": "2.0",
+    "data_loc": "纯文本文件",
+    "install": "",
+    "get": {
+      "type": "download",
+      "url": "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za"
+    }
+  },
+  {
+    "id": "T086",
+    "name": "本地备份",
+    "cat": "装修与工程承包 · 本机备份",
+    "desc": "本机加密备份，增量、可校验、可还原。",
+    "gate": "A",
+    "lic": "BSD-2-Clause",
+    "status": "live",
+    "ind": "装修与工程承包",
+    "initial": "本",
+    "version": "0.17.3",
+    "data_loc": "加密仓库目录",
+    "install": "",
+    "get": {
+      "type": "download",
+      "url": "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3"
+    }
+  },
+  {
+    "id": "T059",
+    "name": "文件入口",
+    "cat": "地产租赁 · 文件入口",
+    "desc": "文件入口：浏览器里管本机目录，手机也能进。",
+    "gate": "A",
+    "lic": "Apache-2.0",
+    "status": "live",
+    "ind": "地产租赁",
+    "initial": "文",
+    "version": "2.31.2",
+    "data_loc": "本机目录",
+    "install": "",
+    "get": {
+      "type": "download",
+      "url": "https://drive.google.com/open?id=11hKK8FsbHxvUZ8RDCfGm4Rx3oHgdcr_K"
+    }
+  },
+  {
+    "id": "T037",
+    "name": "文字识别引擎",
+    "cat": "法律合规 · 文字识别",
+    "desc": "文字识别引擎，离线跑，中英混排。",
+    "gate": "A",
+    "lic": "Apache-2.0",
+    "status": "live",
+    "ind": "法律合规",
+    "initial": "文",
+    "version": "5.3.4",
+    "data_loc": "本机模型",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T036",
+    "name": "扫描件加字层",
+    "cat": "法律合规 · 扫描件加文字层",
+    "desc": "给扫描件加文字层，之后可全文检索。",
+    "gate": "A",
+    "lic": "MPL-2.0",
+    "status": "run",
+    "ind": "法律合规",
+    "initial": "扫",
+    "version": "16.9",
+    "data_loc": "PDF 本机",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T002",
+    "name": "PDF 工具箱",
+    "cat": "跨境贸易 · PDF 处理",
+    "desc": "PDF 工具箱：合并、拆分、压缩、加水印、转图。",
+    "gate": "A",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "跨境贸易",
+    "initial": "P",
+    "version": "0.38.0",
+    "data_loc": "本机文件",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T077",
+    "name": "任务看板",
+    "cat": "餐饮零售 · 任务看板",
+    "desc": "任务看板：订单排期、验货、出货一屏看完。",
+    "gate": "A",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "餐饮零售",
+    "initial": "任",
+    "version": "1.2.58",
+    "data_loc": "SQLite",
+    "install": "",
+    "get": {
+      "type": "download",
+      "url": "https://drive.google.com/open?id=1Lf2Q6AAAhKbNzIDAMRDMg6mZDpCe96Lo"
+    }
+  },
+  {
+    "id": "T003",
+    "name": "文档归档柜",
+    "cat": "跨境贸易 · 单据归档与检索",
+    "desc": "文档归档柜：扫描件自动归档、OCR、打标签。",
+    "gate": "B",
+    "lic": "GPL-3.0",
+    "status": "cand",
+    "ind": "跨境贸易",
+    "initial": "文",
+    "version": "2.14.0",
+    "data_loc": "本机目录＋SQLite",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T025",
+    "name": "公司记账",
+    "cat": "财税记账 · 公司记账",
+    "desc": "中小公司记账与开票，带报表。",
+    "gate": "B",
+    "lic": "GPL-3.0",
+    "status": "live",
+    "ind": "财税记账",
+    "initial": "公",
+    "version": "3.3.3",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T014",
+    "name": "内部知识库",
+    "cat": "专业服务 · 内部知识库",
+    "desc": "内部知识库：手册、SOP、案例集中存放并可搜索。",
+    "gate": "B",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "专业服务",
+    "initial": "内",
+    "version": "26.12",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T030",
+    "name": "开票与收款",
+    "cat": "财税记账 · 开票与收款",
+    "desc": "开票与收款：报价、发票、收款记录一条线。",
+    "gate": "B",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "财税记账",
+    "initial": "开",
+    "version": "1.7.2",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T019",
+    "name": "项目与里程碑",
+    "cat": "专业服务 · 项目与里程碑",
+    "desc": "项目与里程碑：把一个项目拆成阶段并盯住卡点。",
+    "gate": "B",
+    "lic": "AGPL",
+    "status": "live",
+    "ind": "专业服务",
+    "initial": "项",
+    "version": "3.17.0",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T013",
+    "name": "报价与发票",
+    "cat": "专业服务 · 报价与发票",
+    "desc": "报价与发票：客户、报价、发票与收款。",
+    "gate": "B",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "专业服务",
+    "initial": "报",
+    "version": "3.1.4",
+    "data_loc": "SQLite",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T024",
+    "name": "全账与预算",
+    "cat": "财税记账 · 全账与预算",
+    "desc": "全账本、账户与预算，适合一人公司自己管账。",
+    "gate": "B",
+    "lic": "AGPL",
+    "status": "live",
+    "ind": "财税记账",
+    "initial": "全",
+    "version": "6.7.17",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T004",
+    "name": "询盘工单",
+    "cat": "跨境贸易 · 询盘工单",
+    "desc": "共享邮箱转工单：客户询盘进来，自动归档、分派、跟进。",
+    "gate": "B",
+    "lic": "AGPL",
+    "status": "live",
+    "ind": "跨境贸易",
+    "initial": "询",
+    "version": "1.8.255",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T094",
+    "name": "文档站",
+    "cat": "内容创作 · 文档站",
+    "desc": "客户交付文件站：改 Markdown 即出站，产物是纯静态页。",
+    "gate": "A",
+    "lic": "BSD-2-Clause",
+    "status": "live",
+    "ind": "内容创作",
+    "initial": "文",
+    "version": "1.6.1",
+    "data_loc": "纯文本",
+    "install": "",
+    "get": {
+      "type": "download",
+      "url": "https://drive.google.com/open?id=1C358qm3t_2H8ahwkzsvmO9nNdJR9AIj4"
+    }
+  },
+  {
+    "id": "T100",
+    "name": "极简写作",
+    "cat": "内容创作 · 极简写作",
+    "desc": "写作与发布：一个人一台机器就能出博客与文章页。",
+    "gate": "A",
+    "lic": "AGPL",
+    "status": "live",
+    "ind": "内容创作",
+    "initial": "极",
+    "version": "0.17.3",
+    "data_loc": "SQLite",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T066",
+    "name": "物料与库存",
+    "cat": "物流货代 · 物料与库存",
+    "desc": "物料与库存台账：型号、类别、库位、库存数一处看全，适合备件与盘点。",
+    "gate": "B",
+    "lic": "GPL-3.0",
+    "status": "live",
+    "ind": "物流货代",
+    "initial": "物",
+    "version": "",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T067",
+    "name": "资产与设备",
+    "cat": "物流货代 · 资产与设备",
+    "desc": "资产与设备台账：终端、车辆、工具谁在用、何时保养、何时该换，一处查清。",
+    "gate": "B",
+    "lic": "AGPL",
+    "status": "live",
+    "ind": "物流货代",
+    "initial": "资",
+    "version": "",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T082",
+    "name": "工单与项目",
+    "cat": "装修与工程承包 · 工单与项目",
+    "desc": "工单与项目：施工排期、变更、验收单与资料归档，一条线管到底。",
+    "gate": "B",
+    "lic": "GPL-2.0",
+    "status": "live",
+    "ind": "装修与工程承包",
+    "initial": "工",
+    "version": "",
+    "data_loc": "SQLite",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T069",
+    "name": "客户触达自动化",
+    "cat": "物流货代 · 客户触达",
+    "desc": "客户触达自动化：询价跟进、客户分层、邮件序列，照着跑不用记。",
+    "gate": "B",
+    "lic": "GPL-3.0",
+    "status": "live",
+    "ind": "物流货代",
+    "initial": "客",
+    "version": "",
+    "data_loc": "MySQL",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T104",
+    "name": "简报制作",
+    "cat": "內容創作 · 簡報製作",
+    "desc": "把讲稿或主题做成可编辑的 PPTX；图形与文字皆原生，可再改。",
+    "gate": "A",
+    "lic": "MIT",
+    "status": "live",
+    "ind": "内容创作",
+    "initial": "簡",
+    "version": "7.1.0",
+    "data_loc": "本機檔案",
+    "install": "python3 scripts/svg_to_pptx.py …",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T105",
+    "name": "PDF转文字",
+    "cat": "通用 · 文件解析",
+    "desc": "扫描 PDF 转 Markdown，保留标题、表格与图序。",
+    "gate": "A",
+    "lic": "Apache-2.0（模型 OpenRAIL-M）",
+    "status": "live",
+    "ind": "通用",
+    "initial": "解",
+    "version": "2.2.1",
+    "data_loc": "本機模型",
+    "install": "pip install marker-pdf && marker_single …",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T106",
+    "name": "工时记录",
+    "cat": "專業服務 · 工時記錄",
+    "desc": "按客户与项目记工时，可导出工时表计费。",
+    "gate": "B",
+    "lic": "AGPL-3.0（代部署、不分發）",
+    "status": "live",
+    "ind": "专业服务",
+    "initial": "工",
+    "version": "2.74.0",
+    "data_loc": "本機 MariaDB",
+    "install": "",
+    "get": {
+      "type": "remote"
+    }
+  },
+  {
+    "id": "T107",
+    "name": "中文光学识别",
+    "cat": "法律合規 · 文字辨識",
+    "desc": "中文票据与表格离线识别，CPU 可跑。",
+    "gate": "A",
+    "lic": "Apache-2.0",
+    "status": "live",
+    "ind": "法律合规",
+    "initial": "辨",
+    "version": "3.8.0",
+    "data_loc": "本機模型",
+    "install": "pip install paddleocr",
+    "get": {
+      "type": "remote"
+    }
   }
- },
- {
-  "id": "T001",
-  "name": "多币种记账",
-  "cat": "跨境贸易 · 收付与对账",
-  "desc": "多币种记账与报表，数据留在本机。",
-  "gate": "A",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "跨境贸易",
-  "initial": "多",
-  "version": "2.2.0",
-  "data_loc": "本机 SQLite",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T093",
-  "name": "静态建站",
-  "cat": "内容创作 · 静态建站",
-  "desc": "静态建站：改 Markdown 即出站，无数据库。",
-  "gate": "A",
-  "lic": "Apache-2.0",
-  "status": "live",
-  "ind": "内容创作",
-  "initial": "静",
-  "version": "0.140.2",
-  "data_loc": "纯文本＋产物目录",
-  "install": "",
-  "get": {
-   "type": "download",
-   "url": "https://drive.google.com/open?id=1FvRMcBlazMVChqJveS4MXimKOJsCJw-v"
-  }
- },
- {
-  "id": "T028",
-  "name": "命令行记账",
-  "cat": "财税记账 · 命令行记账",
-  "desc": "命令行记账，纯文本账本可进 Git，一份文件就是一本账。",
-  "gate": "A",
-  "lic": "GPL-3.0",
-  "status": "live",
-  "ind": "财税记账",
-  "initial": "命",
-  "version": "2.0",
-  "data_loc": "纯文本文件",
-  "install": "",
-  "get": {
-   "type": "download",
-   "url": "https://drive.google.com/open?id=1Xap6ikMkYLAC0fMFv637NLgtu1F4Y_za"
-  }
- },
- {
-  "id": "T086",
-  "name": "本地备份",
-  "cat": "装修与工程承包 · 本机备份",
-  "desc": "本机加密备份，增量、可校验、可还原。",
-  "gate": "A",
-  "lic": "BSD-2-Clause",
-  "status": "live",
-  "ind": "装修与工程承包",
-  "initial": "本",
-  "version": "0.17.3",
-  "data_loc": "加密仓库目录",
-  "install": "",
-  "get": {
-   "type": "download",
-   "url": "https://drive.google.com/open?id=19kXNiQwNT9vba8LVO-kVBG9A2ba6hig3"
-  }
- },
- {
-  "id": "T059",
-  "name": "文件入口",
-  "cat": "地产租赁 · 文件入口",
-  "desc": "文件入口：浏览器里管本机目录，手机也能进。",
-  "gate": "A",
-  "lic": "Apache-2.0",
-  "status": "live",
-  "ind": "地产租赁",
-  "initial": "文",
-  "version": "2.31.2",
-  "data_loc": "本机目录",
-  "install": "",
-  "get": {
-   "type": "download",
-   "url": "https://drive.google.com/open?id=11hKK8FsbHxvUZ8RDCfGm4Rx3oHgdcr_K"
-  }
- },
- {
-  "id": "T037",
-  "name": "文字识别引擎",
-  "cat": "法律合规 · 文字识别",
-  "desc": "文字识别引擎，离线跑，中英混排。",
-  "gate": "A",
-  "lic": "Apache-2.0",
-  "status": "live",
-  "ind": "法律合规",
-  "initial": "文",
-  "version": "5.3.4",
-  "data_loc": "本机模型",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T036",
-  "name": "扫描件加字层",
-  "cat": "法律合规 · 扫描件加文字层",
-  "desc": "给扫描件加文字层，之后可全文检索。",
-  "gate": "A",
-  "lic": "MPL-2.0",
-  "status": "run",
-  "ind": "法律合规",
-  "initial": "扫",
-  "version": "16.9",
-  "data_loc": "PDF 本机",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T002",
-  "name": "PDF 工具箱",
-  "cat": "跨境贸易 · PDF 处理",
-  "desc": "PDF 工具箱：合并、拆分、压缩、加水印、转图。",
-  "gate": "A",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "跨境贸易",
-  "initial": "P",
-  "version": "0.38.0",
-  "data_loc": "本机文件",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T077",
-  "name": "任务看板",
-  "cat": "餐饮零售 · 任务看板",
-  "desc": "任务看板：订单排期、验货、出货一屏看完。",
-  "gate": "A",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "餐饮零售",
-  "initial": "任",
-  "version": "1.2.58",
-  "data_loc": "SQLite",
-  "install": "",
-  "get": {
-   "type": "download",
-   "url": "https://drive.google.com/open?id=1Lf2Q6AAAhKbNzIDAMRDMg6mZDpCe96Lo"
-  }
- },
- {
-  "id": "T003",
-  "name": "文档归档柜",
-  "cat": "跨境贸易 · 单据归档与检索",
-  "desc": "文档归档柜：扫描件自动归档、OCR、打标签。",
-  "gate": "B",
-  "lic": "GPL-3.0",
-  "status": "cand",
-  "ind": "跨境贸易",
-  "initial": "文",
-  "version": "2.14.0",
-  "data_loc": "本机目录＋SQLite",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T025",
-  "name": "公司记账",
-  "cat": "财税记账 · 公司记账",
-  "desc": "中小公司记账与开票，带报表。",
-  "gate": "B",
-  "lic": "GPL-3.0",
-  "status": "live",
-  "ind": "财税记账",
-  "initial": "公",
-  "version": "3.3.3",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T014",
-  "name": "内部知识库",
-  "cat": "专业服务 · 内部知识库",
-  "desc": "内部知识库：手册、SOP、案例集中存放并可搜索。",
-  "gate": "B",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "专业服务",
-  "initial": "内",
-  "version": "26.12",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T030",
-  "name": "开票与收款",
-  "cat": "财税记账 · 开票与收款",
-  "desc": "开票与收款：报价、发票、收款记录一条线。",
-  "gate": "B",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "财税记账",
-  "initial": "开",
-  "version": "1.7.2",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T019",
-  "name": "项目与里程碑",
-  "cat": "专业服务 · 项目与里程碑",
-  "desc": "项目与里程碑：把一个项目拆成阶段并盯住卡点。",
-  "gate": "B",
-  "lic": "AGPL",
-  "status": "live",
-  "ind": "专业服务",
-  "initial": "项",
-  "version": "3.17.0",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T013",
-  "name": "报价与发票",
-  "cat": "专业服务 · 报价与发票",
-  "desc": "报价与发票：客户、报价、发票与收款。",
-  "gate": "B",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "专业服务",
-  "initial": "报",
-  "version": "3.1.4",
-  "data_loc": "SQLite",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T024",
-  "name": "全账与预算",
-  "cat": "财税记账 · 全账与预算",
-  "desc": "全账本、账户与预算，适合一人公司自己管账。",
-  "gate": "B",
-  "lic": "AGPL",
-  "status": "live",
-  "ind": "财税记账",
-  "initial": "全",
-  "version": "6.7.17",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T004",
-  "name": "询盘工单",
-  "cat": "跨境贸易 · 询盘工单",
-  "desc": "共享邮箱转工单：客户询盘进来，自动归档、分派、跟进。",
-  "gate": "B",
-  "lic": "AGPL",
-  "status": "live",
-  "ind": "跨境贸易",
-  "initial": "询",
-  "version": "1.8.255",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T094",
-  "name": "文档站",
-  "cat": "内容创作 · 文档站",
-  "desc": "客户交付文件站：改 Markdown 即出站，产物是纯静态页。",
-  "gate": "A",
-  "lic": "BSD-2-Clause",
-  "status": "live",
-  "ind": "内容创作",
-  "initial": "文",
-  "version": "1.6.1",
-  "data_loc": "纯文本",
-  "install": "",
-  "get": {
-   "type": "download",
-   "url": "https://drive.google.com/open?id=1C358qm3t_2H8ahwkzsvmO9nNdJR9AIj4"
-  }
- },
- {
-  "id": "T100",
-  "name": "极简写作",
-  "cat": "内容创作 · 极简写作",
-  "desc": "写作与发布：一个人一台机器就能出博客与文章页。",
-  "gate": "A",
-  "lic": "AGPL",
-  "status": "live",
-  "ind": "内容创作",
-  "initial": "极",
-  "version": "0.17.3",
-  "data_loc": "SQLite",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T066",
-  "name": "物料与库存",
-  "cat": "物流货代 · 物料与库存",
-  "desc": "物料与库存台账：型号、类别、库位、库存数一处看全，适合备件与盘点。",
-  "gate": "B",
-  "lic": "GPL-3.0",
-  "status": "live",
-  "ind": "物流货代",
-  "initial": "物",
-  "version": "",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T067",
-  "name": "资产与设备",
-  "cat": "物流货代 · 资产与设备",
-  "desc": "资产与设备台账：终端、车辆、工具谁在用、何时保养、何时该换，一处查清。",
-  "gate": "B",
-  "lic": "AGPL",
-  "status": "live",
-  "ind": "物流货代",
-  "initial": "资",
-  "version": "",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T082",
-  "name": "工单与项目",
-  "cat": "装修与工程承包 · 工单与项目",
-  "desc": "工单与项目：施工排期、变更、验收单与资料归档，一条线管到底。",
-  "gate": "B",
-  "lic": "GPL-2.0",
-  "status": "live",
-  "ind": "装修与工程承包",
-  "initial": "工",
-  "version": "",
-  "data_loc": "SQLite",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T069",
-  "name": "客户触达自动化",
-  "cat": "物流货代 · 客户触达",
-  "desc": "客户触达自动化：询价跟进、客户分层、邮件序列，照着跑不用记。",
-  "gate": "B",
-  "lic": "GPL-3.0",
-  "status": "live",
-  "ind": "物流货代",
-  "initial": "客",
-  "version": "",
-  "data_loc": "MySQL",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T104",
-  "name": "简报制作",
-  "cat": "內容創作 · 簡報製作",
-  "desc": "把讲稿或主题做成可编辑的 PPTX；图形与文字皆原生，可再改。",
-  "gate": "A",
-  "lic": "MIT",
-  "status": "live",
-  "ind": "內容創作",
-  "initial": "簡",
-  "version": "7.1.0",
-  "data_loc": "本機檔案",
-  "install": "python3 scripts/svg_to_pptx.py …",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T105",
-  "name": "PDF转文字",
-  "cat": "通用 · 文件解析",
-  "desc": "扫描 PDF 转 Markdown，保留标题、表格与图序。",
-  "gate": "A",
-  "lic": "Apache-2.0（模型 OpenRAIL-M）",
-  "status": "live",
-  "ind": "通用",
-  "initial": "解",
-  "version": "2.2.1",
-  "data_loc": "本機模型",
-  "install": "pip install marker-pdf && marker_single …",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T106",
-  "name": "工时记录",
-  "cat": "專業服務 · 工時記錄",
-  "desc": "按客户与项目记工时，可导出工时表计费。",
-  "gate": "B",
-  "lic": "AGPL-3.0（代部署、不分發）",
-  "status": "live",
-  "ind": "專業服務",
-  "initial": "工",
-  "version": "2.74.0",
-  "data_loc": "本機 MariaDB",
-  "install": "",
-  "get": {
-   "type": "remote"
-  }
- },
- {
-  "id": "T107",
-  "name": "中文光学识别",
-  "cat": "法律合規 · 文字辨識",
-  "desc": "中文票据与表格离线识别，CPU 可跑。",
-  "gate": "A",
-  "lic": "Apache-2.0",
-  "status": "live",
-  "ind": "法律合規",
-  "initial": "辨",
-  "version": "3.8.0",
-  "data_loc": "本機模型",
-  "install": "pip install paddleocr",
-  "get": {
-   "type": "remote"
-  }
- }
-]</script>
+]
+</script>
 <script src="../../assets/resources.js?v=3" defer></script>
 </body>
 </html>
