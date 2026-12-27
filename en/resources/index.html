@@ -62,7 +62,7 @@
     <p><b>Legend</b>: A = single machine, no container · B = needs a database · C = containers or a complex stack. “Delivered” means a cheat-sheet and a verdict card exist, and it ran on a real machine.</p>
     <p>All tools are third-party open-source projects. We provide selection, deployment and documentation only, with no warranty on third-party functionality. Tools and operating support; no representation about the outcome of any application.</p>
     <p>© HARTHELM · 2026</p>
-  <p style="margin-top:6px;opacity:.75">Library build v4 · 2026-12-16 · tools are named by scenario</p>
+  <p style="margin-top:6px;opacity:.75">Library build v5 · 2026-12-27 · tools are named by scenario</p>
 </footer>
 </div>
 
@@ -548,6 +548,149 @@
   "install": "pip install paddleocr",
   "get": {
    "type": "remote"
+  }
+ },
+ {
+  "id": "T108",
+  "name": "Full-text search",
+  "cat": "General · Full-text search",
+  "desc": "Search a whole folder for files containing a keyword at once; search runs locally.",
+  "gate": "A",
+  "lic": "Unlicense（公有領域）",
+  "status": "live",
+  "ind": "General",
+  "initial": "F",
+  "version": "16.0.0",
+  "data_loc": "本機檔案",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip"
+  }
+ },
+ {
+  "id": "T109",
+  "name": "Format converter",
+  "cat": "General · Format converter",
+  "desc": "Convert between Markdown, Word and HTML without redoing the layout.",
+  "gate": "A",
+  "lic": "GPL-2.0-or-later",
+  "status": "live",
+  "ind": "General",
+  "initial": "F",
+  "version": "3.15",
+  "data_loc": "本機檔案",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.zip"
+  }
+ },
+ {
+  "id": "T110",
+  "name": "Typesetting",
+  "cat": "Corporate services · Typesetting",
+  "desc": "Write in plain text and produce an A4 PDF; no manual alignment for proposals and contracts.",
+  "gate": "A",
+  "lic": "Apache-2.0",
+  "status": "live",
+  "ind": "Corporate services",
+  "initial": "T",
+  "version": "0.15.1",
+  "data_loc": "本機檔案",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-pc-windows-msvc.zip"
+  }
+ },
+ {
+  "id": "T111",
+  "name": "File sync",
+  "cat": "General · File sync",
+  "desc": "Keep one folder in sync across two computers, so the latest copy travels with you.",
+  "gate": "A",
+  "lic": "MPL-2.0",
+  "status": "live",
+  "ind": "General",
+  "initial": "F",
+  "version": "2.2.0",
+  "data_loc": "本機檔案",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-windows-amd64-v2.2.0.zip"
+  }
+ },
+ {
+  "id": "T112",
+  "name": "Self-hosted repo",
+  "cat": "Corporate services · Self-hosted repo",
+  "desc": "Keep proposals and contracts in your own repository; every change is versioned and comparable.",
+  "gate": "B",
+  "lic": "MIT",
+  "status": "live",
+  "ind": "Corporate services",
+  "initial": "S",
+  "version": "28.5.0",
+  "data_loc": "本機檔案",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://github.com/go-gitea/gitea/releases/download/v28.5.0/gitea-28.5.0-windows-amd64.exe"
+  }
+ },
+ {
+  "id": "T113",
+  "name": "Uptime monitoring",
+  "cat": "Content creation · Uptime monitoring",
+  "desc": "Watch whether your site is up and when certificates expire, on one screen.",
+  "gate": "B",
+  "lic": "MIT",
+  "status": "live",
+  "ind": "Content creation",
+  "initial": "U",
+  "version": "2.5.13",
+  "data_loc": "本機部署",
+  "install": "",
+  "get": {
+   "type": "remote"
+  }
+ },
+ {
+  "id": "T114",
+  "name": "File encryption",
+  "cat": "General · File encryption",
+  "desc": "Encrypt deliverables before sending; only the private key opens them.",
+  "gate": "A",
+  "lic": "BSD-3-Clause",
+  "status": "live",
+  "ind": "General",
+  "initial": "F",
+  "version": "1.4.0",
+  "data_loc": "本機檔案",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip"
+  }
+ },
+ {
+  "id": "T115",
+  "name": "Delivery signing",
+  "cat": "Legal & compliance · Delivery signing",
+  "desc": "Sign deliverables so the recipient can verify nothing was altered.",
+  "gate": "A",
+  "lic": "ISC",
+  "status": "live",
+  "ind": "Legal & compliance",
+  "initial": "D",
+  "version": "2.0.1",
+  "data_loc": "本機檔案",
+  "install": "",
+  "get": {
+   "type": "download",
+   "url": "https://github.com/jedisct1/minisign/releases/download/2.0.1/minisign-2.0.1-win64.zip"
   }
  }
 ]</script>
