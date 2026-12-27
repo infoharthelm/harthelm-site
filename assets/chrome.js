@@ -173,9 +173,6 @@
   "footer": {
     "hant": {
       "tagline": "WHERE FAMILY FINDS ITS DIRECTION",
-      "entityLabel": "服務合約主體",
-      "entityName": "宜居（國際）控股股份有限公司",
-      "entityEn": "英文法定名稱：HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED",
       "contact": "聯絡我們",
       "quick": "頁面",
       "copy": "© 2026 HARTHELM. All rights reserved.",
@@ -189,9 +186,6 @@
     },
     "hans": {
       "tagline": "WHERE FAMILY FINDS ITS DIRECTION",
-      "entityLabel": "服务合约主体",
-      "entityName": "宜居（国际）控股股份有限公司",
-      "entityEn": "英文法定名称：HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED",
       "contact": "联络我们",
       "quick": "页面",
       "copy": "© 2026 HARTHELM. All rights reserved.",
@@ -205,9 +199,6 @@
     },
     "en": {
       "tagline": "WHERE FAMILY FINDS ITS DIRECTION",
-      "entityLabel": "Contracting entity",
-      "entityName": "宜居（國際）控股股份有限公司",
-      "entityEn": "Contracting entity: HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED (宜居（國際）控股股份有限公司)",
       "contact": "Contact",
       "quick": "Pages",
       "copy": "© 2026 HARTHELM. All rights reserved.",

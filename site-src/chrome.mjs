@@ -213,10 +213,6 @@ function legalDisclaimer(lang) {
 
 export function footer(lang, opts) {
   const legalPage = !!(opts && opts.legal);
-  const entityLines = lang === "en"
-    ? `<p>${esc(t(lang, "foot.entityEn"))}</p>`
-    : `<p>${esc(t(lang, "foot.entityLabel"))}：${esc(t(lang, "foot.entityName"))}</p>
-          <p>${esc(t(lang, "foot.entityEn"))}</p>`;
   const address = esc(ADDRESS[lang]);
   const disclaimer = legalPage ? esc(legalDisclaimer(lang)) : esc(t(lang, "foot.disclaimer"));
   const pages = NAV.map(([route, key]) => {
@@ -232,7 +228,6 @@ export function footer(lang, opts) {
         <div>
           <h2>HARTHELM</h2>
           <p>${esc(t(lang, "foot.tagline"))}</p>
-          ${entityLines}
         </div>
         <div>
           <h3>${esc(t(lang, "foot.contact"))}</h3>
@@ -357,9 +352,6 @@ export function chromeData() {
     const id = lang.id;
     footerStrings[id] = {
       tagline: t(id, "foot.tagline"),
-      entityLabel: t(id, "foot.entityLabel"),
-      entityName: t(id, "foot.entityName"),
-      entityEn: t(id, "foot.entityEn"),
       contact: t(id, "foot.contact"),
       quick: t(id, "foot.quick"),
       copy: t(id, "foot.copy"),

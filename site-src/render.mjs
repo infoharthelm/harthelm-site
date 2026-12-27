@@ -235,9 +235,8 @@ function about(lang) {
       <li>${esc(t(lang, "about.dont3"))}</li>
       <li>${esc(t(lang, "about.dont4"))}</li>
     </ul>
-    <h2>${esc(t(lang, "foot.entityLabel"))}</h2>
-    <p>${esc(t(lang, "foot.entityName"))}</p>
-    <p>${esc(t(lang, "foot.entityEn"))}</p>
+    <h2>${esc(t(lang, "about.brandTitle"))}</h2>
+    <p>HARTHELM</p>
     <p>Email <a href="mailto:office@harthelm.com">office@harthelm.com</a></p>
     <h2>${esc(t(lang, "about.factsTitle"))}</h2>
     <p>${esc(t(lang, "about.factsBody"))}</p>
@@ -633,9 +632,9 @@ const LEGAL = [
     h2: { hant: "我們是誰", hans: "我们是谁", en: "Who we are" },
     p: [
       {
-        hant: "資料使用者是宜居（國際）控股股份有限公司 / HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED（下稱「我們」）。HARTHELM 是我們的服務品牌，不是另一個資料使用者。個人資料主任（亦為新加坡《個人資料保護法》下的資料保護主任）的業務聯絡是 office@harthelm.com。對外電郵只使用這個地址。",
-        hans: "资料使用者是宜居（国际）控股股份有限公司 / HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED（下称「我们」）。HARTHELM 是我们的服务品牌，不是另一个资料使用者。个人资料主任（亦为新加坡《个人资料保护法》下的资料保护主任）的业务联络是 office@harthelm.com。对外电邮只使用这个地址。",
-        en: "The data user is 宜居（國際）控股股份有限公司 / HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED (“we”). HARTHELM is our service brand, not a separate data user. The business contact for the personal data officer, who is also the data protection officer under Singapore’s Personal Data Protection Act, is office@harthelm.com. That is the only email we use publicly.",
+        hant: "本網站由 HARTHELM 營運（下稱「我們」；HARTHELM 為品牌名稱）。個人資料主任（亦為新加坡《個人資料保護法》下的資料保護主任）的業務聯絡是 office@harthelm.com。對外電郵只使用這個地址。",
+        hans: "本网站由 HARTHELM 运营（下称「我们」；HARTHELM 为品牌名称）。个人资料主任（亦为新加坡《个人资料保护法》下的数据保护主任）的业务联络是 office@harthelm.com。对外电邮只使用这个地址。",
+        en: "This website is operated under the HARTHELM brand (“we”). The business contact for the personal data officer, who is also the data protection officer under Singapore’s Personal Data Protection Act, is office@harthelm.com. That is the only email we use publicly.",
       },
     ],
   },
@@ -968,7 +967,6 @@ function validateTree(html, file) {
     throw new Error(file + " still has the draft banner");
   }
   if (!html.includes(PHONE_DISPLAY)) throw new Error(file + " missing phone");
-  if (!html.includes("宜居")) throw new Error(file + " missing entity");
   const videos = html.match(/<video\b[^>]*>/gi) || [];
   for (const tag of videos) {
     if (!/\bcontrols\b/.test(tag)) throw new Error(file + " video missing controls");

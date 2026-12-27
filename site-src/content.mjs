@@ -236,17 +236,7 @@ export const STR = {
     "WHERE FAMILY FINDS ITS DIRECTION",
     "WHERE FAMILY FINDS ITS DIRECTION"
   ),
-  "foot.entityLabel": row("服務合約主體", "服务合约主体", "Contracting entity"),
-  "foot.entityName": row(
-    "宜居（國際）控股股份有限公司",
-    "宜居（国际）控股股份有限公司",
-    "宜居（國際）控股股份有限公司"
-  ),
-  "foot.entityEn": row(
-    "英文法定名稱：HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED",
-    "英文法定名称：HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED",
-    "Contracting entity: HK ESPECIALLY FOR HOME HOLDING SHARES CO., LIMITED (宜居（國際）控股股份有限公司)"
-  ),
+  "about.brandTitle": row("品牌", "品牌", "Brand"),
   "foot.contact": row("聯絡我們", "联络我们", "Contact"),
   "foot.quick": row("頁面", "页面", "Pages"),
   "foot.scenes": row("服務場景說明", "服务场景说明", "Service scenes"),
