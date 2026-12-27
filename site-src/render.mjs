@@ -1103,6 +1103,8 @@ const INDUSTRY_SLUGS = ["trade","corporate-services","accounting","legal","educa
 SITEMAP_ROUTES.push(...INDUSTRY_SLUGS.map((s) => `resources/industry-${s}/index.html`));
 SITEMAP_ROUTES.push("resources/chains/index.html", "resources/delivery/index.html");
 SITEMAP_ROUTES.push("resources/workflows/receipt-to-ledger/index.html");
+SITEMAP_ROUTES.push("resources/workflows/inquiry-to-cash/index.html");
+SITEMAP_ROUTES.push("resources/workflows/content-publishing/index.html");
 
 function sitemapAlternateLinks(route) {
   return LANGS.map((item) => {
