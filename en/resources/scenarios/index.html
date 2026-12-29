@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC scenarios: 28 fixed scenarios across 10 industries | HARTHELM</title>
+<meta name="description" content="28 fixed use scenarios across 10 industries: who uses it, when, which local tools, what you get and the boundary. Maturity: Measured, Composable or In progress.">
+<link rel="canonical" href="https://www.harthelm.com/en/resources/scenarios/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/scenarios/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/scenarios/">
+<link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/scenarios/">
+<link rel="alternate" hreflang="x-default" href="https://www.harthelm.com/resources/scenarios/">
+<link rel="stylesheet" href="/assets/resources.css">
+<style>
+  body{background:#FBFAF7;color:#16232B;margin:0;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;border-bottom:1px solid #E4DED1;font-size:13px}
+  .top b{letter-spacing:.12em} .top a{color:#6C7B86;text-decoration:none} .top a:hover{color:#0E7C66}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#8C9AA4;margin:14px 0 0}
+  .crumb a{color:#6C7B86;text-decoration:none} .crumb b{color:#16232B}
+  .whero{padding:30px 0 6px}
+  .eyebrow{display:inline-block;font-size:11px;letter-spacing:.16em;color:#0E7C66;background:#E9F5F1;border:1px solid #CBE7DE;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  h1{font-size:clamp(24px,3.6vw,34px);line-height:1.25;margin:0 0 12px}
+  .lead{font-size:14.5px;line-height:1.85;color:#55666F;max-width:78ch;margin:0}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+  .stat{background:#fff;border:1px solid #E4DED1;border-radius:12px;padding:10px 16px;min-width:92px}
+  .stat b{display:block;font-size:20px;line-height:1.2}
+  .stat span{font-size:11.5px;color:#6C7B86}
+  .decl{margin:18px 0 0;padding:14px 18px;border:1px solid #D8E9E2;border-radius:12px;background:#F4FAF7;font-size:12.5px;line-height:1.85;color:#3F5360}
+  .decl p{margin:0 0 4px}
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .toc a{font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #E4DED1;color:#3F5360;text-decoration:none}
+  .toc a:hover{border-color:#0E7C66;color:#0E7C66}
+  h2.ind{font-size:20px;margin:34px 0 4px;padding-bottom:8px;border-bottom:1px solid #E4DED1}
+  h2.ind small{font-size:12px;color:#8C9AA4;font-weight:400;margin-left:8px}
+  .ind-lead{font-size:13px;color:#55666F;margin:8px 0 0}
+  .sc{background:#fff;border:1px solid #E4DED1;border-radius:14px;padding:16px 18px;margin:12px 0 0;box-shadow:0 10px 24px -24px rgba(30,42,50,.5)}
+  .sc-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .sc-head h3{margin:0;font-size:16px}
+  .sc-id{font-size:11px;color:#8C9AA4;letter-spacing:.06em}
+  .tag{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:600}
+  .tag.tested{background:#E8F6EF;color:#0B6B4F;border:1px solid #C4E8D8}
+  .tag.ready{background:#EEF3FE;color:#1D4ED8;border:1px solid #D3E0FB}
+  .tag.gap{background:#FDF6E6;color:#8A5A00;border:1px solid #F0E2BE}
+  .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:12px}
+  @media(max-width:760px){.sc-grid{grid-template-columns:1fr}}
+  .kv{font-size:12.5px;line-height:1.7;color:#3F5360}
+  .kv b{color:#6C7B86;font-weight:600;margin-right:6px}
+  .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tools span{font-size:11.5px;padding:3px 9px;border-radius:7px;background:#F7FCFA;border:1px solid #CFE9E1;color:#0B6B4F}
+  .tools span em{font-style:normal;color:#5B8C7B;margin-right:4px}
+  .gapbox{margin:26px 0 0;padding:16px 20px;border:1px solid #F0E2BE;background:#FFFDF6;border-radius:12px}
+  .gapbox h2{font-size:15px;margin:0 0 8px}
+  .gapbox ul{margin:0;padding-left:20px;font-size:12.5px;line-height:1.9;color:#5B4A20}
+  .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+  .cta a.alt{background:#fff;color:#0E7C66;border:1px solid #CFE9E1}
+  footer{margin-top:28px;padding:18px 0 34px;border-top:1px solid #E4DED1;color:#7A8892;font-size:11.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>HARTHELM</b> · OPC scenarios</span><span style="margin-left:auto"><a href="/en/resources/">← Tool library</a></span></div>
+  <nav class="crumb"><a href="/en/">Home</a><span>›</span><a href="/en/tools/">Tools</a><span>›</span><a href="/en/resources/">Tool library</a><span>›</span><b>Scenarios</b></nav>
+  <header class="whero">
+    <div class="eyebrow">OPC · SCENARIOS</div>
+    <h1>10 industries, 28 fixed scenarios</h1>
+    <p class="lead">A single tool does one action; a business chain gets one job done; a scenario answers "given your situation, where do I start". This menu lists fixed scenarios for 10 industries — who uses it, when, which local tools, what you receive and where the boundary is.</p>
+    <div class="stats"><div class="stat"><b>10</b><span>industries</span></div><div class="stat"><b>28</b><span>scenarios</span></div><div class="stat"><b>1</b><span>Measured</span></div><div class="stat"><b>19</b><span>Composable</span></div><div class="stat"><b>8</b><span>In progress</span></div></div>
+    <div class="decl"><p>This is a scenario menu for OPC, not a promise; applicability depends on your actual business and data.</p><p>Maturity: <b>Measured</b> = run end to end with numbers; <b>Composable</b> = every step has a delivered (live) tool but not yet run end to end; <b>In progress</b> = one step is missing and is done by hand or on paper until it exists.</p><p>Numbers: only receipt-to-ledger has measurements (2.74 s per document in the browser app, 1.57 s natively; 3.5 min per document is a manual median estimate); no other row quotes seconds, or it is marked "estimate".</p></div>
+    <nav class="toc" aria-label="industries"><a href="#ind-trade">Cross-border trade</a><a href="#ind-corporate-services">Corporate services</a><a href="#ind-accounting">Accounting & tax</a><a href="#ind-legal">Legal & compliance</a><a href="#ind-education">Education & training</a><a href="#ind-property">Property & leasing</a><a href="#ind-logistics">Logistics & freight</a><a href="#ind-fnb-retail">F&B & retail</a><a href="#ind-contracting">Renovation & contracting</a><a href="#ind-content">Content creation</a></nav>
+  </header>
+  <h2 class="ind" id="ind-trade">Cross-border trade<small>3 scenarios: Measured 1 / Composable 1 / In progress 1</small></h2>
+<p class="ind-lead">The industry with the most documents, enquiries and contracts; receipt-to-ledger is proven here.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">TRADE-01</span><h3>Receipt to ledger</h3><span class="tag tested">Measured</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Owner of a one-person trading company</div>
+    <div class="kv"><b>When</b>After bank slips and supplier invoices arrive each day</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T000</em>Document capture</span><span><em>T001</em>Multi-currency ledger</span><span><em>T028</em>CLI ledger</span></div></div>
+    <div class="kv"><b>Output</b>Bookable CSV + one-page cheat sheet</div>
+    <div class="kv"><b>Boundary</b>Amounts and currencies must be checked by a person before posting; multi-line tables are not preserved</div>
+    <div class="kv"><b>chain</b>Receipt to ledger</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">TRADE-02</span><h3>Inquiry to cash</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Sales assistant at a trading company</div>
+    <div class="kv"><b>When</b>When a new enquiry arrives by platform or email</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T004</em>Inquiry ticketing</span><span><em>T013</em>Quotes & invoices</span><span><em>T030</em>Invoicing & payments</span><span><em>T001</em>Multi-currency ledger</span></div></div>
+    <div class="kv"><b>Output</b>Enquiry ticket, quotation and payment record in one line</div>
+    <div class="kv"><b>Boundary</b>Quote and payment terms need human confirmation; payment counts only when it reaches the bank</div>
+    <div class="kv"><b>chain</b>Inquiry to cash</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">TRADE-03</span><h3>Contract signing</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Owner of a trading company</div>
+    <div class="kv"><b>When</b>When the client confirms a quote and asks for a contract and invoice</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T013</em>Quotes & invoices</span><span><em>T030</em>Invoicing & payments</span><span><em>T110</em>Typesetting</span></div></div>
+    <div class="kv"><b>Output</b>Quotation, draft contract and invoicing data</div>
+    <div class="kv"><b>Boundary</b>Signing is still on paper or via a third party; contract terms must be reviewed by a lawyer or the client</div>
+    <div class="kv"><b>chain</b>Contract signing</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-corporate-services">Corporate services<small>3 scenarios: Measured 0 / Composable 2 / In progress 1</small></h2>
+<p class="ind-lead">Company secretarial work runs on projects, hours and client intake.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CORPSVC-01</span><h3>Client intake</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Assistant at a company secretarial firm</div>
+    <div class="kv"><b>When</b>When clients ask via WhatsApp, email or a web form</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T069</em>Outreach automation</span><span><em>T004</em>Inquiry ticketing</span><span><em>T014</em>Internal wiki</span></div></div>
+    <div class="kv"><b>Output</b>Enquiry ticket + FAQ answers stored in the knowledge base</div>
+    <div class="kv"><b>Boundary</b>Multi-channel messages are not yet collected in one inbox; identity and filing judgements must be reviewed by a licensed person</div>
+    <div class="kv"><b>chain</b>Client intake</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CORPSVC-02</span><h3>Project delivery & timesheet</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Principal of the firm</div>
+    <div class="kv"><b>When</b>When scheduling client projects and billing each week</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T019</em>Projects & milestones</span><span><em>T106</em>Time tracking</span><span><em>T110</em>Typesetting</span></div></div>
+    <div class="kv"><b>Output</b>Milestone board + timesheet exportable by client + typeset proposal</div>
+    <div class="kv"><b>Boundary</b>Billing rules and rates are set by the firm itself; this scenario does not set prices</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CORPSVC-03</span><h3>Proposal typesetting</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Clerk at a secretarial firm</div>
+    <div class="kv"><b>When</b>When a client proposal or service agreement is due</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T110</em>Typesetting</span><span><em>T112</em>Self-hosted repo</span><span><em>T109</em>Format converter</span></div></div>
+    <div class="kv"><b>Output</b>A4 PDF proposal + version history</div>
+    <div class="kv"><b>Boundary</b>Complex tables still need human proofreading; legal wording is subject to the licensed person's review</div>
+    
+  </div>
+</div>
+<h2 class="ind" id="ind-accounting">Accounting & tax<small>3 scenarios: Measured 0 / Composable 2 / In progress 1</small></h2>
+<p class="ind-lead">Books, invoices and reports; the receipt flow borrows the tested cross-border figures.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">ACC-01</span><h3>Receipt & expense posting</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Accounting assistant</div>
+    <div class="kv"><b>When</b>When sorting supplier invoices and staff expense claims each month</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T000</em>Document capture</span><span><em>T028</em>CLI ledger</span><span><em>T025</em>Company ledger</span></div></div>
+    <div class="kv"><b>Output</b>Bookable CSV and voucher list</div>
+    <div class="kv"><b>Boundary</b>Amounts, currencies and tax IDs must be checked by a person before posting; multi-line tables are not preserved</div>
+    <div class="kv"><b>chain</b>Receipt to ledger</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">ACC-02</span><h3>Bookkeeping & invoicing</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Owner of a one-person company</div>
+    <div class="kv"><b>When</b>When invoicing, collecting and reconciling each month</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T025</em>Company ledger</span><span><em>T030</em>Invoicing & payments</span><span><em>T024</em>Full ledger & budget</span></div></div>
+    <div class="kv"><b>Output</b>Invoice and payment records, monthly report</div>
+    <div class="kv"><b>Boundary</b>Tax filings and statutory statements need an accountant; this does not replace an audit</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">ACC-03</span><h3>Management dashboard</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Company owner</div>
+    <div class="kv"><b>When</b>At month end, when looking at cash flow and receivables</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T001</em>Multi-currency ledger</span><span><em>T024</em>Full ledger & budget</span><span><em>T108</em>Full-text search</span></div></div>
+    <div class="kv"><b>Output</b>One-page multi-currency income and expense view exported from existing ledgers</div>
+    <div class="kv"><b>Boundary</b>The view only reads existing ledger data; the 'one screen for the numbers' step is still missing and needs a manual report</div>
+    <div class="kv"><b>chain</b>Management view</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-legal">Legal & compliance<small>3 scenarios: Measured 0 / Composable 2 / In progress 1</small></h2>
+<p class="ind-lead">Scanned contracts, clause search and signing records.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LEGAL-01</span><h3>OCR layer for scanned contracts</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Paralegal at a law firm</div>
+    <div class="kv"><b>When</b>When a scanned contract arrives from a client</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T037</em>OCR engine</span><span><em>T107</em>Chinese OCR</span><span><em>T105</em>PDF to markdown</span></div></div>
+    <div class="kv"><b>Output</b>A searchable text-layer file for the contract</div>
+    <div class="kv"><b>Boundary</b>Recognition is not guaranteed; signature pages and amount clauses must be checked page by page</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LEGAL-02</span><h3>Contract full-text search</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Legal and compliance officer</div>
+    <div class="kv"><b>When</b>When looking up a clause in an old contract</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T108</em>Full-text search</span><span><em>T105</em>PDF to markdown</span><span><em>T037</em>OCR engine</span></div></div>
+    <div class="kv"><b>Output</b>Folder-wide full-text search results with a list of hit files</div>
+    <div class="kv"><b>Boundary</b>Scans without a text layer cannot be found; results must be checked against the clause context by a person</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LEGAL-03</span><h3>Contract signing & delivery proof</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Partner at a law firm</div>
+    <div class="kv"><b>When</b>When a final contract goes out for signature and record</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T115</em>Delivery signing</span><span><em>T114</em>File encryption</span><span><em>T112</em>Self-hosted repo</span></div></div>
+    <div class="kv"><b>Output</b>Encrypted delivery file + signature check code + version history</div>
+    <div class="kv"><b>Boundary</b>E-signature itself is still paper or third-party; a signature only proves the file was not altered, not legal validity</div>
+    <div class="kv"><b>chain</b>Contract signing</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-education">Education & training<small>2 scenarios: Measured 0 / Composable 0 / In progress 2</small></h2>
+<p class="ind-lead">Industry tools are still in preparation; general tools carry the course library for now, all marked in progress.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">EDU-01</span><h3>Course library</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Trainer</div>
+    <div class="kv"><b>When</b>When handouts, cases and SOPs must be kept in one searchable place</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T014</em>Internal wiki</span><span><em>T108</em>Full-text search</span><span><em>T094</em>Docs site</span></div></div>
+    <div class="kv"><b>Output</b>Searchable internal knowledge base + course material site</div>
+    <div class="kv"><b>Boundary</b>The education industry has 0 tools and is marked in preparation; this scenario borrows general and professional-service tools only and is not industry-tested</div>
+    <div class="kv"><b>chain</b>Training delivery</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">EDU-02</span><h3>Handouts & slides</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Teaching assistant at a training school</div>
+    <div class="kv"><b>When</b>Before each course starts, when handouts and slides are due</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T104</em>Slide builder</span><span><em>T110</em>Typesetting</span><span><em>T109</em>Format converter</span></div></div>
+    <div class="kv"><b>Output</b>Editable PPTX slides + A4 handout PDF</div>
+    <div class="kv"><b>Boundary</b>Course content and copyright belong to the trainer; the tools only lay out and convert, they do not generate teaching content</div>
+    <div class="kv"><b>chain</b>Training delivery</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-property">Property & leasing<small>3 scenarios: Measured 0 / Composable 3 / In progress 0</small></h2>
+<p class="ind-lead">Viewing packs, tenancy quotes and listing backups.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">PROPERTY-01</span><h3>Property viewing pack</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Estate agent</div>
+    <div class="kv"><b>When</b>Before taking a client to view flats, when the listing pack is prepared</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T059</em>File access</span><span><em>T111</em>File sync</span><span><em>T114</em>File encryption</span></div></div>
+    <div class="kv"><b>Output</b>A local listing folder openable on a phone + encrypted transfer pack</div>
+    <div class="kv"><b>Boundary</b>No listing system or transaction process is involved; listing facts must be verified by the agent</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">PROPERTY-02</span><h3>Tenancy quote & invoice</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Owner of a small agency</div>
+    <div class="kv"><b>When</b>When landlord and tenant agree on lease terms</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T013</em>Quotes & invoices</span><span><em>T030</em>Invoicing & payments</span><span><em>T110</em>Typesetting</span></div></div>
+    <div class="kv"><b>Output</b>Quotation, draft tenancy and invoice/payment record</div>
+    <div class="kv"><b>Boundary</b>Lease terms need a lawyer's review; rent and deposit follow the signed contract</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">PROPERTY-03</span><h3>Listing docs backup</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Agency assistant</div>
+    <div class="kv"><b>When</b>When backing up listing files and viewing notes each week</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T086</em>Local backup</span><span><em>T111</em>File sync</span><span><em>T114</em>File encryption</span></div></div>
+    <div class="kv"><b>Output</b>A verifiable, restorable encrypted backup store</div>
+    <div class="kv"><b>Boundary</b>Backup keeps data intact only; restore drills must be done by a person regularly</div>
+    
+  </div>
+</div>
+<h2 class="ind" id="ind-logistics">Logistics & freight<small>3 scenarios: Measured 0 / Composable 2 / In progress 1</small></h2>
+<p class="ind-lead">Warehouse and equipment, waybills and rate enquiries.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LOGISTICS-01</span><h3>Warehouse & equipment</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Warehouse supervisor at a freight forwarder</div>
+    <div class="kv"><b>When</b>When counting spare parts and equipment maintenance weekly</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T066</em>Parts & stock</span><span><em>T067</em>Assets & equipment</span><span><em>T082</em>Work orders & projects</span></div></div>
+    <div class="kv"><b>Output</b>Inventory, maintenance and work-order tables that agree with each other</div>
+    <div class="kv"><b>Boundary</b>Counts follow the physical stocktake; costs and unit prices are out of scope</div>
+    <div class="kv"><b>chain</b>Warehouse & equipment</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LOGISTICS-02</span><h3>Waybill & document processing</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Forwarder operations clerk</div>
+    <div class="kv"><b>When</b>When combining bill of lading, invoice and packing list for each shipment</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T002</em>PDF toolkit</span><span><em>T000</em>Document capture</span><span><em>T013</em>Quotes & invoices</span></div></div>
+    <div class="kv"><b>Output</b>A merged PDF document pack + bookable field table</div>
+    <div class="kv"><b>Boundary</b>Waybills and customs data need human checks; customs declaration is handled by a licensed broker</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LOGISTICS-03</span><h3>Rate inquiry follow-up</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Forwarder sales</div>
+    <div class="kv"><b>When</b>When a client asks for a rate on WhatsApp or email</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T069</em>Outreach automation</span><span><em>T004</em>Inquiry ticketing</span><span><em>T014</em>Internal wiki</span></div></div>
+    <div class="kv"><b>Output</b>Rate enquiry ticket, follow-up sequence and FAQ answers</div>
+    <div class="kv"><b>Boundary</b>Rates and space follow the carrier's actual quote; multi-channel messages are not collected in one place</div>
+    <div class="kv"><b>chain</b>Client intake</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-fnb-retail">F&B & retail<small>2 scenarios: Measured 0 / Composable 2 / In progress 0</small></h2>
+<p class="ind-lead">Order boards and purchase receipts; no POS or payments.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">FNB-01</span><h3>Order scheduling board</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Manager of a small restaurant</div>
+    <div class="kv"><b>When</b>When scheduling orders, checking deliveries and shipping each day</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T077</em>Task board</span><span><em>T066</em>Parts & stock</span><span><em>T069</em>Outreach automation</span></div></div>
+    <div class="kv"><b>Output</b>One-screen order and inventory board</div>
+    <div class="kv"><b>Boundary</b>No POS or payment integration; quantities follow the physical check</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">FNB-02</span><h3>Supplier receipt posting</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Restaurant owner</div>
+    <div class="kv"><b>When</b>After closing, when sorting supplier delivery notes</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T000</em>Document capture</span><span><em>T028</em>CLI ledger</span><span><em>T002</em>PDF toolkit</span></div></div>
+    <div class="kv"><b>Output</b>Bookable CSV of purchase receipts</div>
+    <div class="kv"><b>Boundary</b>Amounts and currencies must be checked by a person before posting; multi-line tables are not preserved; not re-tested for this industry</div>
+    <div class="kv"><b>chain</b>Receipt to ledger</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-contracting">Renovation & contracting<small>3 scenarios: Measured 0 / Composable 2 / In progress 1</small></h2>
+<p class="ind-lead">Work orders, quote-to-contract, equipment and materials.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTRACT-01</span><h3>Work orders & acceptance</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Project supervisor at a renovation firm</div>
+    <div class="kv"><b>When</b>When each site starts, changes and is handed over</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T082</em>Work orders & projects</span><span><em>T059</em>File access</span><span><em>T086</em>Local backup</span></div></div>
+    <div class="kv"><b>Output</b>Site schedule, change orders, acceptance forms and document archive</div>
+    <div class="kv"><b>Boundary</b>Quantities and acceptance follow the contract drawings; safety and regulatory duties rest with the contractor</div>
+    <div class="kv"><b>chain</b>Warehouse & equipment</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTRACT-02</span><h3>Quote to contract</h3><span class="tag gap">In progress</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Owner of a renovation firm</div>
+    <div class="kv"><b>When</b>When the client asks for a quote, signs a contract and pays a deposit</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T013</em>Quotes & invoices</span><span><em>T030</em>Invoicing & payments</span><span><em>T110</em>Typesetting</span></div></div>
+    <div class="kv"><b>Output</b>Quotation, draft contract and deposit record</div>
+    <div class="kv"><b>Boundary</b>Signing is still paper or third-party; construction terms need a lawyer's review</div>
+    <div class="kv"><b>chain</b>Contract signing</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTRACT-03</span><h3>Equipment & materials</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Site foreman</div>
+    <div class="kv"><b>When</b>When issuing materials, doing maintenance and stocktaking</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T067</em>Assets & equipment</span><span><em>T066</em>Parts & stock</span><span><em>T082</em>Work orders & projects</span></div></div>
+    <div class="kv"><b>Output</b>A ledger of who has which equipment and where materials are</div>
+    <div class="kv"><b>Boundary</b>Material issue must be signed for; count differences follow the physical stock</div>
+    <div class="kv"><b>chain</b>Warehouse & equipment</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-content">Content creation<small>3 scenarios: Measured 0 / Composable 3 / In progress 0</small></h2>
+<p class="ind-lead">Daily publishing, delivery sites, slides and scripts.</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTENT-01</span><h3>Content daily publishing</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>One-person content studio</div>
+    <div class="kv"><b>When</b>When publishing articles and image cards to the site each week</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T100</em>Minimal writing</span><span><em>T093</em>Static site builder</span><span><em>T113</em>Uptime monitoring</span></div></div>
+    <div class="kv"><b>Output</b>Article pages and image cards on your own static site</div>
+    <div class="kv"><b>Boundary</b>Facts and copyright belong to the author; the three key timings on the content L3 page are unmeasured and must not be quoted as seconds</div>
+    <div class="kv"><b>chain</b>Content to site</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTENT-02</span><h3>Client delivery site</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Freelance designer</div>
+    <div class="kv"><b>When</b>When delivery files and notes must be put online for a client</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T094</em>Docs site</span><span><em>T093</em>Static site builder</span><span><em>T112</em>Self-hosted repo</span></div></div>
+    <div class="kv"><b>Output</b>A pure static delivery site + revision history</div>
+    <div class="kv"><b>Boundary</b>Static sites have no login or permissions; sensitive files must be encrypted first; every change needs a rebuild</div>
+    <div class="kv"><b>chain</b>Content to site</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTENT-03</span><h3>Slides & script</h3><span class="tag ready">Composable</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>Who</b>Content creator</div>
+    <div class="kv"><b>When</b>When turning a script into on-camera slides</div>
+    <div class="kv"><b>Tools</b><div class="tools"><span><em>T104</em>Slide builder</span><span><em>T110</em>Typesetting</span><span><em>T109</em>Format converter</span></div></div>
+    <div class="kv"><b>Output</b>Editable PPTX and A4 script PDF</div>
+    <div class="kv"><b>Boundary</b>Slides must be proofread page by page; image rights are your own responsibility</div>
+    
+  </div>
+</div>
+  <div class="gapbox"><h2>Gaps and pending items</h2><ul><li><b>Signing</b>: signing in contract scenarios is still paper or third-party; delivery signing only proves a file was not altered, it is not e-signature.</li><li><b>Multi-channel inbox</b>: client intake and rate follow-up lack one inbox collecting WhatsApp / email / forms.</li><li><b>Management view</b>: ledgers exist, but the one-screen view of operating numbers is missing.</li><li><b>Education</b>: 0 industry tools (marked in preparation); both scenarios are In progress.</li><li><b>Transitional (not a deliverable)</b>: T003 Document archive cabinet (candidate), T036 Text layer for scans (testing).</li></ul></div>
+  <div class="cta"><div><b>Want to see what these scenarios look like when run?</b><div style="font-size:12px;color:#6C7B86;margin-top:4px">3 self-test cases (receipt posting, trilingual static site, PDF to text) with every number marked measured or estimated.</div></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><a class="" href="/en/resources/cases/">See self-test cases →</a><a class="alt" href="/en/resources/">See the tool library →</a></div></div>
+  <footer><p>Tools are third-party open-source projects; we provide selection, deployment and documentation and do not warrant their functionality or stability. Tools and business support are not a promise of any approval outcome. This table is a scenario menu, not a promise of any result, revenue or approval.</p><p>OPC scenarios v1.0 · 2026-12-29｜28 scenarios｜1 measured (receipt to ledger)｜ HARTHELM｜家舵 · 2026-12-29</p></footer>
+</div>
+</body></html>

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC 應用場景：10 個行業 × 28 個固定場景｜HARTHELM 家舵</title>
+<meta name="description" content="按 10 個行業整理的 28 個固定應用場景：每個場景寫清誰用、什麼時候用、用哪件本機工具、交付什麼與邊界。成熟度分已實測、可組、完善中三檔。">
+<link rel="canonical" href="https://www.harthelm.com/resources/scenarios/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/scenarios/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/scenarios/">
+<link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/scenarios/">
+<link rel="alternate" hreflang="x-default" href="https://www.harthelm.com/resources/scenarios/">
+<link rel="stylesheet" href="/assets/resources.css">
+<style>
+  body{background:#FBFAF7;color:#16232B;margin:0;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;border-bottom:1px solid #E4DED1;font-size:13px}
+  .top b{letter-spacing:.12em} .top a{color:#6C7B86;text-decoration:none} .top a:hover{color:#0E7C66}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#8C9AA4;margin:14px 0 0}
+  .crumb a{color:#6C7B86;text-decoration:none} .crumb b{color:#16232B}
+  .whero{padding:30px 0 6px}
+  .eyebrow{display:inline-block;font-size:11px;letter-spacing:.16em;color:#0E7C66;background:#E9F5F1;border:1px solid #CBE7DE;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  h1{font-size:clamp(24px,3.6vw,34px);line-height:1.25;margin:0 0 12px}
+  .lead{font-size:14.5px;line-height:1.85;color:#55666F;max-width:78ch;margin:0}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+  .stat{background:#fff;border:1px solid #E4DED1;border-radius:12px;padding:10px 16px;min-width:92px}
+  .stat b{display:block;font-size:20px;line-height:1.2}
+  .stat span{font-size:11.5px;color:#6C7B86}
+  .decl{margin:18px 0 0;padding:14px 18px;border:1px solid #D8E9E2;border-radius:12px;background:#F4FAF7;font-size:12.5px;line-height:1.85;color:#3F5360}
+  .decl p{margin:0 0 4px}
+  .toc{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .toc a{font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #E4DED1;color:#3F5360;text-decoration:none}
+  .toc a:hover{border-color:#0E7C66;color:#0E7C66}
+  h2.ind{font-size:20px;margin:34px 0 4px;padding-bottom:8px;border-bottom:1px solid #E4DED1}
+  h2.ind small{font-size:12px;color:#8C9AA4;font-weight:400;margin-left:8px}
+  .ind-lead{font-size:13px;color:#55666F;margin:8px 0 0}
+  .sc{background:#fff;border:1px solid #E4DED1;border-radius:14px;padding:16px 18px;margin:12px 0 0;box-shadow:0 10px 24px -24px rgba(30,42,50,.5)}
+  .sc-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .sc-head h3{margin:0;font-size:16px}
+  .sc-id{font-size:11px;color:#8C9AA4;letter-spacing:.06em}
+  .tag{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:600}
+  .tag.tested{background:#E8F6EF;color:#0B6B4F;border:1px solid #C4E8D8}
+  .tag.ready{background:#EEF3FE;color:#1D4ED8;border:1px solid #D3E0FB}
+  .tag.gap{background:#FDF6E6;color:#8A5A00;border:1px solid #F0E2BE}
+  .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:12px}
+  @media(max-width:760px){.sc-grid{grid-template-columns:1fr}}
+  .kv{font-size:12.5px;line-height:1.7;color:#3F5360}
+  .kv b{color:#6C7B86;font-weight:600;margin-right:6px}
+  .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tools span{font-size:11.5px;padding:3px 9px;border-radius:7px;background:#F7FCFA;border:1px solid #CFE9E1;color:#0B6B4F}
+  .tools span em{font-style:normal;color:#5B8C7B;margin-right:4px}
+  .gapbox{margin:26px 0 0;padding:16px 20px;border:1px solid #F0E2BE;background:#FFFDF6;border-radius:12px}
+  .gapbox h2{font-size:15px;margin:0 0 8px}
+  .gapbox ul{margin:0;padding-left:20px;font-size:12.5px;line-height:1.9;color:#5B4A20}
+  .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+  .cta a.alt{background:#fff;color:#0E7C66;border:1px solid #CFE9E1}
+  footer{margin-top:28px;padding:18px 0 34px;border-top:1px solid #E4DED1;color:#7A8892;font-size:11.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>HARTHELM</b> · OPC 應用場景</span><span style="margin-left:auto"><a href="/resources/">← 工具資源庫</a></span></div>
+  <nav class="crumb"><a href="/">首頁</a><span>›</span><a href="/tools/">工具</a><span>›</span><a href="/resources/">工具資源庫</a><span>›</span><b>應用場景</b></nav>
+  <header class="whero">
+    <div class="eyebrow">OPC · 應用場景</div>
+    <h1>10 個行業，28 個固定應用場景</h1>
+    <p class="lead">單件工具解決一個動作，業務鏈解決一件事，場景回答的是「你這種情況，從哪裡下手」。下表把 10 個行業的固定場景寫成一張菜單：每個場景寫清誰用、什麼時候用、用哪幾件本機工具、交付什麼、邊界在哪。</p>
+    <div class="stats"><div class="stat"><b>10</b><span>行業</span></div><div class="stat"><b>28</b><span>固定場景</span></div><div class="stat"><b>1</b><span>已實測</span></div><div class="stat"><b>19</b><span>可組</span></div><div class="stat"><b>8</b><span>完善中</span></div></div>
+    <div class="decl"><p>這是 OPC 的場景菜單，不是承諾；是否適用要按客戶的實際業務與資料確認。</p><p>成熟度三檔：<b>已實測</b>＝端到端跑過並有數字；<b>可組</b>＝每個環節都有已交付（live）的工具，但未串起來做端到端實測；<b>完善中</b>＝缺一環，補齊前由人工或紙本替代。</p><p>數字口徑：只有「單據入賬」一條有實測（2.74 秒／張瀏覽器小應用、1.57 秒／張本機原生；3.5 分鐘／張為人工中位估算）；其餘條目一律不寫秒數，或標明「推算」。</p></div>
+    <nav class="toc" aria-label="industries"><a href="#ind-trade">跨境貿易</a><a href="#ind-corporate-services">專業服務 · 公司祕書與註冊代理</a><a href="#ind-accounting">財稅記賬</a><a href="#ind-legal">法律合規</a><a href="#ind-education">教育培訓</a><a href="#ind-property">地產租賃</a><a href="#ind-logistics">物流貨代</a><a href="#ind-fnb-retail">餐飲零售</a><a href="#ind-contracting">裝修與工程承包</a><a href="#ind-content">內容創作</a></nav>
+  </header>
+  <h2 class="ind" id="ind-trade">跨境貿易<small>3 個場景：已實測 1／可組 1／完善中 1</small></h2>
+<p class="ind-lead">單據、詢盤與合同最多的行業；單據入賬在此已跑通。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">TRADE-01</span><h3>單據入賬</h3><span class="tag tested">已實測</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>一人貿易公司老闆</div>
+    <div class="kv"><b>什麼時候用</b>每天收到銀行水單與供應商發票之後</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T000</em>文檔提取</span><span><em>T001</em>多幣種記賬</span><span><em>T028</em>命令列記賬</span></div></div>
+    <div class="kv"><b>產出</b>可入賬 CSV＋一張速查卡</div>
+    <div class="kv"><b>邊界</b>金額與幣種入賬前必須人工複核；多行明細表格不保結構</div>
+    <div class="kv"><b>鏈</b>單據入賬閉環</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">TRADE-02</span><h3>詢盤到收款</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>貿易公司業務助理</div>
+    <div class="kv"><b>什麼時候用</b>平台或郵箱收到新客戶詢盤時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T004</em>詢盤工單</span><span><em>T013</em>報價與發票</span><span><em>T030</em>開票與收款</span><span><em>T001</em>多幣種記賬</span></div></div>
+    <div class="kv"><b>產出</b>詢盤工單、報價單與收款記錄一條線</div>
+    <div class="kv"><b>邊界</b>報價條款與付款條件需人工確認；收款以銀行實際到賬為準</div>
+    <div class="kv"><b>鏈</b>詢盤到收款</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">TRADE-03</span><h3>合同簽署</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>貿易公司老闆</div>
+    <div class="kv"><b>什麼時候用</b>客戶確認報價、要簽合同與開票時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T013</em>報價與發票</span><span><em>T030</em>開票與收款</span><span><em>T110</em>排版出稿</span></div></div>
+    <div class="kv"><b>產出</b>報價單、合同稿與開票資料</div>
+    <div class="kv"><b>邊界</b>簽字環節目前靠紙本或第三方；合同條款須律師或客戶確認</div>
+    <div class="kv"><b>鏈</b>合同簽署</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-corporate-services">專業服務 · 公司祕書與註冊代理<small>3 個場景：已實測 0／可組 2／完善中 1</small></h2>
+<p class="ind-lead">公司祕書與註冊代理，靠項目、工時與客戶接待吃飯。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CORPSVC-01</span><h3>客戶接待</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>公司祕書事務所助理</div>
+    <div class="kv"><b>什麼時候用</b>客戶從 WhatsApp、郵箱或表單來問時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T069</em>客戶觸達自動化</span><span><em>T004</em>詢盤工單</span><span><em>T014</em>內部知識庫</span></div></div>
+    <div class="kv"><b>產出</b>詢盤工單＋常見答覆沉澱到知識庫</div>
+    <div class="kv"><b>邊界</b>多渠道訊息尚未收在同一工作台；身分與申報判斷須持牌人覆核</div>
+    <div class="kv"><b>鏈</b>客戶接待</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CORPSVC-02</span><h3>項目交付與工時</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>事務所負責人</div>
+    <div class="kv"><b>什麼時候用</b>每週安排客戶項目進度與計費時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T019</em>專案與里程碑</span><span><em>T106</em>工時記錄</span><span><em>T110</em>排版出稿</span></div></div>
+    <div class="kv"><b>產出</b>里程碑看板＋可按客戶導出的工時表＋排版方案書</div>
+    <div class="kv"><b>邊界</b>工時計費口徑與費率由事務所自定，本場景不代為定價</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CORPSVC-03</span><h3>方案書排版出稿</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>祕書公司文員</div>
+    <div class="kv"><b>什麼時候用</b>要交客戶方案書或服務協議時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T110</em>排版出稿</span><span><em>T112</em>文件版本庫</span><span><em>T109</em>格式轉換</span></div></div>
+    <div class="kv"><b>產出</b>A4 PDF 方案書＋版本記錄</div>
+    <div class="kv"><b>邊界</b>複雜表格版面仍需人工校對；法律文本以持牌人審定為準</div>
+    
+  </div>
+</div>
+<h2 class="ind" id="ind-accounting">財稅記賬<small>3 個場景：已實測 0／可組 2／完善中 1</small></h2>
+<p class="ind-lead">賬、票、報表；單據入賬口徑沿用跨境貿易的實測。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">ACC-01</span><h3>報銷單據入賬</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>財務助理</div>
+    <div class="kv"><b>什麼時候用</b>每月整理供應商發票與員工報銷單時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T000</em>文檔提取</span><span><em>T028</em>命令列記賬</span><span><em>T025</em>公司記賬</span></div></div>
+    <div class="kv"><b>產出</b>可入賬 CSV 與憑證清單</div>
+    <div class="kv"><b>邊界</b>金額、幣種與稅號入賬前必須人工複核；多行明細表格不保結構</div>
+    <div class="kv"><b>鏈</b>單據入賬閉環</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">ACC-02</span><h3>公司記賬與開票</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>一人公司老闆</div>
+    <div class="kv"><b>什麼時候用</b>每月開票、收款與對賬時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T025</em>公司記賬</span><span><em>T030</em>開票與收款</span><span><em>T024</em>全賬與預算</span></div></div>
+    <div class="kv"><b>產出</b>發票與收款記錄、月度報表</div>
+    <div class="kv"><b>邊界</b>稅務申報與法定報表須會計師確認；本場景不替代核數</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">ACC-03</span><h3>經營看板</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>公司老闆</div>
+    <div class="kv"><b>什麼時候用</b>月底想看現金流與應收時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T001</em>多幣種記賬</span><span><em>T024</em>全賬與預算</span><span><em>T108</em>全文搜索</span></div></div>
+    <div class="kv"><b>產出</b>多幣種收支一頁總覽（由既有台賬匯出）</div>
+    <div class="kv"><b>邊界</b>看板只讀既有記賬資料；缺「一屏看懂的經營數字」一環，需人工自製報表</div>
+    <div class="kv"><b>鏈</b>經營看板</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-legal">法律合規<small>3 個場景：已實測 0／可組 2／完善中 1</small></h2>
+<p class="ind-lead">掃描合同、查條款、簽署留證。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LEGAL-01</span><h3>掃描合同加文字層</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>律所助理</div>
+    <div class="kv"><b>什麼時候用</b>收到客戶寄來的掃描合同時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T037</em>文字辨識引擎</span><span><em>T107</em>中文光學辨識</span><span><em>T105</em>PDF轉文字</span></div></div>
+    <div class="kv"><b>產出</b>可檢索的合同文字層檔</div>
+    <div class="kv"><b>邊界</b>識別不保證全對，簽名頁與金額條款須逐頁人工核對</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LEGAL-02</span><h3>合同全文檢索</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>法務合規專員</div>
+    <div class="kv"><b>什麼時候用</b>要查舊合同裡某一條款時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T108</em>全文搜索</span><span><em>T105</em>PDF轉文字</span><span><em>T037</em>文字辨識引擎</span></div></div>
+    <div class="kv"><b>產出</b>資料夾內全文檢索結果與命中檔案清單</div>
+    <div class="kv"><b>邊界</b>未加文字層的掃描件搜不到；檢索結果須人工核對條款上下文</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LEGAL-03</span><h3>合同簽署存證</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>律所合夥人</div>
+    <div class="kv"><b>什麼時候用</b>合同定稿要交客戶簽署與留證時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T115</em>交付簽名</span><span><em>T114</em>文件加密</span><span><em>T112</em>文件版本庫</span></div></div>
+    <div class="kv"><b>產出</b>加密交付檔＋簽名校驗碼＋版本記錄</div>
+    <div class="kv"><b>邊界</b>電子簽名本身仍靠第三方或紙本；簽名只證檔案未被改，不代表法律效力</div>
+    <div class="kv"><b>鏈</b>合同簽署</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-education">教育培訓<small>2 個場景：已實測 0／可組 0／完善中 2</small></h2>
+<p class="ind-lead">行業工具仍在籌備；現時用通用與專業服務工具搭課程資料，全部標完善中。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">EDU-01</span><h3>課程資料庫</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>培訓講師</div>
+    <div class="kv"><b>什麼時候用</b>要把講義、案例與 SOP 集中存放並可搜時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T014</em>內部知識庫</span><span><em>T108</em>全文搜索</span><span><em>T094</em>文件站</span></div></div>
+    <div class="kv"><b>產出</b>可檢索的內部知識庫＋課程資料站</div>
+    <div class="kv"><b>邊界</b>教育培訓行業工具為 0 件，行業頁標「籌備中」；本場景只借用通用與專業服務工具，未做行業實測</div>
+    <div class="kv"><b>鏈</b>培訓交付</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">EDU-02</span><h3>講義與簡報出稿</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>培訓機構助教</div>
+    <div class="kv"><b>什麼時候用</b>每期開課前要出講義與課件時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T104</em>簡報製作</span><span><em>T110</em>排版出稿</span><span><em>T109</em>格式轉換</span></div></div>
+    <div class="kv"><b>產出</b>可編輯 PPTX 課件＋A4 講義 PDF</div>
+    <div class="kv"><b>邊界</b>課程內容與版權由講師負責；工具只做排版與轉換，不生成教學內容</div>
+    <div class="kv"><b>鏈</b>培訓交付</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-property">地產租賃<small>3 個場景：已實測 0／可組 3／完善中 0</small></h2>
+<p class="ind-lead">睇樓資料、租約報價、樓盤備份。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">PROPERTY-01</span><h3>睇樓資料夾</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>地產經紀</div>
+    <div class="kv"><b>什麼時候用</b>帶客睇樓前要整理樓盤資料時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T059</em>檔案入口</span><span><em>T111</em>檔案同步</span><span><em>T114</em>文件加密</span></div></div>
+    <div class="kv"><b>產出</b>手機可開的本機樓盤資料夾＋加密傳送包</div>
+    <div class="kv"><b>邊界</b>不涉及盤源系統或交易流程；樓盤資料須經紀核實</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">PROPERTY-02</span><h3>租約報價與開票</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>小型代理公司老闆</div>
+    <div class="kv"><b>什麼時候用</b>業主與租客談妥租約條款時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T013</em>報價與發票</span><span><em>T030</em>開票與收款</span><span><em>T110</em>排版出稿</span></div></div>
+    <div class="kv"><b>產出</b>報價單、租約稿與發票收款記錄</div>
+    <div class="kv"><b>邊界</b>租約法律條款須律師審閱；租金與押金以實際合約為準</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">PROPERTY-03</span><h3>樓盤文件備份</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>經紀助理</div>
+    <div class="kv"><b>什麼時候用</b>每週要把盤源文件與睇樓記錄備份時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T086</em>本機備份</span><span><em>T111</em>檔案同步</span><span><em>T114</em>文件加密</span></div></div>
+    <div class="kv"><b>產出</b>可校驗、可還原的加密備份倉</div>
+    <div class="kv"><b>邊界</b>備份只保資料完整；恢復演練需人工定期做</div>
+    
+  </div>
+</div>
+<h2 class="ind" id="ind-logistics">物流貨代<small>3 個場景：已實測 0／可組 2／完善中 1</small></h2>
+<p class="ind-lead">倉庫設備、運單單據、詢價跟進。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LOGISTICS-01</span><h3>倉庫與設備</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>貨代倉儲主管</div>
+    <div class="kv"><b>什麼時候用</b>每週盤點備件與設備保養時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T066</em>物料與庫存</span><span><em>T067</em>資產與設備</span><span><em>T082</em>工單與項目</span></div></div>
+    <div class="kv"><b>產出</b>物料庫存、設備保養與工單三表對得上</div>
+    <div class="kv"><b>邊界</b>庫存數量以現場盤點為準；成本與單價不入本場景</div>
+    <div class="kv"><b>鏈</b>倉庫與設備</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LOGISTICS-02</span><h3>運單與單據處理</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>貨代操作員</div>
+    <div class="kv"><b>什麼時候用</b>每票貨要合併提單、發票與裝箱單時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T002</em>PDF 工具箱</span><span><em>T000</em>文檔提取</span><span><em>T013</em>報價與發票</span></div></div>
+    <div class="kv"><b>產出</b>合併歸檔的 PDF 單據包＋可入賬欄位表</div>
+    <div class="kv"><b>邊界</b>提單與報關資料須人工核對；海關申報由持牌報關行負責</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">LOGISTICS-03</span><h3>詢價跟進</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>貨代業務員</div>
+    <div class="kv"><b>什麼時候用</b>客戶在 WhatsApp 或郵箱問運價時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T069</em>客戶觸達自動化</span><span><em>T004</em>詢盤工單</span><span><em>T014</em>內部知識庫</span></div></div>
+    <div class="kv"><b>產出</b>詢價工單、跟進序列與常見答覆沉澱</div>
+    <div class="kv"><b>邊界</b>運價與艙位以承運人實際報價為準；多渠道訊息未收在一處</div>
+    <div class="kv"><b>鏈</b>客戶接待</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-fnb-retail">餐飲零售<small>2 個場景：已實測 0／可組 2／完善中 0</small></h2>
+<p class="ind-lead">排單看板與進貨單據入賬；不接 POS 與支付。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">FNB-01</span><h3>訂單排期看板</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>小型餐廳店長</div>
+    <div class="kv"><b>什麼時候用</b>每天排單、驗貨與出貨時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T077</em>任務看板</span><span><em>T066</em>物料與庫存</span><span><em>T069</em>客戶觸達自動化</span></div></div>
+    <div class="kv"><b>產出</b>一屏看完的訂單與庫存看板</div>
+    <div class="kv"><b>邊界</b>不接 POS 收銀與支付；數量以現場點收為準</div>
+    
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">FNB-02</span><h3>進貨單據入賬</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>餐廳老闆</div>
+    <div class="kv"><b>什麼時候用</b>每晚打烊後整理供應商送貨單時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T000</em>文檔提取</span><span><em>T028</em>命令列記賬</span><span><em>T002</em>PDF 工具箱</span></div></div>
+    <div class="kv"><b>產出</b>進貨單據的可入賬 CSV</div>
+    <div class="kv"><b>邊界</b>金額與幣種入賬前必須人工複核；多行明細表格不保結構；本行業未按此鏈重測</div>
+    <div class="kv"><b>鏈</b>單據入賬閉環</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-contracting">裝修與工程承包<small>3 個場景：已實測 0／可組 2／完善中 1</small></h2>
+<p class="ind-lead">工單驗收、報價到合約、設備物料。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTRACT-01</span><h3>工單與驗收</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>裝修公司項目主管</div>
+    <div class="kv"><b>什麼時候用</b>每個工地開工、變更與驗收時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T082</em>工單與項目</span><span><em>T059</em>檔案入口</span><span><em>T086</em>本機備份</span></div></div>
+    <div class="kv"><b>產出</b>施工排期、變更單、驗收單與資料歸檔</div>
+    <div class="kv"><b>邊界</b>工程數量與驗收標準以合約圖紙為準；安全與法規責任由承建商承擔</div>
+    <div class="kv"><b>鏈</b>倉庫與設備</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTRACT-02</span><h3>報價到合約</h3><span class="tag gap">完善中</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>裝修公司老闆</div>
+    <div class="kv"><b>什麼時候用</b>客戶要報價、簽合約與收訂金時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T013</em>報價與發票</span><span><em>T030</em>開票與收款</span><span><em>T110</em>排版出稿</span></div></div>
+    <div class="kv"><b>產出</b>報價單、合約稿與訂金收款記錄</div>
+    <div class="kv"><b>邊界</b>簽字仍靠紙本或第三方；工程條款須律師審閱</div>
+    <div class="kv"><b>鏈</b>合同簽署</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTRACT-03</span><h3>設備與物料</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>工地管工</div>
+    <div class="kv"><b>什麼時候用</b>領料、保養與盤點時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T067</em>資產與設備</span><span><em>T066</em>物料與庫存</span><span><em>T082</em>工單與項目</span></div></div>
+    <div class="kv"><b>產出</b>設備誰在用、物料在哪的台賬</div>
+    <div class="kv"><b>邊界</b>現場領料須簽收；盤點差異以實物為準</div>
+    <div class="kv"><b>鏈</b>倉庫與設備</div>
+  </div>
+</div>
+<h2 class="ind" id="ind-content">內容創作<small>3 個場景：已實測 0／可組 3／完善中 0</small></h2>
+<p class="ind-lead">內容日更、交付文件站、簡報講稿。</p>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTENT-01</span><h3>內容日更</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>一人內容工作室</div>
+    <div class="kv"><b>什麼時候用</b>每週要出文章與圖卡上站時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T100</em>極簡寫作</span><span><em>T093</em>靜態建站</span><span><em>T113</em>站點監控</span></div></div>
+    <div class="kv"><b>產出</b>文章頁與圖卡上到自家靜態站</div>
+    <div class="kv"><b>邊界</b>內容事實與版權由作者負責；L3 內容日更頁三個關鍵耗時均未實測，不得引用秒數</div>
+    <div class="kv"><b>鏈</b>內容到建站</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTENT-02</span><h3>客戶交付文件站</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>接案設計師</div>
+    <div class="kv"><b>什麼時候用</b>要把交付檔與說明掛上網給客戶時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T094</em>文件站</span><span><em>T093</em>靜態建站</span><span><em>T112</em>文件版本庫</span></div></div>
+    <div class="kv"><b>產出</b>純靜態交付站＋改版記錄</div>
+    <div class="kv"><b>邊界</b>靜態站無登入與權限，敏感檔須先加密；每次改動要重出站</div>
+    <div class="kv"><b>鏈</b>內容到建站</div>
+  </div>
+</div>
+<div class="sc">
+  <div class="sc-head"><span class="sc-id">CONTENT-03</span><h3>簡報與講稿</h3><span class="tag ready">可組</span></div>
+  <div class="sc-grid">
+    <div class="kv"><b>誰用</b>自媒體作者</div>
+    <div class="kv"><b>什麼時候用</b>要把講稿做成上鏡課件時</div>
+    <div class="kv"><b>工具</b><div class="tools"><span><em>T104</em>簡報製作</span><span><em>T110</em>排版出稿</span><span><em>T109</em>格式轉換</span></div></div>
+    <div class="kv"><b>產出</b>可編輯 PPTX 與 A4 講稿 PDF</div>
+    <div class="kv"><b>邊界</b>課件須逐頁人工校對；圖片素材版權自負</div>
+    
+  </div>
+</div>
+  <div class="gapbox"><h2>待補與缺口</h2><ul><li><b>簽字環節</b>：合同簽署相關場景的簽字仍靠紙本或第三方；交付簽名只證檔案未被改，不是電子簽約。</li><li><b>多渠道工作台</b>：客戶接待、詢價跟進兩條場景缺一個把 WhatsApp／郵箱／表單收在一處的工作台。</li><li><b>經營看板</b>：賬有了，但缺「一屏看懂的經營數字」一環。</li><li><b>教育培訓</b>：行業工具 0 件（行業頁標籌備中），兩個場景均為完善中。</li><li><b>過渡方案（不當交付主件）</b>：T003 文件歸檔櫃（候選）、T036 掃描件加字層（試跑中）。</li></ul></div>
+  <div class="cta"><div><b>想看這些場景跑出來是什麼樣？</b><div style="font-size:12px;color:#6C7B86;margin-top:4px">3 則自測案例（單據入賬、三語靜態站、PDF 轉文字），數字全部標明實測或推算。</div></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><a class="" href="/resources/cases/">看自測案例 →</a><a class="alt" href="/resources/">看工具資源庫 →</a></div></div>
+  <footer><p>工具為第三方開源項目，本站提供選型、部署與中文說明，不對第三方軟件功能與穩定性作擔保。工具與經營支持，不構成對任何審批結果的承諾。上表為場景菜單，不構成對結果、收益或審批的任何承諾。</p><p>OPC 應用場景表 v1.0 · 2026-12-29｜場景數 28｜實測數 1（單據入賬）｜ HARTHELM｜家舵 · 2026-12-29</p></footer>
+</div>
+</body></html>

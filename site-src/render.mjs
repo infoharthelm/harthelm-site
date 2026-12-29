@@ -287,20 +287,23 @@ function tools(lang) {
     hant: {
       badge: "OPC 服務",
       title: "工具資源庫：一人公司能直接用的工具",
-      body: "我們把可落地的開源工具逐件實測後收進資源庫，按行業與公司職能分組，並附上落地流程與改造前後的耗時對比。這是 OPC 服務的一部分，可按需單獨了解。",
+      body: "資源庫現有 36 件已實測工具，覆蓋 10 個行業，並有 8 條業務鏈、3 條流程改造與 28 個固定應用場景；另有 3 則自測案例。每件工具標明門檻與許可證，數字分實測與推算。這是 OPC 服務的一部分，可按需單獨了解。",
       cta: "看工具資源庫 →",
+      links: [["resources/index.html", "看工具資源庫 →"], ["resources/scenarios/index.html", "看應用場景 →"], ["resources/cases/index.html", "看自測案例 →"]],
     },
     hans: {
       badge: "OPC 服务",
       title: "工具资源库：一人公司能直接用的工具",
-      body: "我们把可落地的开源工具逐件实测后收进资源库，按行业与公司职能分组，并附上落地流程与改造前后的耗时对比。这是 OPC 服务的一部分，可按需单独了解。",
+      body: "资源库现有 36 件已实测工具，覆盖 10 个行业，并有 8 条业务链、3 条流程改造与 28 个固定应用场景；另有 3 则自测案例。每件工具标明门槛与许可证，数字分实测与推算。这是 OPC 服务的一部分，可按需单独了解。",
       cta: "看工具资源库 →",
+      links: [["resources/index.html", "看工具资源库 →"], ["resources/scenarios/index.html", "看应用场景 →"], ["resources/cases/index.html", "看自测案例 →"]],
     },
     en: {
       badge: "OPC service",
       title: "Tool library: tools a company of one can actually use",
-      body: "Every tool is tested before it enters the library, grouped by industry and business function, with the implementation flow and before/after time comparison. It is part of our OPC service.",
+      body: "The library now holds 36 tested tools across 10 industries, plus 8 business chains, 3 workflow makeovers and 28 fixed scenarios, with 3 self-test cases. Each tool shows its gate and licence; numbers are marked measured or estimated. It is part of our OPC service.",
       cta: "Open the tool library →",
+      links: [["resources/index.html", "Open the tool library →"], ["resources/scenarios/index.html", "See scenarios →"], ["resources/cases/index.html", "See self-test cases →"]],
     },
   };
   const steps = stepGrid([
@@ -351,7 +354,7 @@ function tools(lang) {
       <div class="mark">${esc(RES_POOL[lang].badge)}</div>
       <h2>${esc(RES_POOL[lang].title)}</h2>
       <p class="intro">${esc(RES_POOL[lang].body)}</p>
-      <p style="margin-top:16px"><a class="btn btn-line" href="${esc(urlFor(lang, "resources/index.html"))}">${esc(RES_POOL[lang].cta)}</a></p>
+      <p style="margin-top:16px">${RES_POOL[lang].links.map(([href, label]) => `<a class="btn btn-line" href="${esc(urlFor(lang, href))}">${esc(label)}</a>`).join(" ")}</p>
     </div>
   </section>`;
   return shell(lang, "tools/index.html", "HARTHELM · " + t(lang, "tools.title"), t(lang, "tools.lead"), body);
@@ -1102,6 +1105,7 @@ SITEMAP_ROUTES.push("resources/index.html");
 const INDUSTRY_SLUGS = ["trade","corporate-services","accounting","legal","education","property","logistics","fnb-retail","contracting","content"];
 SITEMAP_ROUTES.push(...INDUSTRY_SLUGS.map((s) => `resources/industry-${s}/index.html`));
 SITEMAP_ROUTES.push("resources/chains/index.html", "resources/delivery/index.html");
+SITEMAP_ROUTES.push("resources/scenarios/index.html", "resources/cases/index.html");
 SITEMAP_ROUTES.push("resources/workflows/receipt-to-ledger/index.html");
 SITEMAP_ROUTES.push("resources/workflows/inquiry-to-cash/index.html");
 SITEMAP_ROUTES.push("resources/workflows/content-publishing/index.html");

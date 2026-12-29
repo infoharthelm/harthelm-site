@@ -66,21 +66,21 @@
   </url>
   <url>
     <loc>https://www.harthelm.com/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/tools/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/tools/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/tools/"/>
   </url>
   <url>
     <loc>https://www.harthelm.com/zh-hans/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/tools/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/tools/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/tools/"/>
   </url>
   <url>
     <loc>https://www.harthelm.com/en/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/tools/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/tools/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/tools/"/>
@@ -255,21 +255,21 @@
   </url>
   <url>
     <loc>https://www.harthelm.com/resources/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/"/>
   </url>
   <url>
     <loc>https://www.harthelm.com/zh-hans/resources/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/"/>
   </url>
   <url>
     <loc>https://www.harthelm.com/en/resources/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/"/>
@@ -525,6 +525,48 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/delivery/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/delivery/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/delivery/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/resources/scenarios/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/scenarios/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/zh-hans/resources/scenarios/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/scenarios/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/en/resources/scenarios/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/scenarios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/scenarios/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/resources/cases/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/cases/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/cases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/cases/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/zh-hans/resources/cases/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/cases/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/cases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/cases/"/>
+  </url>
+  <url>
+    <loc>https://www.harthelm.com/en/resources/cases/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/cases/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/cases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/cases/"/>
   </url>
   <url>
     <loc>https://www.harthelm.com/resources/workflows/receipt-to-ledger/</loc>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC 自测案例（样本）：单据入账、三语静态站、PDF 转文字｜HARTHELM 家舵</title>
+<meta name="description" content="3 则 OPC 自测案例：单据入账、三语静态站、PDF 转文字。每则写清问题、做法、实测或推算的数字、边界与证据；本机自测样本，非客户案例。">
+<link rel="canonical" href="https://www.harthelm.com/zh-hans/resources/cases/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/cases/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/cases/">
+<link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/cases/">
+<link rel="alternate" hreflang="x-default" href="https://www.harthelm.com/resources/cases/">
+<link rel="stylesheet" href="/assets/resources.css">
+<style>
+  body{background:#FBFAF7;color:#16232B;margin:0;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;border-bottom:1px solid #E4DED1;font-size:13px}
+  .top b{letter-spacing:.12em} .top a{color:#6C7B86;text-decoration:none} .top a:hover{color:#0E7C66}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#8C9AA4;margin:14px 0 0}
+  .crumb a{color:#6C7B86;text-decoration:none} .crumb b{color:#16232B}
+  .whero{padding:30px 0 6px}
+  .eyebrow{display:inline-block;font-size:11px;letter-spacing:.16em;color:#0E7C66;background:#E9F5F1;border:1px solid #CBE7DE;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  h1{font-size:clamp(24px,3.6vw,34px);line-height:1.25;margin:0 0 12px}
+  .lead{font-size:14.5px;line-height:1.85;color:#55666F;max-width:76ch;margin:0}
+  .discbox{margin:18px 0 0;padding:13px 18px;border:1px solid #F0E2BE;background:#FFFDF6;border-radius:12px;font-size:12.5px;line-height:1.8;color:#5B4A20}
+  .idx{margin:22px 0 0}
+  .tblwrap{overflow-x:auto;margin:12px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid #E4DED1;border-radius:12px;overflow:hidden}
+  th,td{padding:9px 11px;border-bottom:1px solid #EFEAE0;text-align:left;vertical-align:top;line-height:1.65}
+  th{background:#F6F3EC;font-size:11.5px;color:#5B6C76;font-weight:600}
+  .case{background:#fff;border:1px solid #E4DED1;border-radius:16px;padding:22px 24px;margin:26px 0 0;box-shadow:0 12px 28px -26px rgba(30,42,50,.55)}
+  .case-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}
+  .case-num{font-size:12px;letter-spacing:.1em;color:#0E7C66;background:#E9F5F1;border:1px solid #CBE7DE;border-radius:999px;padding:3px 10px;font-weight:600}
+  .case h2{font-size:19px;margin:8px 0 2px;line-height:1.35}
+  .case h2.sec{font-size:12.5px;letter-spacing:.1em;color:#6C7B86;margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid #EFEAE0}
+  .case p{font-size:13.5px;line-height:1.85;color:#3F5360;margin:0 0 6px}
+  .case ul,.case ol{margin:4px 0 0;padding-left:22px;font-size:13px;line-height:1.85;color:#3F5360}
+  .case li{margin-bottom:3px}
+  .case code{font-size:12px;background:#F6F3EC;border-radius:5px;padding:1px 5px;color:#2F4A5A}
+  .case blockquote.disc{margin:16px 0 0;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
+  .case .disc-fixed{margin-top:16px;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
+  .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+  .cta a.alt{background:#fff;color:#0E7C66;border:1px solid #CFE9E1}
+  footer{margin-top:28px;padding:18px 0 34px;border-top:1px solid #E4DED1;color:#7A8892;font-size:11.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>HARTHELM</b> · OPC 自测案例</span><span style="margin-left:auto"><a href="/zh-hans/resources/">← 工具资源库</a></span></div>
+  <nav class="crumb"><a href="/zh-hans/">首页</a><span>›</span><a href="/zh-hans/tools/">工具</a><span>›</span><a href="/zh-hans/resources/">工具资源库</a><span>›</span><b>自测案例</b></nav>
+  <header class="whero">
+    <div class="eyebrow">OPC · 自测案例（样本）</div>
+    <h1>3 则自测案例：单据入账、三语静态站、PDF 转文字</h1>
+    <p class="lead">这 3 则不是客户案例——是我们在自己的机器上跑出来的样本：解决什么问题、怎么做、数字是多少（实测与推算分开标）、边界在哪、证据是什么。首单之后会换成真实案例。</p>
+    <div class="discbox">本页全部为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div>
+    <div class="idx"><div class="tblwrap"><table><thead><tr><th>编号</th><th>场景</th><th>行业</th><th>成熟度</th><th>核心数字</th><th>页内</th></tr></thead><tbody><tr><td>01</td><td>单据入账</td><td>跨境贸易／财税记账</td><td>已实测</td><td>2.74 秒／张（浏览器小应用）、1.57 秒／张（本机原生）；手工 3.5 分钟／张为估算</td><td><a href="#case-01" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 1 则</a></td></tr><tr><td>02</td><td>三语静态站</td><td>内容创作／专业服务</td><td>已实测（渲染与 sitemap 计数）</td><td>40 页主页面渲染 1.47 秒；sitemap 84 条；三语</td><td><a href="#case-02" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 2 则</a></td></tr><tr><td>03</td><td>扫描 PDF 转可搜索文字</td><td>法律合规／财税记账</td><td>已实测（文字层与 OCR）</td><td>文字层 3 页 2.51 秒；扫描件 3 页 133.58 秒／108.86 秒两轮；冷启动 4.92 秒</td><td><a href="#case-03" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 3 则</a></td></tr></tbody></table></div>
+    <p style="font-size:12px;color:#6C7B86;line-height:1.75;margin-top:8px">使用说明：这 3 则是自测样本，首单后替换为真实案例。数字口径：<b>实测</b>＝当时本机跑出来；<b>估算</b>＝中位或假设值；<b>推算</b>＝按假设算出；<b>假设</b>＝前提。</p></div>
+  </header>
+  <article class="case" id="case-01"><div class="case-head"><span class="case-num">01</span></div>
+<h2>单据入账：一张单据到可入账 CSV</h2>
+<h2 class="sec">一句话场景</h2><p>把每天收到的单据拍照识别成可入账的 CSV，再直接进账本，中途不换系统。</p>
+<h2 class="sec">对象与问题</h2><ul><li>谁：一家小型贸易公司的老板或财务助理。</li><li>多久做一次：每天约二十张单据（银行水单、供应商发票），每月按 22 个工作日假设。</li><li>卡在哪：手工把单据上的日期、金额、币种、对方名称逐项抄进账本；抄错了没人发现，月底对账才暴露；忙的时候先堆着，越堆越多。</li></ul>
+<h2 class="sec">做法</h2><ol><li>收起当天的单据（拍照或导出 PDF），放进同一个文件夹。</li><li>用 <b>T000 文档提取</b>：上传一张图，识别出六个字段，直接出可入账的 CSV。</li><li>用 <b>T001 多币种记账</b>：把 CSV 录入多币种账本，按币种分别记账、出报表。</li><li>用 <b>T028 命令列记账</b>：同一份纯文本账本可在本机命令行核对、纳入版本库，一份文件就是一本账。</li><li>入账前人工看一眼金额与币种；确认后关账。</li></ol>
+<h2 class="sec">数字</h2><div class="tblwrap"><table><thead><tr><th>指标</th><th>改造前</th><th>改造后</th><th>性质</th><th>口径</th></tr></thead><tbody><tr><td>手工抄录</td><td>3.5 分钟／张</td><td>—</td><td>估算</td><td>中位估算，未含排队与被打断（L3 单据入账页 2026-12-12）</td></tr><tr><td>识别（浏览器小应用）</td><td>—</td><td>2.74 秒／张</td><td>实测</td><td>2026-12-12，含首次语言包加载</td></tr><tr><td>识别（本机原生）</td><td>—</td><td>1.57 秒／张</td><td>实测</td><td>2026-12-12，本机原生运行</td></tr><tr><td>每月单据量</td><td>—</td><td>440 张／月</td><td>假设</td><td>20 张 × 22 天</td></tr><tr><td>每月耗时</td><td>约 25.7 小时</td><td>约 0.33 小时</td><td>推算</td><td>按上两行相乘／相除得出；未含核对时间</td></tr></tbody></table></div><p>说明：人工成本项是按假设时薪重算的估算，本稿不列具体金额；识别耗时只对单据识别成立，不代表扫描件 OCR。</p>
+<h2 class="sec">边界</h2><ul><li>金额与币种入账前必须人工复核。</li><li>多行明细表格不保结构（例如一张发票里十几行货品）。</li><li>不写错误率百分比；只讲方向：从「抄错没人发现」变成「入账前必看一眼」。</li></ul>
+<h2 class="sec">证据</h2><ul><li>数字出处：<code>measured_facts_20261229.md</code> 案例 1（L3 单据入账页 2026-12-12）。</li><li>L3 流程页：<code>/resources/workflows/receipt-to-ledger/</code>；浏览器小应用：<code>/app/receipt/</code>。</li><li>相关工具卡：T000 文档提取、T001 多币种记账、T028 命令列记账（tools_36_20261229.csv）。</li></ul>
+<div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
+<article class="case" id="case-02"><div class="case-head"><span class="case-num">02</span></div>
+<h2>三语静态站：改 Markdown 即出站</h2>
+<h2 class="sec">一句话场景</h2><p>同一份公司的网站，繁体、简体、英文三套一起出，没有数据库，改完 Markdown 重新渲染即上线。</p>
+<h2 class="sec">对象与问题</h2><ul><li>谁：我方自己的官网 www.harthelm.com（当 OPC 自测样本用，不是客户站）。</li><li>多久做一次：每次改服务说明、加一页内容、或需要更新三语版本时。</li><li>卡在哪：三套语言要各自维护；动态站要租数据库与插件，升级、备份、被扫描都是成本；页面多了不知道全站有多少页、哪些地址该被收录。</li></ul>
+<h2 class="sec">做法</h2><ol><li>内容写成 Markdown（可用 <b>T100 极简写作</b> 写文章页）；三语各一份，同一路径结构。</li><li>用 <b>T093 静态建站</b>：改 Markdown 即出站，不需要数据库；产物是纯静态文件。</li><li>客户交付类文档用 <b>T094 文件站</b>：同样改 Markdown 即出站，适合单独挂一份交付说明或文档集。</li><li>在本机/云主机执行渲染脚本 <code>node site-src/render.mjs</code>，全站主页面一次生成。</li><li>上传静态产物，<code>/sitemap.xml</code> 自动列出全部 URL；不需要改动数据库。</li></ol>
+<h2 class="sec">数字</h2><div class="tblwrap"><table><thead><tr><th>指标</th><th>改造前</th><th>改造后</th><th>性质</th><th>口径</th></tr></thead><tbody><tr><td>语种</td><td>—</td><td>繁中／简中／英文 三套</td><td>事实</td><td>www.harthelm.com，2026-12-29 实测</td></tr><tr><td>sitemap 条数</td><td>—</td><td>84 条 <code>&lt;loc&gt;</code></td><td>实测</td><td><code>/sitemap.xml</code> 计数，2026-12-29</td></tr><tr><td>数据库</td><td>—</td><td>无（纯静态）</td><td>事实</td><td>站点结构</td></tr><tr><td>全站主页面渲染</td><td>—</td><td>40 页，1.47 秒</td><td>实测</td><td><code>time node site-src/render.mjs</code>，node 26.15.1，云主机；输出 <code>Wrote 40 pages…</code>，real 0m1.471s</td></tr></tbody></table></div><p>说明：84 是 sitemap 的 URL 条数，不是「84 页渲染」；40 是主站脚本渲染的页数，两者不是同一口径。</p>
+<h2 class="sec">边界</h2><ul><li>84 是 sitemap URL 条数，不是「84 页渲染」；与 40 页渲染数不可混写。</li><li>不写「秒开」，也不写任何收录或排名类的承诺（无同条件基线）。</li><li>不写「比 WordPress 快 X%」——没有同条件基线，未测。</li></ul>
+<h2 class="sec">证据</h2><ul><li>数字出处：<code>measured_facts_20261229.md</code> 案例 2。</li><li>站点：www.harthelm.com（2026-12-29 实测）；<code>/sitemap.xml</code> 计数 84 条 <code>&lt;loc&gt;</code>。</li><li>渲染命令：<code>time node site-src/render.mjs</code>（node 26.15.1，云主机）→ <code>Wrote 40 pages…</code>，real 0m1.471s。</li><li>相关工具卡：T093 静态建站（Apache-2.0）、T094 文件站（BSD-2-Clause）。</li></ul>
+<div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
+<article class="case" id="case-03"><div class="case-head"><span class="case-num">03</span></div>
+<h2>扫描 PDF 转可搜索文本</h2>
+<h2 class="sec">一句话场景</h2><p>带文字层的 PDF 几秒钟转成可搜索文本；没有文字层的扫描件走 OCR，慢但能出，适合夜间批量跑。</p>
+<h2 class="sec">对象与问题</h2><ul><li>谁：一家小型会计师事务所或律所的助理（要处理客户寄来的 PDF 与扫描件）。</li><li>多久做一次：每周／每月集中处理一批合同、发票、对账单。</li><li>卡在哪：扫描件只能一页页翻着找；复制文字出来是乱码；要查某个条款或金额，只能靠肉眼；不同格式之间还要手工重排。</li></ul>
+<h2 class="sec">做法</h2><ol><li>用 <b>T105 PDF转文字</b>：扫描 PDF 转成 Markdown，保留标题、表格与图序；带文字层的 PDF 直接抽文字层。</li><li>中文票据类（发票、表格）用 <b>T107 中文光学辨识</b>：离线识别，CPU 可跑。</li><li>中英混排扫描件用 <b>T037 文字辨识引擎</b>：离线跑，中英混排。</li><li>用 <b>T108 全文搜索</b>：整个文件夹一次搜出含关键字的文件。</li><li>结果人工抽检（金额、日期、签名页）。</li></ol>
+<h2 class="sec">数字</h2><div class="tblwrap"><table><thead><tr><th>指标</th><th>改造前</th><th>改造后</th><th>性质</th><th>口径</th></tr></thead><tbody><tr><td>带文字层 PDF 3 页</td><td>—</td><td>1.57／0.49／0.45 秒＝2.51 秒</td><td>实测</td><td>2026-12-12（WIN-OSS-20261212-08），verify.md §五；进程总 9.62 秒</td></tr><tr><td>冷启动到首行</td><td>—</td><td>4.92 秒</td><td>实测</td><td>同上，2026-12-12</td></tr><tr><td>扫描件（无文字层，走 OCR）3 页</td><td>—</td><td>133.58 秒（45.79／43.74／44.05）</td><td>实测</td><td>同上，2026-12-12</td></tr><tr><td>扫描件另一轮 3 页</td><td>—</td><td>108.86 秒</td><td>实测</td><td>同上；两轮均值约 121 秒</td></tr><tr><td>marker（T105）单次转换</td><td>—</td><td>约 3.66 秒</td><td>实测</td><td>2026-12-16 试跑（本机）；CPU、无 GPU、样例 PDF</td></tr><tr><td>marker 含安装计时</td><td>—</td><td>约 1.5 分钟</td><td>实测</td><td>2026-12-16 试跑（本机）</td></tr></tbody></table></div>
+<h2 class="sec">边界</h2><ul><li>扫描件比文字层慢得多（约 40–45 秒／页），只适合夜间或批量跑。</li><li>复杂表格、多栏排版不保结构。</li><li>识别结果不确保全对，须人工抽检；不得把 2.74／1.57 秒说成扫描件速度（那是 T000 单据识别的另一条口径）。</li><li>许可注：T105 的代码是 Apache-2.0，模型权重是 OpenRAIL-M；不要写「完全开源无限制」。</li><li>过渡方案：T036 扫描件加字层在试跑中，只作过渡，不做交付主件。</li></ul>
+<h2 class="sec">证据</h2><ul><li>数字出处：<code>measured_facts_20261229.md</code> 案例 3。</li><li>文字层与扫描件数字：WIN-OSS-20261212-08 <code>verify.md</code> §五（2026-12-12）。</li><li>marker 数字：GROK-TR-05 试跑记录（2026-12-16，本机）。</li></ul>
+<div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
+  <div class="cta"><div><b>这些场景对应哪些行业与场景？</b><div style="font-size:12px;color:#6C7B86;margin-top:4px">10 个行业、28 个固定应用场景，每个场景写清谁用、用哪件工具、成熟度与边界。</div></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><a class="" href="/zh-hans/resources/scenarios/">看应用场景 →</a><a class="alt" href="/zh-hans/resources/">看工具资源库 →</a></div></div>
+  <footer><p>工具为第三方开源项目，本站提供选型、部署与中文说明，不对第三方软件功能与稳定性作担保。工具与经营支持，不构成对任何审批结果的承诺。</p><p>OPC 自测案例 v1.0 · 2026-12-29｜3 则｜全部为自测样本｜ HARTHELM｜家舵 · 2026-12-29</p></footer>
+</div>
+</body></html>

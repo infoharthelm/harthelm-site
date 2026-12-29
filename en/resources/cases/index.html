@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC self-test cases: receipt posting, trilingual static site, PDF to text | HARTHELM</title>
+<meta name="description" content="Three OPC self-test cases: receipt-to-ledger, a trilingual static site and PDF-to-text. Problem, approach, measured or estimated numbers, boundaries and evidence. Self-test samples, not client cases.">
+<link rel="canonical" href="https://www.harthelm.com/en/resources/cases/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/cases/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/cases/">
+<link rel="alternate" hreflang="en" href="https://www.harthelm.com/en/resources/cases/">
+<link rel="alternate" hreflang="x-default" href="https://www.harthelm.com/resources/cases/">
+<link rel="stylesheet" href="/assets/resources.css">
+<style>
+  body{background:#FBFAF7;color:#16232B;margin:0;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;border-bottom:1px solid #E4DED1;font-size:13px}
+  .top b{letter-spacing:.12em} .top a{color:#6C7B86;text-decoration:none} .top a:hover{color:#0E7C66}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#8C9AA4;margin:14px 0 0}
+  .crumb a{color:#6C7B86;text-decoration:none} .crumb b{color:#16232B}
+  .whero{padding:30px 0 6px}
+  .eyebrow{display:inline-block;font-size:11px;letter-spacing:.16em;color:#0E7C66;background:#E9F5F1;border:1px solid #CBE7DE;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+  h1{font-size:clamp(24px,3.6vw,34px);line-height:1.25;margin:0 0 12px}
+  .lead{font-size:14.5px;line-height:1.85;color:#55666F;max-width:76ch;margin:0}
+  .discbox{margin:18px 0 0;padding:13px 18px;border:1px solid #F0E2BE;background:#FFFDF6;border-radius:12px;font-size:12.5px;line-height:1.8;color:#5B4A20}
+  .idx{margin:22px 0 0}
+  .tblwrap{overflow-x:auto;margin:12px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid #E4DED1;border-radius:12px;overflow:hidden}
+  th,td{padding:9px 11px;border-bottom:1px solid #EFEAE0;text-align:left;vertical-align:top;line-height:1.65}
+  th{background:#F6F3EC;font-size:11.5px;color:#5B6C76;font-weight:600}
+  .case{background:#fff;border:1px solid #E4DED1;border-radius:16px;padding:22px 24px;margin:26px 0 0;box-shadow:0 12px 28px -26px rgba(30,42,50,.55)}
+  .case-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}
+  .case-num{font-size:12px;letter-spacing:.1em;color:#0E7C66;background:#E9F5F1;border:1px solid #CBE7DE;border-radius:999px;padding:3px 10px;font-weight:600}
+  .case h2{font-size:19px;margin:8px 0 2px;line-height:1.35}
+  .case h2.sec{font-size:12.5px;letter-spacing:.1em;color:#6C7B86;margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid #EFEAE0}
+  .case p{font-size:13.5px;line-height:1.85;color:#3F5360;margin:0 0 6px}
+  .case ul,.case ol{margin:4px 0 0;padding-left:22px;font-size:13px;line-height:1.85;color:#3F5360}
+  .case li{margin-bottom:3px}
+  .case code{font-size:12px;background:#F6F3EC;border-radius:5px;padding:1px 5px;color:#2F4A5A}
+  .case blockquote.disc{margin:16px 0 0;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
+  .case .disc-fixed{margin-top:16px;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
+  .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+  .cta a.alt{background:#fff;color:#0E7C66;border:1px solid #CFE9E1}
+  footer{margin-top:28px;padding:18px 0 34px;border-top:1px solid #E4DED1;color:#7A8892;font-size:11.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>HARTHELM</b> · OPC self-test cases</span><span style="margin-left:auto"><a href="/en/resources/">← Tool library</a></span></div>
+  <nav class="crumb"><a href="/en/">Home</a><span>›</span><a href="/en/tools/">Tools</a><span>›</span><a href="/en/resources/">Tool library</a><span>›</span><b>Self-test cases</b></nav>
+  <header class="whero">
+    <div class="eyebrow">OPC · SELF-TEST CASES (SAMPLES)</div>
+    <h1>Three self-test cases: receipt posting, trilingual static site, PDF to text</h1>
+    <p class="lead">These are not client cases — they are samples we ran on our own machines: what problem it solves, how it is done, the numbers (measured and estimated listed separately), the boundaries and the evidence. They will be replaced with real cases after the first order.</p>
+    <div class="discbox">All cases on this page are self-test samples run on our own machines, not client cases; figures come from local measurements at the time or estimates with stated assumptions, and do not represent your environment; nothing here is a promise of any result, revenue or approval.</div>
+    <div class="idx"><div class="tblwrap"><table><thead><tr><th>No.</th><th>Scenario</th><th>Industry</th><th>Maturity</th><th>Key numbers</th><th>On page</th></tr></thead><tbody><tr><td>01</td><td>Receipt to ledger</td><td>Cross-border trade / Accounting & tax</td><td>Measured</td><td>2.74 s per document (browser app), 1.57 s natively; manual 3.5 min is an estimate</td><td><a href="#case-01" style="color:#0E7C66;text-decoration:none;font-weight:700">→ Case 1</a></td></tr><tr><td>02</td><td>Trilingual static site</td><td>Content creation / Corporate services</td><td>Measured (render and sitemap counts)</td><td>40 main pages rendered in 1.47 s; sitemap 84 URLs; three languages</td><td><a href="#case-02" style="color:#0E7C66;text-decoration:none;font-weight:700">→ Case 2</a></td></tr><tr><td>03</td><td>Scanned PDF to searchable text</td><td>Legal & compliance / Accounting & tax</td><td>Measured (text layer and OCR)</td><td>Text layer 3 pages 2.51 s; scans 3 pages 133.58 s / 108.86 s across two runs; cold start 4.92 s</td><td><a href="#case-03" style="color:#0E7C66;text-decoration:none;font-weight:700">→ Case 3</a></td></tr></tbody></table></div>
+    <p style="font-size:12px;color:#6C7B86;line-height:1.75;margin-top:8px">How to read: these 3 cases are self-test samples and will be replaced with real cases after the first order. Nature of numbers: <b>Measured</b> = run on our machine at the time; <b>Estimate</b> = median or assumed value; <b>Derived</b> = calculated from assumptions; <b>Assumption</b> = premise.</p></div>
+  </header>
+  <article class="case" id="case-01">
+<div class="case-head"><span class="case-num">01</span></div>
+<h2>Receipt to ledger: from one document to a bookable CSV</h2>
+<h2 class="sec">One-line scenario</h2><p>Photograph the day's documents, turn them into a bookable CSV, and post them straight into the ledger without changing systems.</p>
+<h2 class="sec">Who and what problem</h2><ul><li>Who: the owner or accounting assistant of a small trading company.</li><li>How often: about 20 documents a day (bank slips, supplier invoices), assuming 22 working days a month.</li><li>Pain: copying date, amount, currency and counterparty by hand; mistakes surface only at month-end; paperwork piles up when things get busy.</li></ul>
+<h2 class="sec">How it is done</h2><ol><li>Collect the day's documents (photo or PDF) into one folder.</li><li>Use <b>T000 Document capture</b>: upload an image, six fields are extracted straight into a bookable CSV.</li><li>Use <b>T001 Multi-currency ledger</b>: post the CSV by currency and produce reports.</li><li>Use <b>T028 CLI ledger</b>: the same plain-text ledger can be checked on the command line and kept in version control.</li><li>A person checks amount and currency before posting; then close the day.</li></ol>
+<h2 class="sec">Numbers</h2>
+<div class="tblwrap"><table><thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Nature</th><th>Basis</th></tr></thead><tbody><tr><td>Manual copying</td><td>3.5 min / document</td><td>—</td><td>Estimate</td><td>Median estimate, excludes queuing and interruptions (L3 receipt page, 2026-12-12)</td></tr><tr><td>Recognition (browser app)</td><td>—</td><td>2.74 s / document</td><td>Measured</td><td>2026-12-12, includes first language-pack load</td></tr><tr><td>Recognition (native)</td><td>—</td><td>1.57 s / document</td><td>Measured</td><td>2026-12-12, native run</td></tr><tr><td>Monthly volume</td><td>—</td><td>440 documents / month</td><td>Assumption</td><td>20 × 22 days</td></tr><tr><td>Monthly time</td><td>about 25.7 h</td><td>about 0.33 h</td><td>Derived</td><td>from the two rows above; excludes checking time</td></tr></tbody></table></div>
+<p>Labour-cost figures are estimates and not listed here; the recognition timing covers document recognition only, not scanned OCR.</p>
+<h2 class="sec">Boundaries</h2><ul><li>Amounts and currencies must be checked by a person before posting.</li><li>Multi-line tables are not preserved (for example an invoice with a dozen line items).</li><li>No error-rate percentage is claimed; only the direction: from "a copying mistake nobody notices" to "one look before posting".</li></ul>
+<h2 class="sec">Evidence</h2><ul><li>Source of numbers: <code>measured_facts_20261229.md</code> case 1 (L3 receipt page, 2026-12-12).</li><li>L3 workflow page: <code>/resources/workflows/receipt-to-ledger/</code>; browser app: <code>/app/receipt/</code>.</li><li>Tools: T000 Document capture, T001 Multi-currency ledger, T028 CLI ledger.</li></ul>
+<div class="disc-fixed">This is a self-test sample run on our own machine, not a client case; figures come from local measurements at the time or estimates with stated assumptions, do not represent your environment, and nothing here is a promise of any result, revenue or approval.</div>
+</article>
+<article class="case" id="case-02">
+<div class="case-head"><span class="case-num">02</span></div>
+<h2>Trilingual static site: edit Markdown and publish</h2>
+<h2 class="sec">One-line scenario</h2><p>One company site in Traditional Chinese, Simplified Chinese and English, with no database; edit Markdown, re-render, publish.</p>
+<h2 class="sec">Who and what problem</h2><ul><li>Who: our own site www.harthelm.com (used as an OPC self-test sample, not a client site).</li><li>How often: whenever a service description changes, a page is added, or the three language versions need updating.</li><li>Pain: three language versions to maintain separately; a dynamic site needs a database and plugins, plus upgrades, backups and scanning; hard to know how many pages exist and which URLs should be indexed.</li></ul>
+<h2 class="sec">How it is done</h2><ol><li>Write content in Markdown (use <b>T100 Minimal writing</b> for article pages); one file per language, same path structure.</li><li>Use <b>T093 Static site builder</b>: edit Markdown and the site builds; no database; pure static output.</li><li>Use <b>T094 Docs site</b> for client delivery documents: same Markdown-in, static-out pattern.</li><li>Run <code>node site-src/render.mjs</code> on a local machine or cloud host to generate all main pages in one go.</li><li>Upload the static output; <code>/sitemap.xml</code> lists every URL. No database changes.</li></ol>
+<h2 class="sec">Numbers</h2>
+<div class="tblwrap"><table><thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Nature</th><th>Basis</th></tr></thead><tbody><tr><td>Languages</td><td>—</td><td>Traditional / Simplified / English</td><td>Fact</td><td>www.harthelm.com, measured 2026-12-29</td></tr><tr><td>sitemap entries</td><td>—</td><td>84 <code>&lt;loc&gt;</code></td><td>Measured</td><td><code>/sitemap.xml</code> count, 2026-12-29</td></tr><tr><td>Database</td><td>—</td><td>none (pure static)</td><td>Fact</td><td>site structure</td></tr><tr><td>Main pages render</td><td>—</td><td>40 pages in 1.47 s</td><td>Measured</td><td><code>time node site-src/render.mjs</code>, node 26.15.1, cloud host; output <code>Wrote 40 pages…</code>, real 0m1.471s</td></tr></tbody></table></div>
+<p>84 is the sitemap URL count, not "84 pages rendered"; 40 is the number of main pages the script renders. These are different measures.</p>
+<h2 class="sec">Boundaries</h2><ul><li>84 is the sitemap URL count, not "84 pages rendered"; do not mix it with the 40 rendered pages.</li><li>No "instant load" claim, and no indexing or ranking promise (no like-for-like baseline).</li><li>No "X% faster than WordPress" claim — no like-for-like baseline was measured.</li></ul>
+<h2 class="sec">Evidence</h2><ul><li>Source of numbers: <code>measured_facts_20261229.md</code> case 2.</li><li>Site: www.harthelm.com (measured 2026-12-29); <code>/sitemap.xml</code> count 84 <code>&lt;loc&gt;</code>.</li><li>Render command: <code>time node site-src/render.mjs</code> (node 26.15.1, cloud host) → <code>Wrote 40 pages…</code>, real 0m1.471s.</li><li>Tools: T093 Static site builder (Apache-2.0), T094 Docs site (BSD-2-Clause).</li></ul>
+<div class="disc-fixed">This is a self-test sample run on our own machine, not a client case; figures come from local measurements at the time or estimates with stated assumptions, do not represent your environment, and nothing here is a promise of any result, revenue or approval.</div>
+</article>
+<article class="case" id="case-03">
+<div class="case-head"><span class="case-num">03</span></div>
+<h2>Scanned PDF to searchable text</h2>
+<h2 class="sec">One-line scenario</h2><p>PDFs with a text layer convert in seconds; scans without one go through OCR — slower, but they come out, best left to run overnight in batches.</p>
+<h2 class="sec">Who and what problem</h2><ul><li>Who: an assistant at a small accounting or law firm handling client PDFs and scans.</li><li>How often: a batch of contracts, invoices and statements each week or month.</li><li>Pain: scans can only be paged through by eye; copied text comes out garbled; checking a clause or an amount means reading page by page; different formats need manual reflow.</li></ul>
+<h2 class="sec">How it is done</h2><ol><li>Use <b>T105 PDF to markdown</b>: scanned PDF to Markdown, keeping headings, tables and figure order; text-layer PDFs are read directly.</li><li>For Chinese invoices and forms use <b>T107 Chinese OCR</b>: offline, runs on CPU.</li><li>For mixed Chinese/English scans use <b>T037 OCR engine</b>: offline, mixed Chinese and English.</li><li>Use <b>T108 Full-text search</b>: search a whole folder for a keyword in one pass.</li><li>A person spot-checks the result (amounts, dates, signature pages).</li></ol>
+<h2 class="sec">Numbers</h2>
+<div class="tblwrap"><table><thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Nature</th><th>Basis</th></tr></thead><tbody><tr><td>Text-layer PDF, 3 pages</td><td>—</td><td>1.57 / 0.49 / 0.45 s = 2.51 s</td><td>Measured</td><td>2026-12-12 (WIN-OSS-20261212-08), verify.md §5; process total 9.62 s</td></tr><tr><td>Cold start to first line</td><td>—</td><td>4.92 s</td><td>Measured</td><td>same run, 2026-12-12</td></tr><tr><td>Scanned pages (OCR), 3 pages</td><td>—</td><td>133.58 s (45.79 / 43.74 / 44.05)</td><td>Measured</td><td>same run, 2026-12-12</td></tr><tr><td>Scanned pages, another run</td><td>—</td><td>108.86 s</td><td>Measured</td><td>same source; mean of two runs about 121 s</td></tr><tr><td>marker (T105) single conversion</td><td>—</td><td>about 3.66 s</td><td>Measured</td><td>2026-12-16 trial (local); CPU, no GPU, sample PDF</td></tr><tr><td>marker incl. install timing</td><td>—</td><td>about 1.5 min</td><td>Measured</td><td>2026-12-16 trial (local)</td></tr></tbody></table></div>
+<h2 class="sec">Boundaries</h2><ul><li>Scans are far slower than text-layer PDFs (about 40–45 s per page); best for overnight or batch runs.</li><li>Complex tables and multi-column layouts are not preserved.</li><li>Recognition is not guaranteed; a person must spot-check. Do not quote 2.74 / 1.57 s as scan speed (that is T000 document capture).</li><li>Licence note: T105 code is Apache-2.0, the model weights are OpenRAIL-M; do not write "fully open with no restrictions".</li><li>Transitional: T036 Text layer for scans is still in testing and is not a deliverable.</li></ul>
+<h2 class="sec">Evidence</h2><ul><li>Source of numbers: <code>measured_facts_20261229.md</code> case 3.</li><li>Text-layer and scan figures: WIN-OSS-20261212-08 <code>verify.md</code> §5 (2026-12-12).</li><li>marker figures: GROK-TR-05 trial record (2026-12-16, local machine).</li></ul>
+<div class="disc-fixed">This is a self-test sample run on our own machine, not a client case; figures come from local measurements at the time or estimates with stated assumptions, do not represent your environment, and nothing here is a promise of any result, revenue or approval.</div>
+</article>
+  <div class="cta"><div><b>Which industries and scenarios do these map to?</b><div style="font-size:12px;color:#6C7B86;margin-top:4px">10 industries, 28 fixed scenarios — who uses each, which tools, maturity and boundaries.</div></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><a class="" href="/en/resources/scenarios/">See scenarios →</a><a class="alt" href="/en/resources/">See the tool library →</a></div></div>
+  <footer><p>Tools are third-party open-source projects; we provide selection, deployment and documentation and do not warrant their functionality or stability. Tools and business support are not a promise of any approval outcome.</p><p>OPC self-test cases v1.0 · 2026-12-29｜3 cases｜all self-test samples｜ HARTHELM｜家舵 · 2026-12-29</p></footer>
+</div>
+</body></html>
