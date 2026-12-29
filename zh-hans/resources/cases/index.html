@@ -83,7 +83,7 @@
 <div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
 <article class="case" id="case-03"><div class="case-head"><span class="case-num">03</span></div>
 <h2>扫描 PDF 转可搜索文本</h2>
-<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_03_cover.png" width="1280" height="720" aria-label="操作指引视频 · 87 秒（模拟数据）"><source src="/assets/video/opc/case_03_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 87 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1S5IHql08wo3fpajRdwQHLFLnwIbCcOXD/view" target="_blank" rel="noopener">教学流程 PDF（3 页）→</a></div></div>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_03_cover.png" width="1280" height="720" aria-label="操作指引视频 · 87 秒（模拟数据）"><source src="/assets/video/opc/case_03_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 87 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1LUWXXc5KxkNyh4rj6bYlpuwI3cjLhU4S/view" target="_blank" rel="noopener">教学流程 PDF（3 页）→</a></div></div>
 <h2 class="sec">一句话场景</h2><p>带文字层的 PDF 几秒钟转成可搜索文本；没有文字层的扫描件走 OCR，慢但能出，适合夜间批量跑。</p>
 <h2 class="sec">对象与问题</h2><ul><li>谁：一家小型会计师事务所或律所的助理（要处理客户寄来的 PDF 与扫描件）。</li><li>多久做一次：每周／每月集中处理一批合同、发票、对账单。</li><li>卡在哪：扫描件只能一页页翻着找；复制文字出来是乱码；要查某个条款或金额，只能靠肉眼；不同格式之间还要手工重排。</li></ul>
 <h2 class="sec">做法</h2><ol><li>用 <b>T105 PDF转文字</b>：扫描 PDF 转成 Markdown，保留标题、表格与图序；带文字层的 PDF 直接抽文字层。</li><li>中文票据类（发票、表格）用 <b>T107 中文光学辨识</b>：离线识别，CPU 可跑。</li><li>中英混排扫描件用 <b>T037 文字辨识引擎</b>：离线跑，中英混排。</li><li>用 <b>T108 全文搜索</b>：整个文件夹一次搜出含关键字的文件。</li><li>结果人工抽检（金额、日期、签名页）。</li></ol>
