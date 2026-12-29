@@ -39,6 +39,10 @@
   .case code{font-size:12px;background:#F6F3EC;border-radius:5px;padding:1px 5px;color:#2F4A5A}
   .case blockquote.disc{margin:16px 0 0;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
   .case .disc-fixed{margin-top:16px;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
+  .media-box{margin:14px 0 6px;border:1px solid #E4DED1;border-radius:12px;overflow:hidden;background:#FBFAF7}
+  .media-box video{display:block;width:100%;height:auto;background:#0E1A20}
+  .media-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;font-size:12.5px;color:#5B6C76;border-top:1px solid #E4DED1}
+  .media-row a{margin-left:auto;color:#0E7C66;font-weight:700;text-decoration:none}
   .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
   .cta a.alt{background:#fff;color:#0E7C66;border:1px solid #CFE9E1}
@@ -60,6 +64,7 @@
   <article class="case" id="case-01">
 <div class="case-head"><span class="case-num">01</span></div>
 <h2>Receipt to ledger: from one document to a bookable CSV</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_01_cover.png" width="1280" height="720" aria-label="Walkthrough video · 95 s (simulated data)"><source src="/assets/video/opc/case_01_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>Walkthrough video · 95 s (simulated data)</span><a href="https://drive.google.com/file/d/1XwV1Q1y1ZbWer4ComKtlI2gBqUMJ7aUC/view" target="_blank" rel="noopener">Teaching guide PDF (2 pages) →</a></div></div>
 <h2 class="sec">One-line scenario</h2><p>Photograph the day's documents, turn them into a bookable CSV, and post them straight into the ledger without changing systems.</p>
 <h2 class="sec">Who and what problem</h2><ul><li>Who: the owner or accounting assistant of a small trading company.</li><li>How often: about 20 documents a day (bank slips, supplier invoices), assuming 22 working days a month.</li><li>Pain: copying date, amount, currency and counterparty by hand; mistakes surface only at month-end; paperwork piles up when things get busy.</li></ul>
 <h2 class="sec">How it is done</h2><ol><li>Collect the day's documents (photo or PDF) into one folder.</li><li>Use <b>T000 Document capture</b>: upload an image, six fields are extracted straight into a bookable CSV.</li><li>Use <b>T001 Multi-currency ledger</b>: post the CSV by currency and produce reports.</li><li>Use <b>T028 CLI ledger</b>: the same plain-text ledger can be checked on the command line and kept in version control.</li><li>A person checks amount and currency before posting; then close the day.</li></ol>
@@ -73,6 +78,7 @@
 <article class="case" id="case-02">
 <div class="case-head"><span class="case-num">02</span></div>
 <h2>Trilingual static site: edit Markdown and publish</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_02_cover.png" width="1280" height="720" aria-label="Walkthrough video · 95 s (simulated data)"><source src="/assets/video/opc/case_02_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>Walkthrough video · 95 s (simulated data)</span><a href="https://drive.google.com/file/d/1Q1IC72nbekuH1zYs795KGcVyl06XKmSR/view" target="_blank" rel="noopener">Teaching guide PDF (3 pages) →</a></div></div>
 <h2 class="sec">One-line scenario</h2><p>One company site in Traditional Chinese, Simplified Chinese and English, with no database; edit Markdown, re-render, publish.</p>
 <h2 class="sec">Who and what problem</h2><ul><li>Who: our own site www.harthelm.com (used as an OPC self-test sample, not a client site).</li><li>How often: whenever a service description changes, a page is added, or the three language versions need updating.</li><li>Pain: three language versions to maintain separately; a dynamic site needs a database and plugins, plus upgrades, backups and scanning; hard to know how many pages exist and which URLs should be indexed.</li></ul>
 <h2 class="sec">How it is done</h2><ol><li>Write content in Markdown (use <b>T100 Minimal writing</b> for article pages); one file per language, same path structure.</li><li>Use <b>T093 Static site builder</b>: edit Markdown and the site builds; no database; pure static output.</li><li>Use <b>T094 Docs site</b> for client delivery documents: same Markdown-in, static-out pattern.</li><li>Run <code>node site-src/render.mjs</code> on a local machine or cloud host to generate all main pages in one go.</li><li>Upload the static output; <code>/sitemap.xml</code> lists every URL. No database changes.</li></ol>
@@ -86,6 +92,7 @@
 <article class="case" id="case-03">
 <div class="case-head"><span class="case-num">03</span></div>
 <h2>Scanned PDF to searchable text</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_03_cover.png" width="1280" height="720" aria-label="Walkthrough video · 87 s (simulated data)"><source src="/assets/video/opc/case_03_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>Walkthrough video · 87 s (simulated data)</span><a href="https://drive.google.com/file/d/1S5IHql08wo3fpajRdwQHLFLnwIbCcOXD/view" target="_blank" rel="noopener">Teaching guide PDF (3 pages) →</a></div></div>
 <h2 class="sec">One-line scenario</h2><p>PDFs with a text layer convert in seconds; scans without one go through OCR — slower, but they come out, best left to run overnight in batches.</p>
 <h2 class="sec">Who and what problem</h2><ul><li>Who: an assistant at a small accounting or law firm handling client PDFs and scans.</li><li>How often: a batch of contracts, invoices and statements each week or month.</li><li>Pain: scans can only be paged through by eye; copied text comes out garbled; checking a clause or an amount means reading page by page; different formats need manual reflow.</li></ul>
 <h2 class="sec">How it is done</h2><ol><li>Use <b>T105 PDF to markdown</b>: scanned PDF to Markdown, keeping headings, tables and figure order; text-layer PDFs are read directly.</li><li>For Chinese invoices and forms use <b>T107 Chinese OCR</b>: offline, runs on CPU.</li><li>For mixed Chinese/English scans use <b>T037 OCR engine</b>: offline, mixed Chinese and English.</li><li>Use <b>T108 Full-text search</b>: search a whole folder for a keyword in one pass.</li><li>A person spot-checks the result (amounts, dates, signature pages).</li></ol>

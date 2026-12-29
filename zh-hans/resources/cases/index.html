@@ -39,6 +39,10 @@
   .case code{font-size:12px;background:#F6F3EC;border-radius:5px;padding:1px 5px;color:#2F4A5A}
   .case blockquote.disc{margin:16px 0 0;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
   .case .disc-fixed{margin-top:16px;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
+  .media-box{margin:14px 0 6px;border:1px solid #E4DED1;border-radius:12px;overflow:hidden;background:#FBFAF7}
+  .media-box video{display:block;width:100%;height:auto;background:#0E1A20}
+  .media-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;font-size:12.5px;color:#5B6C76;border-top:1px solid #E4DED1}
+  .media-row a{margin-left:auto;color:#0E7C66;font-weight:700;text-decoration:none}
   .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
   .cta a.alt{background:#fff;color:#0E7C66;border:1px solid #CFE9E1}
@@ -59,6 +63,7 @@
   </header>
   <article class="case" id="case-01"><div class="case-head"><span class="case-num">01</span></div>
 <h2>单据入账：一张单据到可入账 CSV</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_01_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_01_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1XwV1Q1y1ZbWer4ComKtlI2gBqUMJ7aUC/view" target="_blank" rel="noopener">教学流程 PDF（2 页）→</a></div></div>
 <h2 class="sec">一句话场景</h2><p>把每天收到的单据拍照识别成可入账的 CSV，再直接进账本，中途不换系统。</p>
 <h2 class="sec">对象与问题</h2><ul><li>谁：一家小型贸易公司的老板或财务助理。</li><li>多久做一次：每天约二十张单据（银行水单、供应商发票），每月按 22 个工作日假设。</li><li>卡在哪：手工把单据上的日期、金额、币种、对方名称逐项抄进账本；抄错了没人发现，月底对账才暴露；忙的时候先堆着，越堆越多。</li></ul>
 <h2 class="sec">做法</h2><ol><li>收起当天的单据（拍照或导出 PDF），放进同一个文件夹。</li><li>用 <b>T000 文档提取</b>：上传一张图，识别出六个字段，直接出可入账的 CSV。</li><li>用 <b>T001 多币种记账</b>：把 CSV 录入多币种账本，按币种分别记账、出报表。</li><li>用 <b>T028 命令列记账</b>：同一份纯文本账本可在本机命令行核对、纳入版本库，一份文件就是一本账。</li><li>入账前人工看一眼金额与币种；确认后关账。</li></ol>
@@ -68,6 +73,7 @@
 <div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
 <article class="case" id="case-02"><div class="case-head"><span class="case-num">02</span></div>
 <h2>三语静态站：改 Markdown 即出站</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_02_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_02_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1Q1IC72nbekuH1zYs795KGcVyl06XKmSR/view" target="_blank" rel="noopener">教学流程 PDF（3 页）→</a></div></div>
 <h2 class="sec">一句话场景</h2><p>同一份公司的网站，繁体、简体、英文三套一起出，没有数据库，改完 Markdown 重新渲染即上线。</p>
 <h2 class="sec">对象与问题</h2><ul><li>谁：我方自己的官网 www.harthelm.com（当 OPC 自测样本用，不是客户站）。</li><li>多久做一次：每次改服务说明、加一页内容、或需要更新三语版本时。</li><li>卡在哪：三套语言要各自维护；动态站要租数据库与插件，升级、备份、被扫描都是成本；页面多了不知道全站有多少页、哪些地址该被收录。</li></ul>
 <h2 class="sec">做法</h2><ol><li>内容写成 Markdown（可用 <b>T100 极简写作</b> 写文章页）；三语各一份，同一路径结构。</li><li>用 <b>T093 静态建站</b>：改 Markdown 即出站，不需要数据库；产物是纯静态文件。</li><li>客户交付类文档用 <b>T094 文件站</b>：同样改 Markdown 即出站，适合单独挂一份交付说明或文档集。</li><li>在本机/云主机执行渲染脚本 <code>node site-src/render.mjs</code>，全站主页面一次生成。</li><li>上传静态产物，<code>/sitemap.xml</code> 自动列出全部 URL；不需要改动数据库。</li></ol>
@@ -77,6 +83,7 @@
 <div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
 <article class="case" id="case-03"><div class="case-head"><span class="case-num">03</span></div>
 <h2>扫描 PDF 转可搜索文本</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_03_cover.png" width="1280" height="720" aria-label="操作指引视频 · 87 秒（模拟数据）"><source src="/assets/video/opc/case_03_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 87 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1S5IHql08wo3fpajRdwQHLFLnwIbCcOXD/view" target="_blank" rel="noopener">教学流程 PDF（3 页）→</a></div></div>
 <h2 class="sec">一句话场景</h2><p>带文字层的 PDF 几秒钟转成可搜索文本；没有文字层的扫描件走 OCR，慢但能出，适合夜间批量跑。</p>
 <h2 class="sec">对象与问题</h2><ul><li>谁：一家小型会计师事务所或律所的助理（要处理客户寄来的 PDF 与扫描件）。</li><li>多久做一次：每周／每月集中处理一批合同、发票、对账单。</li><li>卡在哪：扫描件只能一页页翻着找；复制文字出来是乱码；要查某个条款或金额，只能靠肉眼；不同格式之间还要手工重排。</li></ul>
 <h2 class="sec">做法</h2><ol><li>用 <b>T105 PDF转文字</b>：扫描 PDF 转成 Markdown，保留标题、表格与图序；带文字层的 PDF 直接抽文字层。</li><li>中文票据类（发票、表格）用 <b>T107 中文光学辨识</b>：离线识别，CPU 可跑。</li><li>中英混排扫描件用 <b>T037 文字辨识引擎</b>：离线跑，中英混排。</li><li>用 <b>T108 全文搜索</b>：整个文件夹一次搜出含关键字的文件。</li><li>结果人工抽检（金额、日期、签名页）。</li></ol>

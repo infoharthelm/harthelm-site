@@ -39,6 +39,10 @@
   .case code{font-size:12px;background:#F6F3EC;border-radius:5px;padding:1px 5px;color:#2F4A5A}
   .case blockquote.disc{margin:16px 0 0;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
   .case .disc-fixed{margin-top:16px;padding:10px 14px;border-left:3px solid #C9A45C;background:#FBFAF7;font-size:12px;line-height:1.75;color:#5B6C76}
+  .media-box{margin:14px 0 6px;border:1px solid #E4DED1;border-radius:12px;overflow:hidden;background:#FBFAF7}
+  .media-box video{display:block;width:100%;height:auto;background:#0E1A20}
+  .media-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;font-size:12.5px;color:#5B6C76;border-top:1px solid #E4DED1}
+  .media-row a{margin-left:auto;color:#0E7C66;font-weight:700;text-decoration:none}
   .cta{margin:28px 0 0;padding:20px;border-radius:14px;border:1px solid #D8E9E2;background:linear-gradient(100deg,#F0F9F5,#FFFDF6);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .cta a{padding:10px 18px;border-radius:9px;background:#0E7C66;color:#fff;font-weight:700;font-size:13px;text-decoration:none}
   .cta a.alt{background:#fff;color:#0E7C66;border:1px solid #CFE9E1}
@@ -59,6 +63,7 @@
   </header>
   <article class="case" id="case-01"><div class="case-head"><span class="case-num">01</span></div>
 <h2>單據入賬：一張單據到可入賬 CSV</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_01_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_01_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1XwV1Q1y1ZbWer4ComKtlI2gBqUMJ7aUC/view" target="_blank" rel="noopener">教学流程 PDF（2 页）→</a></div></div>
 <h2 class="sec">一句話場景</h2><p>把每天收到的單據拍照識別成可入賬的 CSV，再直接進賬本，中途不換系統。</p>
 <h2 class="sec">對象與問題</h2><ul><li>誰：一家小型貿易公司的老闆或財務助理。</li><li>多久做一次：每天約二十張單據（銀行水單、供應商發票），每月按 22 個工作日假設。</li><li>卡在哪：手工把單據上的日期、金額、幣種、對方名稱逐項抄進賬本；抄錯了沒人發現，月底對賬才暴露；忙的時候先堆着，越堆越多。</li></ul>
 <h2 class="sec">做法</h2><ol><li>收起當天的單據（拍照或導出 PDF），放進同一個文件夾。</li><li>用 <b>T000 文檔提取</b>：上傳一張圖，識別出六個字段，直接出可入賬的 CSV。</li><li>用 <b>T001 多幣種記賬</b>：把 CSV 錄入多幣種賬本，按幣種分別記賬、出報表。</li><li>用 <b>T028 命令列記賬</b>：同一份純文本賬本可在本機命令行核對、納入版本庫，一份文件就是一本賬。</li><li>入賬前人工看一眼金額與幣種；確認後關賬。</li></ol>
@@ -70,6 +75,7 @@
 <div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
 <article class="case" id="case-02"><div class="case-head"><span class="case-num">02</span></div>
 <h2>三語靜態站：改 Markdown 即出站</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_02_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_02_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1Q1IC72nbekuH1zYs795KGcVyl06XKmSR/view" target="_blank" rel="noopener">教学流程 PDF（3 页）→</a></div></div>
 <h2 class="sec">一句話場景</h2><p>同一份公司的網站，繁體、簡體、英文三套一起出，沒有數據庫，改完 Markdown 重新渲染即上線。</p>
 <h2 class="sec">對象與問題</h2><ul><li>誰：我方自己的官網 www.harthelm.com（當 OPC 自測樣本用，不是客户站）。</li><li>多久做一次：每次改服務説明、加一頁內容、或需要更新三語版本時。</li><li>卡在哪：三套語言要各自維護；動態站要租數據庫與插件，升級、備份、被掃描都是成本；頁面多了不知道全站有多少頁、哪些地址該被收錄。</li></ul>
 <h2 class="sec">做法</h2><ol><li>內容寫成 Markdown（可用 <b>T100 極簡寫作</b> 寫文章頁）；三語各一份，同一路徑結構。</li><li>用 <b>T093 靜態建站</b>：改 Markdown 即出站，不需要數據庫；產物是純靜態文件。</li><li>客户交付類文檔用 <b>T094 文件站</b>：同樣改 Markdown 即出站，適合單獨掛一份交付説明或文檔集。</li><li>在本機/雲主機執行渲染腳本 <code>node site-src/render.mjs</code>，全站主頁面一次生成。</li><li>上傳靜態產物，<code>/sitemap.xml</code> 自動列出全部 URL；不需要改動數據庫。</li></ol>
@@ -81,6 +87,7 @@
 <div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div></article>
 <article class="case" id="case-03"><div class="case-head"><span class="case-num">03</span></div>
 <h2>掃描 PDF 轉可搜索文本</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_03_cover.png" width="1280" height="720" aria-label="操作指引视频 · 87 秒（模拟数据）"><source src="/assets/video/opc/case_03_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 87 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1S5IHql08wo3fpajRdwQHLFLnwIbCcOXD/view" target="_blank" rel="noopener">教学流程 PDF（3 页）→</a></div></div>
 <h2 class="sec">一句話場景</h2><p>帶文字層的 PDF 幾秒鐘轉成可搜索文本；沒有文字層的掃描件走 OCR，慢但能出，適合夜間批量跑。</p>
 <h2 class="sec">對象與問題</h2><ul><li>誰：一家小型會計師事務所或律所的助理（要處理客户寄來的 PDF 與掃描件）。</li><li>多久做一次：每週／每月集中處理一批合同、發票、對賬單。</li><li>卡在哪：掃描件只能一頁頁翻着找；複製文字出來是亂碼；要查某個條款或金額，只能靠肉眼；不同格式之間還要手工重排。</li></ul>
 <h2 class="sec">做法</h2><ol><li>用 <b>T105 PDF轉文字</b>：掃描 PDF 轉成 Markdown，保留標題、表格與圖序；帶文字層的 PDF 直接抽文字層。</li><li>中文票據類（發票、表格）用 <b>T107 中文光學辨識</b>：離線識別，CPU 可跑。</li><li>中英混排掃描件用 <b>T037 文字辨識引擎</b>：離線跑，中英混排。</li><li>用 <b>T108 全文搜索</b>：整個文件夾一次搜出含關鍵字的文件。</li><li>結果人工抽檢（金額、日期、簽名頁）。</li></ol>
