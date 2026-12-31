@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OPC 自测案例（样本）8 则：单据入账、三语静态站、PDF 转文字等｜HARTHELM 家舵</title>
-<meta name="description" content="8 则 OPC 自测案例（单据入账、三语静态站、PDF 转文字、合同检索、睇楼资料夹、交付文件站、运单单据包、订单看板）。每则写清问题、做法、数字、边界与证据；本机自测样本，非客户案例。">
+<title>OPC 自测案例（样本）12 则：单据入账、三语静态站、PDF 转文字等｜HARTHELM 家舵</title>
+<meta name="description" content="12 则 OPC 自测案例（单据入账、三语静态站、PDF 转文字、合同检索、睇楼资料夹、交付文件站、运单单据包、订单看板、方案书排版、报销入账、课程资料库、工单验收）。每则写清问题、做法、数字、边界与证据；本机自测样本，非客户案例。">
 <link rel="canonical" href="https://www.harthelm.com/zh-hans/resources/cases/">
 <link rel="alternate" hreflang="zh-Hant" href="https://www.harthelm.com/resources/cases/">
 <link rel="alternate" hreflang="zh-Hans" href="https://www.harthelm.com/zh-hans/resources/cases/">
@@ -55,11 +55,11 @@
   <nav class="crumb"><a href="/zh-hans/">首页</a><span>›</span><a href="/zh-hans/tools/">工具</a><span>›</span><a href="/zh-hans/resources/">工具资源库</a><span>›</span><b>自测案例</b></nav>
   <header class="whero">
     <div class="eyebrow">OPC · 自测案例（样本）</div>
-    <h1>8 则自测案例：从单据入账到订单看板</h1>
-    <p class="lead">这 8 则不是客户案例——是我们在自己的机器上跑出来的样本：解决什么问题、怎么做、数字是多少（实测与推算分开标）、边界在哪、证据是什么。首单之后会换成真实案例。</p>
+    <h1>12 则自测案例：从单据入账到工单验收</h1>
+    <p class="lead">这 12 则不是客户案例——是我们在自己的机器上跑出来的样本：解决什么问题、怎么做、数字是多少（实测与推算分开标）、边界在哪、证据是什么。首单之后会换成真实案例。</p>
     <div class="discbox">本页全部为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div>
-    <div class="idx"><div class="tblwrap"><table><thead><tr><th>编号</th><th>场景</th><th>行业</th><th>成熟度</th><th>核心数字</th><th>页内</th></tr></thead><tbody><tr><td>01</td><td>单据入账</td><td>跨境贸易／财税记账</td><td>已实测</td><td>2.74 秒／张（浏览器小应用）、1.57 秒／张（本机原生）；手工 3.5 分钟／张为估算</td><td><a href="#case-01" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 1 则</a></td></tr><tr><td>02</td><td>三语静态站</td><td>内容创作／专业服务</td><td>已实测（渲染与 sitemap 计数）</td><td>40 页主页面渲染 1.47 秒；sitemap 84 条；三语</td><td><a href="#case-02" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 2 则</a></td></tr><tr><td>03</td><td>扫描 PDF 转可搜索文字</td><td>法律合规／财税记账</td><td>已实测（文字层与 OCR）</td><td>文字层 3 页 2.51 秒；扫描件 3 页 133.58 秒／108.86 秒两轮；冷启动 4.92 秒</td><td><a href="#case-03" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 3 则</a></td></tr><tr><td>04</td><td>合同全文检索</td><td>法律合规</td><td>已实测</td><td>0.031 / 0.034 / 0.017 秒（搜 付款／违约金／期限，共 9 行）</td><td><a href="#case-04" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 4 则</a></td></tr><tr><td>05</td><td>睇楼资料夹</td><td>地产租赁</td><td>可组</td><td>本机服务约 2 秒起；打开楼盘与新增记录 <1 秒</td><td><a href="#case-05" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 5 则</a></td></tr><tr><td>06</td><td>客户交付文件站</td><td>内容创作</td><td>可组</td><td>MkDocs --strict 0.31 秒（进程 1.44 秒），4 页</td><td><a href="#case-06" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 6 则</a></td></tr><tr><td>07</td><td>运单与单据处理</td><td>物流货代</td><td>可组</td><td>合并 3 页 0.55 秒；拆 1 页 <0.1 秒</td><td><a href="#case-07" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 7 则</a></td></tr><tr><td>08</td><td>订单排期看板</td><td>餐饮零售</td><td>可组</td><td>5 张卡建卡每张约 1 秒；列分布 2／2／1</td><td><a href="#case-08" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 8 则</a></td></tr></tbody></table></div>
-    <p style="font-size:12px;color:#6C7B86;line-height:1.75;margin-top:8px">使用说明：这 8 则是自测样本，首单后替换为真实案例。数字口径：<b>实测</b>＝当时本机跑出来；<b>估算</b>＝中位或假设值；<b>推算</b>＝按假设算出；<b>假设</b>＝前提。</p></div>
+    <div class="idx"><div class="tblwrap"><table><thead><tr><th>编号</th><th>场景</th><th>行业</th><th>成熟度</th><th>核心数字</th><th>页内</th></tr></thead><tbody><tr><td>01</td><td>单据入账</td><td>跨境贸易／财税记账</td><td>已实测</td><td>2.74 秒／张（浏览器小应用）、1.57 秒／张（本机原生）；手工 3.5 分钟／张为估算</td><td><a href="#case-01" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 1 则</a></td></tr><tr><td>02</td><td>三语静态站</td><td>内容创作／专业服务</td><td>已实测（渲染与 sitemap 计数）</td><td>40 页主页面渲染 1.47 秒；sitemap 84 条；三语</td><td><a href="#case-02" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 2 则</a></td></tr><tr><td>03</td><td>扫描 PDF 转可搜索文字</td><td>法律合规／财税记账</td><td>已实测（文字层与 OCR）</td><td>文字层 3 页 2.51 秒；扫描件 3 页 133.58 秒／108.86 秒两轮；冷启动 4.92 秒</td><td><a href="#case-03" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 3 则</a></td></tr><tr><td>04</td><td>合同全文检索</td><td>法律合规</td><td>已实测</td><td>0.031 / 0.034 / 0.017 秒（搜 付款／违约金／期限，共 9 行）</td><td><a href="#case-04" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 4 则</a></td></tr><tr><td>05</td><td>睇楼资料夹</td><td>地产租赁</td><td>可组</td><td>本机服务约 2 秒起；打开楼盘与新增记录 <1 秒</td><td><a href="#case-05" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 5 则</a></td></tr><tr><td>06</td><td>客户交付文件站</td><td>内容创作</td><td>可组</td><td>MkDocs --strict 0.31 秒（进程 1.44 秒），4 页</td><td><a href="#case-06" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 6 则</a></td></tr><tr><td>07</td><td>运单与单据处理</td><td>物流货代</td><td>可组</td><td>合并 3 页 0.55 秒；拆 1 页 <0.1 秒</td><td><a href="#case-07" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 7 则</a></td></tr><tr><td>08</td><td>订单排期看板</td><td>餐饮零售</td><td>可组</td><td>5 张卡建卡每张约 1 秒；列分布 2／2／1</td><td><a href="#case-08" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 8 则</a></td></tr><tr><td>09</td><td>方案书排版出稿</td><td>专业服务</td><td>已实测</td><td>Typst compile 0.412 秒；A4 1 页 133,927 B</td><td><a href="#case-09" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 9 则</a></td></tr><tr><td>10</td><td>报销单据入账</td><td>财税记账</td><td>已实测</td><td>bal 0.20 秒／register 0.16 秒；6 笔、支出 HK$1,064.50</td><td><a href="#case-10" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 10 则</a></td></tr><tr><td>11</td><td>课程资料库</td><td>教育培训</td><td>已实测</td><td>MkDocs --strict 0.22 秒（进程 1.06 秒）；rg 0.057／0.020 秒</td><td><a href="#case-11" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 11 则</a></td></tr><tr><td>12</td><td>工单与验收</td><td>装修与工程承包</td><td>已实测</td><td>restic backup 0.77 秒；restore 0.72 秒；SHA256 一致</td><td><a href="#case-12" style="color:#0E7C66;text-decoration:none;font-weight:700">→ 第 12 则</a></td></tr></tbody></table></div>
+    <p style="font-size:12px;color:#6C7B86;line-height:1.75;margin-top:8px">使用说明：这 12 则是自测样本，首单后替换为真实案例。数字口径：<b>实测</b>＝当时本机跑出来；<b>估算</b>＝中位或假设值；<b>推算</b>＝按假设算出；<b>假设</b>＝前提。</p></div>
   </header>
   <article class="case" id="case-01"><div class="case-head"><span class="case-num">01</span></div>
 <h2>单据入账：一张单据到可入账 CSV</h2>
@@ -159,7 +159,62 @@
 <h2 class="sec">证据</h2><ul><li>证据：&lt;code&gt;run/run_log.md&lt;/code&gt;；样本＝5 单模拟订单 CSV（虚构）。</li></ul>
 <div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div>
 </article>
+<article class="case" id="case-09">
+<div class="case-head"><span class="case-num">09</span></div>
+<h2>方案书排版出稿：Markdown 方案书用 Typst 排成 A4 PDF</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_09_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_09_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1v1bsCyaKPhk4xdURCHvInaXwmc57I6z3/view" target="_blank" rel="noopener">教学流程 PDF（2 页）→</a></div></div>
+<h2 class="sec">一句话场景</h2><p>把 Markdown 写的方案书用 Typst 排成 A4 PDF：标题、版本号行、表格原样保留，改一个字重编即可。</p>
+<h2 class="sec">对象与问题</h2><ul><li>谁：公司秘书或顾问，要给客户出方案书 PDF。</li><li>多久一次：每个客户一份。</li><li>卡在哪：Word 排版靠手工调，改一个字全篇重排，格式容易走样。</li></ul>
+<h2 class="sec">做法</h2><ol><li>复制需求与方案书 md 到 in/（虚构客户 澄湾物业管理）。</li><li>用 md2typst.py 把 Markdown 转 Typst（标题／列表／表格／引用块）。</li><li>用 T110 排版引擎（Typst v0.15.1）：<code>typst compile 方案书_v0.1.typ 方案书_v0.1.pdf</code>。</li><li>把 PDF 渲染成 PNG 核对标题、版本号行与表格；版式不对改模板重编。</li></ol>
+<h2 class="sec">数字</h2>
+<div class="tblwrap"><table><thead><tr><th>指标</th><th>改造前</th><th>改造后</th><th>性质</th><th>口径</th></tr></thead><tbody><tr><td>md → typ（自写脚本）</td><td>—</td><td>&lt;0.1 秒</td><td>实测</td><td>本轮 2026-12-30，Windows 机；输出 typ 2,185 B</td></tr><tr><td>Typst compile</td><td>—</td><td>0.412 秒</td><td>实测</td><td>A4 1 页，133,927 B</td></tr><tr><td>渲染 PNG 核对</td><td>—</td><td>约 0.7 秒</td><td>实测</td><td>1310×1853，标题／版本行／3 张表齐全</td></tr></tbody></table></div>
+<p>本机无 pandoc（T109 可选未跑），md→typst 用自写 30 行转换脚本；原稿 W3／W4 两行只有 2 列，转换器补空单元格，未改原文。</p>
+<h2 class="sec">边界</h2><ul><li>版式以 Typst 模板为准，复杂版式仍需人工调。</li><li>输出是 PDF，不是可编辑 Word；内容须人工校对，不替代法律或财务审阅。</li></ul>
+<h2 class="sec">证据</h2><ul><li>证据：&lt;code&gt;run/run_log.md&lt;/code&gt;（本轮实测）；样本＝虚构客户需求与方案书 md。</li></ul>
+<div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div>
+</article>
+<article class="case" id="case-10">
+<div class="case-head"><span class="case-num">10</span></div>
+<h2>报销单据入账：报销单 CSV 转成 hledger 文本账簿，一条命令看汇总</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_10_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_10_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1n_9jEjsErgz_vMqiePu50I1MWv3lsfVg/view" target="_blank" rel="noopener">教学流程 PDF（2 页）→</a></div></div>
+<h2 class="sec">一句话场景</h2><p>把一份报销单 CSV 转成 hledger 文本账簿，一条命令看科目汇总（bal）、一条看逐笔明细（register）。</p>
+<h2 class="sec">对象与问题</h2><ul><li>谁：小公司的出纳或会计。</li><li>多久一次：每月报销。</li><li>卡在哪：Excel 报销单要手抄进账簿，科目靠人记，月末对不上。</li></ul>
+<h2 class="sec">做法</h2><ol><li>复制报销单 CSV、科目对照、收据图到 in/（虚构 6 笔，HKD）。</li><li>按科目对照表把 CSV 转成 hledger journal。</li><li>用 T028 命令行记账（hledger 2.0.3）：<code>hledger -f 2026-12.journal bal --tree -N</code> 看科目汇总。</li><li><code>hledger register</code> 看逐笔明细；<code>hledger check</code> 校验无报错。</li></ol>
+<h2 class="sec">数字</h2>
+<div class="tblwrap"><table><thead><tr><th>指标</th><th>改造前</th><th>改造后</th><th>性质</th><th>口径</th></tr></thead><tbody><tr><td>bal 科目汇总</td><td>—</td><td>0.20 秒</td><td>实测</td><td>本轮 2026-12-30；支出 1,064.50 HKD，5 个科目</td></tr><tr><td>register 逐笔明细</td><td>—</td><td>0.16 秒</td><td>实测</td><td>6 笔</td></tr><tr><td>hledger check</td><td>—</td><td>—</td><td>实测</td><td>rc=0 无报错</td></tr></tbody></table></div>
+<p>Windows 下 hledger 按系统编码（GBK）读文件，UTF-8 journal 报解码错，改存 GBK 后正常；hledger 2.0.3 无 --date-format 参数。</p>
+<h2 class="sec">边界</h2><ul><li>科目归类按对照表，须人工确认；原始凭证仍要留存。</li><li>不做出账审计与报税申报；金额以凭证为准。</li></ul>
+<h2 class="sec">证据</h2><ul><li>证据：&lt;code&gt;run/run_log.md&lt;/code&gt;（本轮实测）；样本＝6 笔虚构报销 CSV 与收据图。</li></ul>
+<div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div>
+</article>
+<article class="case" id="case-11">
+<div class="case-head"><span class="case-num">11</span></div>
+<h2>课程资料库：讲义变资料站，ripgrep 一秒搜出概念在哪一页</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_11_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_11_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1bxbR8Sy9XuDzsNzSCJekS2iAX2yjiDnu/view" target="_blank" rel="noopener">教学流程 PDF（2 页）→</a></div></div>
+<h2 class="sec">一句话场景</h2><p>用 MkDocs 把两篇讲义和一份讲师备课 SOP 变成一个课程资料站，再用 ripgrep 一秒搜出某个概念在哪一页。</p>
+<h2 class="sec">对象与问题</h2><ul><li>谁：培训机构的教务或讲师。</li><li>多久一次：每门课上线或改版。</li><li>卡在哪：讲义散在 Word 和聊天里，学员找不到最新版；搜一个概念要逐份翻。</li></ul>
+<h2 class="sec">做法</h2><ol><li>复制 3 份讲义到 docs/，另写 index.md 作首页。</li><li>写 mkdocs.yml（站名与导航）。</li><li>用 T094 文件站（MkDocs）：<code>python -m mkdocs build --strict -d site</code>。</li><li>本地起 http.server 逐页看；用 T108 全文搜索（ripgrep）<code>rg -n 报价 .</code> 看命中行。</li></ol>
+<h2 class="sec">数字</h2>
+<div class="tblwrap"><table><thead><tr><th>指标</th><th>改造前</th><th>改造后</th><th>性质</th><th>口径</th></tr></thead><tbody><tr><td>MkDocs --strict</td><td>—</td><td>0.22 秒（进程 1.06 秒）</td><td>实测</td><td>本轮 2026-12-30，Windows，Python 3.12；4 页</td></tr><tr><td>rg 搜「报价」</td><td>—</td><td>0.057 秒</td><td>实测</td><td>3 行</td></tr><tr><td>rg 搜「付款」</td><td>—</td><td>0.020 秒</td><td>实测</td><td>5 行</td></tr></tbody></table></div>
+<h2 class="sec">边界</h2><ul><li>静态站没有登录与权限，敏感讲义先加密。</li><li>不含托管与域名；搜索只覆盖文本文档。</li></ul>
+<h2 class="sec">证据</h2><ul><li>证据：&lt;code&gt;run/run_log.md&lt;/code&gt;（本轮实测）；样本＝2 篇虚构课程讲义＋讲师备课 SOP。</li></ul>
+<div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div>
+</article>
+<article class="case" id="case-12">
+<div class="case-head"><span class="case-num">12</span></div>
+<h2>工单与验收：单据按日期归档，restic 备份可校验、可还原</h2>
+<div class="media-box"><video controls preload="none" poster="/assets/video/opc/case_12_cover.png" width="1280" height="720" aria-label="操作指引视频 · 95 秒（模拟数据）"><source src="/assets/video/opc/case_12_guide_720p.mp4" type="video/mp4"></video><div class="media-row"><span>操作指引视频 · 95 秒（模拟数据）</span><a href="https://drive.google.com/file/d/1wo0UjZSdyLHBN4SqdxlFBjzDx7IilU4S/view" target="_blank" rel="noopener">教学流程 PDF（2 页）→</a></div></div>
+<h2 class="sec">一句话场景</h2><p>把每天的工程变更单与验收单归档到日期目录，用浏览器能看，再用 restic 备份成可校验、可还原的快照。</p>
+<h2 class="sec">对象与问题</h2><ul><li>谁：装修或工程承包商的项目助理。</li><li>多久一次：每天、每个工地。</li><li>卡在哪：变更单与验收单放在手机里找不回；出了问题说不清当时验了什么。</li></ul>
+<h2 class="sec">做法</h2><ol><li>建 work\2026-12-29\，放入工程变更单与验收单。</li><li>用 T059 文件入口（File Browser v2.63.23）起本地服务 127.0.0.1:8083，浏览器登录查看。</li><li>用 T086 本机备份（restic 0.20.0）：<code>restic init</code>；<code>restic -r repo backup work\2026-12-29 --tag opc-2026-12-29</code>。</li><li><code>restic snapshots</code> 看快照；<code>restic restore</code> 还原单个文件并核 SHA256。</li></ol>
+<h2 class="sec">数字</h2>
+<div class="tblwrap"><table><thead><tr><th>指标</th><th>改造前</th><th>改造后</th><th>性质</th><th>口径</th></tr></thead><tbody><tr><td>restic init</td><td>—</td><td>2.26 秒</td><td>实测</td><td>本轮 2026-12-30，Windows 机</td></tr><tr><td>restic backup</td><td>—</td><td>0.77 秒</td><td>实测</td><td>1 个快照，746 B</td></tr><tr><td>restic restore 单文件</td><td>—</td><td>0.72 秒</td><td>实测</td><td>还原 407 B，SHA256 与原文件一致</td></tr></tbody></table></div>
+<p>restic 还原绝对路径时按原路径层级落在 restored\D\opc-cases3\… 下（restic 行为），已核对内容与 SHA256 一致。</p>
+<h2 class="sec">边界</h2><ul><li>本机演示（127.0.0.1:8083），不设公网访问。</li><li>备份密码只放环境变量，不入库；不替代合同与法律文件。</li></ul>
+<h2 class="sec">证据</h2><ul><li>证据：&lt;code&gt;run/run_log.md&lt;/code&gt;（本轮实测）；样本＝虚构工程变更单与验收单各一张。</li></ul>
+<div class="disc-fixed">本则为本机自测样本，不是客户案例；数据来自当时本机实测或写明假设的估算，不代表你的环境；不构成对结果、收益或审批的任何承诺。</div>
+</article>
   <div class="cta"><div><b>这些场景对应哪些行业与场景？</b><div style="font-size:12px;color:#6C7B86;margin-top:4px">10 个行业、28 个固定应用场景，每个场景写清谁用、用哪件工具、成熟度与边界。</div></div><div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><a class="" href="/zh-hans/resources/scenarios/">看应用场景 →</a><a class="alt" href="/zh-hans/resources/">看工具资源库 →</a></div></div>
-  <footer><p>工具为第三方开源项目，本站提供选型、部署与中文说明，不对第三方软件功能与稳定性作担保。工具与经营支持，不构成对任何审批结果的承诺。</p><p>OPC 自测案例 v1.1 · 2026-12-29｜8 则｜全部为自测样本｜ HARTHELM｜家舵 · 2026-12-29</p></footer>
+  <footer><p>工具为第三方开源项目，本站提供选型、部署与中文说明，不对第三方软件功能与稳定性作担保。工具与经营支持，不构成对任何审批结果的承诺。</p><p>OPC 自测案例 v1.2 · 2026-12-31｜12 则｜全部为自测样本｜ HARTHELM｜家舵 · 2026-12-31</p></footer>
 </div>
 </body></html>
